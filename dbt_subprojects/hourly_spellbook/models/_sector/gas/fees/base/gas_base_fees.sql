@@ -7,6 +7,7 @@
     ,materialized = 'incremental'
     ,file_format = 'delta'
     ,incremental_strategy='merge'
+    ,merge_skip_unchanged = true
     ,unique_key = ['block_month', 'tx_hash']
     ,incremental_predicates = [incremental_predicate('DBT_INTERNAL_DEST.block_time')]
     )
@@ -23,7 +24,7 @@ WITH native_token_prices as (
         ,txns.block_number
         ,txns.hash AS tx_hash
         ,txns."index" AS tx_index
-        ,txns."from" AS tx_from
+        ,coalesce(txns.payer, txns."from") AS tx_from
         ,txns.to AS tx_to
         ,cast(gas_price as uint256) as gas_price
         ,txns.gas_used as gas_used
