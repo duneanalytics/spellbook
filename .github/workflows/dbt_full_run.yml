@@ -86,6 +86,7 @@ jobs:
       contents: read
       actions: read
       statuses: write
+      id-token: write
     with:
       project: ${{ matrix.project }}
       pr_number: ${{ github.event.pull_request.number }}

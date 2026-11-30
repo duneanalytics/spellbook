@@ -48,7 +48,8 @@ macros:
     description: >
       Adds dune.unique_key_columns as a JSON list, inheriting the model's unique_key and
       normalizing a single string to a one-element list. meta.dune.unique_key_columns overrides
-      the inherited value, including for full-table models. Applied by every property post-hook.
+      the inherited value, including for full-table models. Views omit this property because the
+      catalog accepts source keys only on Trino-managed Delta tables. Applied by every property post-hook.
       When provided, the resolved key must be a non-empty list of column names.
     arguments:
       - name: properties
@@ -74,7 +75,7 @@ macros:
   - name: private_data_explorer
     description: >
       Prod post-hook: set dune.public false and dune.visible true with data explorer abstraction metadata
-      (no contributors). For team-private relations that should still appear in the explorer for entitled users.
+      for team-private relations that should still appear in the explorer for entitled users.
     arguments:
       - name: blockchains
         type: string

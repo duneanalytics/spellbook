@@ -8,15 +8,18 @@
 {%- endmacro -%}
 
 {%- macro apply_unique_key_columns(properties) -%}
-  {%- set unique_key = model.config.get('unique_key') -%}
-  {%- set overrides = (model.config.get('meta', {}) or {}).get('dune', {}) -%}
-  {%- set has_override = overrides is mapping and 'unique_key_columns' in overrides -%}
-  {%- if unique_key or has_override -%}
-    {%- set columns = overrides['unique_key_columns'] if has_override else ([unique_key] if unique_key is string else unique_key) -%}
-    {%- if columns is not sequence or columns is string or columns is mapping or columns | length == 0 -%}
-      {%- do exceptions.raise_compiler_error("unique_key or meta.dune.unique_key_columns must resolve to a non-empty list of column names.") -%}
+  {# Catalog source-key properties require a Trino-managed Delta table. #}
+  {%- if model.config.materialized != 'view' -%}
+    {%- set unique_key = model.config.get('unique_key') -%}
+    {%- set overrides = (model.config.get('meta', {}) or {}).get('dune', {}) -%}
+    {%- set has_override = overrides is mapping and 'unique_key_columns' in overrides -%}
+    {%- if unique_key or has_override -%}
+      {%- set columns = overrides['unique_key_columns'] if has_override else ([unique_key] if unique_key is string else unique_key) -%}
+      {%- if columns is not sequence or columns is string or columns is mapping or columns | length == 0 -%}
+        {%- do exceptions.raise_compiler_error("unique_key or meta.dune.unique_key_columns must resolve to a non-empty list of column names.") -%}
+      {%- endif -%}
+      {%- do properties.update({'dune.unique_key_columns': tojson(unique_key_column_names(columns))}) -%}
     {%- endif -%}
-    {%- do properties.update({'dune.unique_key_columns': tojson(unique_key_column_names(columns))}) -%}
   {%- endif -%}
 {%- endmacro -%}
 
@@ -55,11 +58,8 @@
   {%- endif -%}
 {%- endmacro -%}
 
-{% macro expose_spells(blockchains, spell_type, spell_name, contributors) %}
-  {%- set validated_contributors = tojson(fromjson(contributors | as_text)) -%}
-  {%- if ("%s" % validated_contributors) == "null" -%}
-    {%- do exceptions.raise_compiler_error("Invalid contributors '%s'. The list of contributors must be valid JSON." % contributors) -%}
-  {%- endif -%}
+{# Keep the unused argument for existing positional and keyword post-hook calls. #}
+{% macro expose_spells(blockchains, spell_type, spell_name, contributors=none) %}
   {%- if target.name == 'prod' -%}
     {%- set properties = {
             'dune.created_by': 'dbt_spellbook',
@@ -69,7 +69,6 @@
             'dune.data_explorer.category': 'abstraction',
             'dune.data_explorer.abstraction.type': spell_type,
             'dune.data_explorer.abstraction.name': spell_name,
-            'dune.data_explorer.contributors': validated_contributors,
             'dune.data_explorer.freshness': var('freshness'),
             'dune.vacuum': '{"enabled":true}'
           } -%}
