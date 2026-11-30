@@ -1,8 +1,8 @@
 {{ config(    
     schema = 'reservoir',
     alias = 'tokens',
-    post_hook = '{{ expose_dataset(\'["ethereum"]\',
-                \'[""]\') }}'
+    tags = ['static'],
+    post_hook = '{{ expose_dataset(\'["ethereum"]\') }}'
     )
 }}
 

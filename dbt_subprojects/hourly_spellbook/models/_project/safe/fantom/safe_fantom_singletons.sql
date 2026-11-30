@@ -1,6 +1,7 @@
 {{ 
     config(
         materialized='table',
+        tags = ['static'],
         
         alias = 'singletons'
         , post_hook='{{ hide_spells() }}'
@@ -11,3 +12,8 @@
 -- Fetch all known singleton addresses used via the factory.
 select distinct singleton as address 
 from {{ source('gnosis_safe_fantom', 'GnosisSafeProxyFactory_v1_3_0_evt_ProxyCreation') }}
+
+union
+
+select distinct singleton as address
+from {{ source('gnosis_safe_fantom', 'SafeProxyFactory_v1_4_1_evt_ProxyCreation') }}
