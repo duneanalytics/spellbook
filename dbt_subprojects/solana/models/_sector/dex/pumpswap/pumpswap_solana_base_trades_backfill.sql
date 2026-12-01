@@ -8,7 +8,7 @@
     , file_format = 'delta'
     , incremental_strategy = 'microbatch'
     , event_time = 'block_time'
-    , begin = '2026-11-01'
+    , begin = (run_started_at.date() - modules.datetime.timedelta(days=2)).isoformat() if target.name == 'ci' else '2025-02-20'
     , batch_size = var('pumpswap_batch_size', 'day')
     , lookback = 1
     , unique_key = ['block_month', 'surrogate_key']
