@@ -2,7 +2,7 @@
     schema = 'thorchain_silver',
     alias = 'constants',
     materialized = 'view',
-    tags = ['thorchain', 'constants', 'silver', 'reference']
+    tags = ['prod_exclude', 'thorchain', 'constants', 'silver', 'reference']
 ) }}
 
 SELECT

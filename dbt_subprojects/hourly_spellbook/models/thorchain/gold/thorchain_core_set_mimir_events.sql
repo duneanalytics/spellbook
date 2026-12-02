@@ -9,7 +9,7 @@
     unique_key = ['block_month', 'fact_set_mimir_events_id'],
     partition_by = ['block_month'],
     incremental_predicates = [incremental_predicate('DBT_INTERNAL_DEST.block_time')],
-    tags = ['thorchain', 'core', 'set_mimir_events', 'fact'],
+    tags = ['prod_exclude', 'thorchain', 'core', 'set_mimir_events', 'fact'],
     post_hook='{{ expose_spells(\'["thorchain"]\',
                                   "project",
                                   "thorchain") }}'

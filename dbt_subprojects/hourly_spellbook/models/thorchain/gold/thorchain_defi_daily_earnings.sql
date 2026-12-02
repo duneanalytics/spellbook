@@ -9,7 +9,7 @@
   merge_exclude_columns = ['_inserted_timestamp', 'inserted_timestamp'],
   partition_by = ['day'],
   incremental_predicates = [incremental_predicate('DBT_INTERNAL_DEST.day')],
-  tags = ['thorchain', 'defi', 'daily', 'earnings', 'fact'],
+  tags = ['prod_exclude', 'thorchain', 'defi', 'daily', 'earnings', 'fact'],
     post_hook='{{ expose_spells(\'["thorchain"]\',
                                 "project",
                                 "thorchain") }}'

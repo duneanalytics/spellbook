@@ -8,7 +8,7 @@
     merge_exclude_columns = ['_inserted_timestamp', 'inserted_timestamp', '_audit_run_id'],
     unique_key = ['block_month', 'fact_rune_pool_deposit_events_id'],
     partition_by = ['block_month'],
-    tags = ['thorchain', 'defi', 'rune_pool_deposit_events', 'fact'],
+    tags = ['prod_exclude', 'thorchain', 'defi', 'rune_pool_deposit_events', 'fact'],
     post_hook='{{ expose_spells(\'["thorchain"]\',
                                   "project",
                                   "thorchain") }}'

@@ -4,7 +4,7 @@
     materialized = 'table',
     file_format = 'delta',
     partition_by = ['day'],
-    tags = ['thorchain', 'block_rewards', 'silver']
+    tags = ['prod_exclude', 'thorchain', 'block_rewards', 'silver']
 ) }}
 
 WITH all_block_id AS (
