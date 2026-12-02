@@ -15,6 +15,7 @@
     ,'corn'
     ,'cronos'
     ,'degen'
+    ,'elysium'
     ,'ethereum'
     ,'fantom'
     ,'flare'
