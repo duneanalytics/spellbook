@@ -33,10 +33,12 @@ sources:
             description: "Maximum total fee per gas unit the sender was willing to pay (base fee + priority fee) (post-EIP-1559)"
           - name: max_priority_fee_per_gas
             description: "Maximum tip per gas unit the sender was willing to pay to the miner/validator (post-EIP-1559)"
-          - name: base_fee_per_gas
-            description: "The network base fee per gas unit for the block containing this transaction (post-EIP-1559)"
+          - name: priority_fee_per_gas
+            description: "Tip per gas unit actually paid above the block base fee"
           - name: nonce
             description: "Sequential number for transactions sent from the sender's address, preventing replays"
+          - name: chain_id
+            description: "Chain ID the transaction was signed for (99901 for Elysium)"
           - name: index
             description: "Integer position of this transaction within the list of transactions in its block"
           - &success
@@ -60,21 +62,15 @@ sources:
           - name: access_list
             description: "List of addresses and storage keys the transaction preemptively specified access to (EIP-2930 and later types)"
           - name: effective_gas_price
-            description: "The actual price per gas unit paid for this transaction after execution (base fee + priority fee)"
-          - name: l1_block_number
-            description: "For L2s: The block number on the L1 chain (e.g., Ethereum) where this L2 transaction's batch data was included"
-          - name: l1_fee
-            description: "For L2s: Estimated or actual fee paid on L1 for data submission related to this L2 transaction"
-          - name: l1_fee_scalar
-            description: "For L2s: Scalar value applied to L1 gas price/costs for L2 fee calculation"
-          - name: l1_gas_price
-            description: "For L2s: Gas price on L1 at the time relevant to this L2 transaction's L1 submission"
-          - name: l1_gas_used
-            description: "For L2s: Amount of gas consumed on L1 for submitting data related to this L2 transaction"
-          - name: l1_timestamp
-            description: "For L2s: Timestamp associated with the L1 block where this L2 transaction's batch was included"
-          - name: l1_tx_origin
-            description: "For L2s: If applicable, the original EOA address that initiated the corresponding transaction on L1"
+            description: "The actual price per gas unit paid for this transaction: min(max_fee_per_gas, base fee + tip). Elysium collects tips (ArbOS 61), so this can exceed the block base fee"
+          - name: gas_used_for_l1
+            description: "Portion of gas_used charged for posting this transaction's data to the parent chain (HyperEVM)"
+          - name: authorization_list
+            description: "EIP-7702 authorizations (chain ID, delegate address, nonce, signature) for type 4 transactions"
+          - name: operator_fee_constant
+            description: "Operator fee constant; not used by Arbitrum Orbit chains"
+          - name: operator_fee_scalar
+            description: "Operator fee scalar; not used by Arbitrum Orbit chains"
 
       - name: traces
         # description: "Represents internal operations or execution steps within a transaction (e.g., contract calls, creations). Traces form a tree structure for each transaction."
