@@ -93,6 +93,7 @@ jobs:
       contents: read
       actions: read
       statuses: write
+      id-token: write
     with:
       project: ${{ matrix.project }}
       trigger_run_id: ${{ github.event.workflow_run.id }}
