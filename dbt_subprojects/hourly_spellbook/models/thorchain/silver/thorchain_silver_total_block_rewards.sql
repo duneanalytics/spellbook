@@ -6,7 +6,7 @@
     incremental_strategy = 'merge',
     unique_key = ['block_timestamp', 'block_id', 'reward_entity', '_unique_key'],
     incremental_predicates = [incremental_predicate('DBT_INTERNAL_DEST.block_timestamp')],
-    tags = ['thorchain', 'total_block_rewards', 'silver']
+    tags = ['prod_exclude', 'thorchain', 'total_block_rewards', 'silver']
 ) }}
 
 WITH block_prices AS (

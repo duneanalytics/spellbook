@@ -9,7 +9,7 @@
     unique_key = ['day', 'fact_total_value_locked_id'],
     partition_by = ['day'],
     incremental_predicates = [incremental_predicate('DBT_INTERNAL_DEST.day')],
-    tags = ['thorchain', 'defi', 'total_value_locked', 'fact', 'tvl'],
+    tags = ['prod_exclude', 'thorchain', 'defi', 'total_value_locked', 'fact', 'tvl'],
     post_hook='{{ expose_spells(\'["thorchain"]\',
                                   "project",
                                   "thorchain") }}'

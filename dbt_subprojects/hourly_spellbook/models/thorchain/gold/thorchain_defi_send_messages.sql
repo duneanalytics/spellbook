@@ -9,7 +9,7 @@
     unique_key = ['block_month', 'fact_send_messages_id'],
     partition_by = ['block_month'],
     incremental_predicates = [incremental_predicate('DBT_INTERNAL_DEST.block_time')],
-    tags = ['thorchain', 'defi', 'send_messages', 'fact'],
+    tags = ['prod_exclude', 'thorchain', 'defi', 'send_messages', 'fact'],
     post_hook='{{ expose_spells(\'["thorchain"]\',
                                   "project",
                                   "thorchain") }}'

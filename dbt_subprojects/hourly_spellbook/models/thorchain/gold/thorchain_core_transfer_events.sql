@@ -7,7 +7,7 @@
     unique_key = ['day', 'fact_transfer_events_id'],
     partition_by = ['day'],
     incremental_predicates = [incremental_predicate('DBT_INTERNAL_DEST.block_timestamp')],
-    tags = ['thorchain', 'core', 'transfer_events', 'fact'],
+    tags = ['prod_exclude', 'thorchain', 'core', 'transfer_events', 'fact'],
     post_hook='{{ expose_spells(\'["thorchain"]\',
                                   "project",
                                   "thorchain") }}'

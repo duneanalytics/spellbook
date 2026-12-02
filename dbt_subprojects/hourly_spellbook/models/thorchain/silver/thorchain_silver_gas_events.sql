@@ -8,7 +8,7 @@
     unique_key = ['block_month', 'event_id'],
     partition_by = ['block_month'],
     incremental_predicates = [incremental_predicate('DBT_INTERNAL_DEST.block_time')],
-    tags = ['thorchain', 'gas_events', 'silver']
+    tags = ['prod_exclude', 'thorchain', 'gas_events', 'silver']
 ) }}
 
 WITH deduplicated AS (

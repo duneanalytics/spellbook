@@ -1,7 +1,7 @@
 {{ config(
     schema = 'thorchain_silver',
     alias = 'swap_events',
-    tags = ['thorchain', 'swaps', 'dex']
+    tags = ['prod_exclude', 'thorchain', 'swaps', 'dex']
 ) }}
 
 with base as (
