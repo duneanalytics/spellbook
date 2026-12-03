@@ -1,4 +1,6 @@
-{% macro arbitrum_orbit_stack_gas_fees(blockchain, test_short_ci=false) -%}
+{#- collect_tips: the chain enabled ArbOS 61 tip collection (ArbOwner.setCollectTips), so senders pay
+    effective_gas_price = min(max_fee, base_fee + tip) on every gas unit, not just the base fee -#}
+{% macro arbitrum_orbit_stack_gas_fees(blockchain, test_short_ci=false, collect_tips=false) -%}
 WITH native_token_prices as (
     {{ native_token_prices(blockchain) }}
 )
@@ -10,10 +12,22 @@ WITH native_token_prices as (
         ,txns."index" AS tx_index
         ,txns."from" AS tx_from
         ,txns.to AS tx_to
+        {%- if collect_tips %}
+        ,cast(txns.effective_gas_price as uint256) as gas_price
+        ,txns.gas_used as gas_used
+        ,cast(txns.effective_gas_price as uint256) * cast(txns.gas_used as uint256) as tx_fee_raw
+        -- gas_used includes the parent-chain poster fee as gas_used_for_l1; the tip applies to all gas_used
+        ,map(array['base_fee', 'l1_fee', 'priority_fee'], array[
+            least(cast(blocks.base_fee_per_gas as uint256), cast(txns.effective_gas_price as uint256)) * cast(txns.gas_used - coalesce(txns.gas_used_for_l1, 0) as uint256)
+            ,least(cast(blocks.base_fee_per_gas as uint256), cast(txns.effective_gas_price as uint256)) * cast(coalesce(txns.gas_used_for_l1, 0) as uint256)
+            ,(cast(txns.effective_gas_price as uint256) - least(cast(blocks.base_fee_per_gas as uint256), cast(txns.effective_gas_price as uint256))) * cast(txns.gas_used as uint256)
+        ]) as tx_fee_breakdown_raw
+        {%- else %}
         ,cast(gas_price as uint256) as gas_price
         ,txns.gas_used as gas_used
         ,cast(base_fee_per_gas as uint256) * cast(txns.gas_used as uint256) as tx_fee_raw
         ,map(array['base_fee'], array[cast(base_fee_per_gas as uint256) * cast(txns.gas_used as uint256)]) as tx_fee_breakdown_raw
+        {%- endif %}
         ,blocks.miner AS block_proposer
         ,txns.max_fee_per_gas
         ,txns.priority_fee_per_gas
