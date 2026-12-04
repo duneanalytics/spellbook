@@ -53,6 +53,11 @@ WITH base_transfers as (
         , contract_address
     FROM {{ source('prices', 'trusted_tokens') }}
 )
+, native_token AS (
+    SELECT token_symbol, token_decimals
+    FROM {{ source('dune', 'blockchains') }}
+    WHERE name = 'tron'
+)
 , transfers as (
     SELECT
         t.unique_key
@@ -65,31 +70,48 @@ WITH base_transfers as (
         , t.evt_index
         , t.trace_address
         , t.token_standard
+        , t.token_id
         , t.tx_from
         , t.tx_to
         , t.tx_index
         , t."from"
         , t.to
-        , t.contract_address        
+        , t.contract_address
         , t.tx_hash_varchar
         , t.contract_address_varchar
         , t.from_varchar
         , t.to_varchar
         , t.tx_from_varchar
-        , t.tx_to_varchar        
-        , coalesce(tokens_erc20.symbol, prices.symbol) AS symbol
+        , t.tx_to_varchar
+        -- Each token standard has its own metadata: TRC-10 is keyed on token_id, not an address
+        , CASE t.token_standard
+            WHEN 'native' THEN native_token.token_symbol
+            WHEN 'trc10' THEN trc10.symbol
+            ELSE coalesce(tokens_erc20.symbol, prices.symbol)
+            END AS symbol
+        , CASE t.token_standard
+            WHEN 'native' THEN native_token.token_decimals
+            WHEN 'trc10' THEN trc10.decimals
+            ELSE coalesce(tokens_erc20.decimals, prices.decimals)
+            END AS decimals
         , t.amount_raw
-        , t.amount_raw / power(10, coalesce(tokens_erc20.decimals, prices.decimals)) AS amount
+        -- TRC-10 transfers have no contract_address, so they get no price
         , prices.price AS price_usd
-        , t.amount_raw / power(10, coalesce(tokens_erc20.decimals, prices.decimals)) * prices.price AS amount_usd
         , CASE WHEN trusted_tokens.blockchain IS NOT NULL THEN true ELSE false END AS is_trusted_token
         , t._updated_at
     FROM
         base_transfers as t
+    CROSS JOIN
+        native_token
     LEFT JOIN
         {{ source('tokens', 'erc20') }} as tokens_erc20
-        ON tokens_erc20.blockchain = t.blockchain
+        ON t.token_standard = 'trc20'
+        AND tokens_erc20.blockchain = t.blockchain
         AND tokens_erc20.contract_address = t.contract_address
+    LEFT JOIN
+        {{ source('tokens_tron', 'trc10') }} as trc10
+        ON t.token_standard = 'trc10'
+        AND trc10.token_id = t.token_id
     LEFT JOIN
         trusted_tokens
         ON trusted_tokens.blockchain = t.blockchain
@@ -117,26 +139,23 @@ WITH base_transfers as (
         , tx_index
         , "from"
         , to
-        , contract_address        
+        , contract_address
         , tx_hash_varchar
         , contract_address_varchar
         , from_varchar
         , to_varchar
         , tx_from_varchar
-        , tx_to_varchar        
+        , tx_to_varchar
         , symbol
         , amount_raw
-        , amount
-        /* Only TRC20 tokens are priced. Tron's Ethereum JSON-RPC puts the amount of every
-           contract type into transactions.value, so native TRX transfers cannot be told apart
-           from TRC10 transfers and pricing both at the TRX price inflates volume. */
-        , CASE WHEN token_standard = 'trc20' THEN price_usd END AS price_usd
+        , amount_raw / power(10, decimals) AS amount
+        , price_usd
         , CASE
-            WHEN token_standard <> 'trc20' THEN CAST(NULL as double)
-            WHEN is_trusted_token = true THEN amount_usd
-            WHEN (is_trusted_token = false AND amount_usd < 1000000000) THEN amount_usd
-            WHEN (is_trusted_token = false AND amount_usd >= 1000000000) THEN CAST(NULL as double) /* ignore inflated outlier prices */
+            WHEN is_trusted_token = true THEN amount_raw / power(10, decimals) * price_usd
+            WHEN amount_raw / power(10, decimals) * price_usd < 1000000000 THEN amount_raw / power(10, decimals) * price_usd
+            ELSE CAST(NULL as double) /* ignore inflated outlier prices */
             END AS amount_usd
+        , token_id
         , _updated_at
     FROM
         transfers

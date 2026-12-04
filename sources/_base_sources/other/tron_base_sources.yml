@@ -51,6 +51,42 @@ sources:
             description: "List of addresses and storage keys the transaction plans to access, used for energy optimization"
           - name: block_date
             description: "The UTC date of the block in which this transaction was included"
+          - name: contract_type
+            description: "Tron contract type of the transaction, such as TransferContract, TransferAssetContract or TriggerSmartContract"
+      - name: internal_transactions
+        description: "Internal transactions that took effect: rejected rows and rows inside failed transactions are excluded"
+        columns:
+          - name: block_date
+          - name: block_time
+          - name: block_number
+          - name: tx_index
+            description: "Index of the parent transaction in its block"
+          - name: tx_hash
+          - name: index
+            description: "Position among the parent transaction's internal transactions, as the node returns them"
+          - name: hash
+          - name: from
+          - name: to
+          - name: note
+            description: "call, create or suicide"
+          - name: value
+            description: "TRX moved, in sun"
+      - name: trc10_transfers
+        description: "TRC-10 transfers of successful transactions, top-level and internal"
+        columns:
+          - name: block_date
+          - name: block_time
+          - name: block_number
+          - name: tx_index
+          - name: tx_hash
+          - name: internal_index
+            description: "Index of the internal transaction; null for top-level transfers"
+          - name: from
+          - name: to
+          - name: token_id
+            description: "TRC-10 token id; the token name for transfers before AllowSameTokenName"
+          - name: amount
+            description: "Raw token units"
       - name: blocks
         meta:
           docs_slug: /tron/blocks
