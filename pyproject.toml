@@ -15,5 +15,5 @@ dependencies = [
 exclude-newer = "3 days"
 package = false
 no-build = true
-# binary-only, except allow daff (sdist-only, no wheels) to build from source
-no-binary-package = ["daff"]
+# binary-only, except allow dbt-core-experimental-parser (sdist-only since 2.0.0b1) to build from source
+no-binary-package = ["dbt-core-experimental-parser"]
