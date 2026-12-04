@@ -48,6 +48,7 @@
       , ref('scorch_solana_base_trades')
       , ref('jupiterz_solana_base_trades')
       , ref('jupiter_lend_solana_base_trades')
+      , ref('xmm_solana_base_trades')
       ]
 %}
 
