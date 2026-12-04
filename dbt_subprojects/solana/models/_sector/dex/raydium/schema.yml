@@ -4,7 +4,6 @@ models:
   - name: raydium_v3_base_trades_backfill
     meta:
       blockchain: solana
-      contributors: [ ilemi ]
     config:
       tags: [ 'solana','dex','microbatch' ]
     description: >
@@ -18,7 +17,6 @@ models:
   - name: raydium_v3_base_trades
     meta:
       blockchain: solana
-      contributors: [ ilemi ]
     config:
       tags: [ 'solana','dex' ]
     description: >
@@ -32,7 +30,6 @@ models:
   - name: raydium_v3_trades
     meta:
       blockchain: solana
-      contributors: [ilemi]
     config:
       tags: ['solana','dex']
     description: >
@@ -134,7 +131,6 @@ models:
   - name: raydium_version_clmm_base_trades
     meta:
       blockchain: solana
-      contributors: [krishgka]
     config:
       tags: ['solana','dex']
     description: >
@@ -143,21 +139,37 @@ models:
   - name: raydium_v4_solana_stg_decoded_swaps
     meta:
       blockchain: solana
-      contributors: [ ilemi ]
     config:
       tags: [ 'solana','dex','raydium' ]
       event_time: block_date
     description: >
-      staging model for raydium v4 swap data from decoded tables
+      staging model for raydium v4 legacy and V2 swap data from decoded tables
+    columns:
+      - name: block_month
+        description: "Month of the swap, used for partitioning"
+        data_tests:
+          - not_null
+      - name: block_date
+        description: "Date of the swap"
+        data_tests:
+          - not_null
+      - name: surrogate_key
+        description: "Unique Solana instruction key for the swap"
+        data_tests:
+          - not_null
     data_tests:
       - dbt_utils.unique_combination_of_columns:
           arguments:
             combination_of_columns: [ 'block_month', 'block_date', 'surrogate_key' ]
+      - check_seed:
+          arguments:
+            seed_file: ref('raydium_v4_decoded_swaps_seed')
+            match_columns: [ 'block_month', 'block_date', 'surrogate_key' ]
+            check_columns: [ 'tx_id', 'tx_index', 'outer_instruction_index', 'inner_instruction_index', 'pool_id' ]
 
   - name: raydium_v4_base_trades_backfill
     meta:
       blockchain: solana
-      contributors: [ ilemi ]
     config:
       tags: [ 'solana','dex','microbatch' ]
     description: >
@@ -171,7 +183,6 @@ models:
   - name: raydium_v4_base_trades
     meta:
       blockchain: solana
-      contributors: [ ilemi ]
     config:
       tags: [ 'solana','dex' ]
     description: >
@@ -185,7 +196,6 @@ models:
   - name: raydium_v4_trades
     meta:
       blockchain: solana
-      contributors: [ilemi]
     config:
       tags: ['solana','dex']
     description: >
@@ -224,7 +234,6 @@ models:
   - name: raydium_v5_solana_stg_decoded_swaps
     meta:
       blockchain: solana
-      contributors: [ ilemi ]
     config:
       tags: [ 'solana','dex','raydium' ]
       event_time: block_date
@@ -238,7 +247,6 @@ models:
   - name: raydium_v5_base_trades_backfill
     meta:
       blockchain: solana
-      contributors: [ 0xsharples ]
     config:
       tags: [ 'solana','dex','microbatch' ]
     description: >
@@ -252,7 +260,6 @@ models:
   - name: raydium_v5_base_trades
     meta:
       blockchain: solana
-      contributors: [ 0xsharples ]
     config:
       tags: [ 'solana','dex' ]
     description: >
@@ -266,7 +273,6 @@ models:
   - name: raydium_v5_trades
     meta:
       blockchain: solana
-      contributors: [ 0xsharples ]
     config:
       tags: ['solana','dex']
     description: >
@@ -301,4 +307,3 @@ models:
       - *outer_instruction_index
       - *inner_instruction_index
       - *tx_index
-

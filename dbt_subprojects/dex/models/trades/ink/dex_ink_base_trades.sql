@@ -11,7 +11,8 @@
 }}
 
 {% set base_models = [
-    ref('uniswap_v3_ink_base_trades')
+    ref('aero_ink_base_trades')
+    , ref('uniswap_v3_ink_base_trades')
     , ref('uniswap_v4_ink_base_trades')
     , ref('inkyswap_ink_base_trades')
     , ref('dyorswap_ink_base_trades')
@@ -19,6 +20,7 @@
     , ref('inkswap_ink_base_trades')
     , ref('reservoir_swap_ink_base_trades')
     , ref('velodrome_v3_ink_base_trades')
+    , ref('zeroex_settler_ink_base_trades')
 ] %}
 
 {{ dex_base_trades_macro(

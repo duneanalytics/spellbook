@@ -24,7 +24,6 @@ models:
       blockchain: monad
       sector: dex
       project: kuru
-      contributors: tomfutago
     config:
       tags: ["monad", "dex", "trades", "kuru"]
     description: "kuru monad base trades"
@@ -43,7 +42,6 @@ models:
       blockchain: monad
       sector: dex
       project: curve
-      contributors: kkqzhou
     config:
       tags: ["monad", "dex", "trades", "curve"]
     description: "curve monad base trades"
@@ -62,7 +60,6 @@ models:
       blockchain: monad
       sector: dex
       project: pinot
-      contributors: tomfutago
     config:
       tags: ["monad", "dex", "trades", "pinot"]
     description: "pinot monad base trades"
@@ -83,7 +80,6 @@ models:
       blockchain: monad
       sector: dex
       project: pinot
-      contributors: tomfutago
     config:
       tags: ["monad", "dex", "trades", "pinot"]
     description: "pinot v3 monad base trades"
@@ -104,7 +100,6 @@ models:
       blockchain: monad
       sector: dex
       project: uniswap
-      contributors: tomfutago
     config:
       tags: ["monad", "dex", "trades", "uniswap", "v2"]
     description: "uniswap monad v2 base trades"
@@ -125,7 +120,6 @@ models:
       blockchain: monad
       sector: dex
       project: uniswap
-      contributors: tomfutago
     config:
       tags: ["monad", "dex", "trades", "uniswap", "v3"]
     description: "uniswap monad v3 base trades"
@@ -146,7 +140,6 @@ models:
       blockchain: monad
       sector: dex
       project: nad_fun
-      contributors: kkqzhou
     config:
       tags: ["monad", "dex", "trades", "nad_fun", "v3"]
     description: "nad.fun monad v3 base trades — Uniswap V3-style pools graduated from the nad.fun bonding curve"
@@ -165,7 +158,6 @@ models:
       blockchain: monad
       sector: dex
       project: trader_joe
-      contributors: tomfutago
     config:
       tags: ["monad", "dex", "trades", "trader_joe", "v2.2"]
     description: "trader_joe monad v2.2 base trades"
@@ -186,7 +178,6 @@ models:
       blockchain: monad
       sector: dex
       project: pancakeswap
-      contributors: chef_butterbeer
     config:
       tags: ["monad", "dex", "trades", "pancakeswap", "v2"]
     description: "pancakeswap monad v2 base trades"
@@ -207,7 +198,6 @@ models:
       blockchain: monad
       sector: dex
       project: pancakeswap
-      contributors: chef_butterbeer
     config:
       tags: ["monad", "dex", "trades", "pancakeswap", "v3"]
     description: "pancakeswap monad v3 base trades"
@@ -228,7 +218,6 @@ models:
       blockchain: monad
       sector: dex
       project: uniswap
-      contributors: Henrystats
     config:
       tags: ["monad", "dex", "trades", "uniswap", "v3"]
     description: "uniswap monad v4 base trades"
@@ -249,7 +238,6 @@ models:
       blockchain: monad
       sector: dex
       project: balancer
-      contributors: Henrystats
     config:
       tags: ["monad", "dex", "trades", "balancer", "v3"]
     description: "balancer monad v3 base trades"
@@ -268,3 +256,77 @@ models:
               - blockchain
               - token_address
               - block_date
+
+  - name: zeroex_settler_monad_base_trades
+    meta:
+      blockchain: monad
+      sector: dex
+      project: 0x API
+    config:
+      tags: ["monad", "dex", "trades", "zeroex", "settler"]
+    description: "0x Settler plain-RFQ (action 0xd92aadfb) PMM base trades on monad"
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - tx_hash
+              - evt_index
+    columns:
+      - name: tx_hash
+        data_tests:
+          - not_null
+      - name: evt_index
+        data_tests:
+          - not_null
+
+  - name: agra_monad_base_trades
+    meta:
+      blockchain: monad
+      sector: dex
+      project: agra
+    config:
+      tags: [ 'monad', 'dex', 'trades', 'agra' ]
+    description: "Agra Monad base trades"
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - tx_hash
+              - evt_index
+      - check_dex_base_trades_seed:
+          arguments:
+            seed_file: ref('agra_monad_base_trades_seed')
+    columns:
+      - name: tx_hash
+        description: "Transaction hash of the Agra order fulfillment"
+        data_tests:
+          - not_null
+      - name: evt_index
+        description: "Log index of the OrderFulfilled event within the transaction"
+        data_tests:
+          - not_null
+
+  - name: metric_monad_base_trades
+    meta:
+      blockchain: monad
+      sector: dex
+      project: metric
+    config:
+      tags: ["monad", "dex", "trades", "metric"]
+    description: "Metric (oracle-based on-chain market maker) monad base trades, all factory versions (0, 1, 2)"
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - tx_hash
+              - evt_index
+      - check_dex_base_trades_seed:
+          arguments:
+            seed_file: ref('metric_monad_base_trades_seed')
+    columns:
+      - name: tx_hash
+        data_tests:
+          - not_null
+      - name: evt_index
+        data_tests:
+          - not_null

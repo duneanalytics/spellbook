@@ -5,7 +5,6 @@ models:
     meta:
       blockchain: gnosis
       project: chainlink
-      contributors: ["msilb7", "0xroll", "linkpool_ryan", "linkpool_jon"]
     config:
       tags: ["gnosis", "chainlink", "oracle"]
     description: >
@@ -52,7 +51,6 @@ models:
     meta:
       blockchain: gnosis
       project: chainlink
-      contributors: ["msilb7", "0xroll", "linkpool_ryan"]
     config:
       tags: ["gnosis", "chainlink", "oracle"]
     description: >
@@ -84,7 +82,6 @@ models:
     meta:
       blockchain: gnosis
       project: chainlink
-      contributors: ["msilb7", "0xroll", "linkpool_ryan", "linkpool_jon"]
     config:
       tags: ["gnosis", "chainlink", "oracle"]
     description: >
@@ -108,7 +105,6 @@ models:
     meta:
       blockchain: gnosis
       sector: chainlink
-      contributors: linkpool_ryan
     config:
       tags: ["chainlink", "ocr", "gas", "transmission", "logs", "gnosis"]
     description: >
@@ -160,7 +156,6 @@ models:
     meta:
       blockchain: gnosis
       sector: chainlink
-      contributors: linkpool_ryan
     config:
       tags: ["chainlink", "ocr", "fulfilled", "transactions", "gnosis"]
     description: >
@@ -195,7 +190,6 @@ models:
     meta:
       blockchain: gnosis
       sector: chainlink
-      contributors: linkpool_ryan
     config:
       tags: ["chainlink", "ocr", "reverted", "transactions", "gnosis"]
     description: >
@@ -222,7 +216,6 @@ models:
     meta:
       blockchain: gnosis
       sector: chainlink
-      contributors: linkpool_ryan
     config:
       tags: ["chainlink", "ocr", "gas", "daily", "gnosis"]
     description: >
@@ -267,7 +260,6 @@ models:
     meta:
       blockchain: gnosis
       sector: chainlink
-      contributors: linkpool_ryan
     config:
       tags: ["chainlink", "ocr", "request", "daily", "gnosis"]
     description: >
@@ -299,11 +291,16 @@ models:
     meta:
       blockchain: gnosis
       sector: chainlink
-      contributors: linkpool_ryan
     config:
       tags: ["chainlink", "ocr", "reward", "transmission", "logs", "gnosis"]
     description: >
       Chainlink OCR Reward Transmission Logs
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - tx_hash
+              - index
     columns:
       - *blockchain
       - *block_hash
@@ -313,17 +310,22 @@ models:
       - *topic1
       - *topic2
       - *topic3
-      - *tx_hash
+      - name: tx_hash
+        description: "Transaction Hash"
+        data_tests:
+          - not_null
       - *block_number
       - *block_time
-      - *index
+      - name: index
+        description: "Index"
+        data_tests:
+          - not_null
       - *tx_index
 
   - name: chainlink_gnosis_ocr_reward_evt_transfer
     meta:
       blockchain: gnosis
       sector: chainlink
-      contributors: linkpool_ryan
     config:
       tags: ["chainlink", "ocr", "reward", "evt", "transfer", "gnosis"]
     description: >
@@ -345,7 +347,6 @@ models:
     meta:
       blockchain: gnosis
       sector: chainlink
-      contributors: linkpool_ryan
     config:
       tags: ["chainlink", "ocr", "reward", "evt", "transfer", "daily", "gnosis"]
     description: >
@@ -369,7 +370,6 @@ models:
     meta:
       blockchain: gnosis
       sector: chainlink
-      contributors: linkpool_ryan
     config:
       tags: ["chainlink", "ocr", "reward", "daily", "gnosis"]
     description: >
@@ -394,7 +394,6 @@ models:
     meta:
       blockchain: gnosis
       sector: chainlink
-      contributors: linkpool_jon
     config:
       tags: ["chainlink", "fm", "gas", "daily", "gnosis"]
     description: >
@@ -423,7 +422,6 @@ models:
     meta:
       blockchain: gnosis
       sector: chainlink
-      contributors: linkpool_jon
     config:
       tags: ["chainlink", "fm", "gas", "submission", "logs", "gnosis"]
     description: >
@@ -455,7 +453,6 @@ models:
     meta:
       blockchain: gnosis
       sector: chainlink
-      contributors: linkpool_jon
     config:
       tags: ["chainlink", "fm", "fulfilled", "transactions", "gnosis"]
     description: >
@@ -482,7 +479,6 @@ models:
     meta:
       blockchain: gnosis
       sector: chainlink
-      contributors: linkpool_jon
     config:
       tags: ["chainlink", "fm", "request", "daily", "gnosis"]
     description: >
@@ -508,7 +504,6 @@ models:
     meta:
       blockchain: gnosis
       sector: chainlink
-      contributors: linkpool_jon
     config:
       tags: ["chainlink", "fm", "reverted", "transactions", "gnosis"]
     description: >
@@ -535,7 +530,6 @@ models:
     meta:
       blockchain: gnosis
       sector: chainlink
-      contributors: linkpool_jon
     config:
       tags: ["chainlink", "fm", "reward", "daily", "gnosis"]
     description: >
@@ -560,7 +554,6 @@ models:
     meta:
       blockchain: gnosis
       sector: chainlink
-      contributors: linkpool_jon
     config:
       tags: ["chainlink", "fm", "reward", "evt", "transfer", "gnosis"]
     description: >
@@ -576,7 +569,6 @@ models:
     meta:
       blockchain: gnosis
       sector: chainlink
-      contributors: linkpool_jon
     config:
       tags: ["chainlink", "fm", "reward", "evt", "transfer", "daily", "gnosis"]
     description: >

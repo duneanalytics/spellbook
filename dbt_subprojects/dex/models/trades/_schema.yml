@@ -4,13 +4,35 @@ models:
   - name: dex_trades
     meta:
       docs_slug: /curated/dex-trades/evm/dex-trades
-      blockchain: arbitrum, avalanche_c, base, bnb, celo, ethereum, fantom, gnosis, kaia, optimism, polygon, scroll, zksync, linea, blast, sei, ronin, flare, boba, sonic, corn, berachain, sophon
+      blockchain: arbitrum, avalanche_c, base, bnb, celo, cronos, ethereum, fantom, gnosis, kaia, optimism, polygon, scroll, zksync, linea, blast, sei, ronin, flare, boba, sonic, corn, berachain, sophon
       sector: dex
       short_description: "Detailed data on trades executed via decentralized exchanges (DEXs), containing one or many trades per transaction across all EVM chains."
-      contributors: 0xRob, hosuke, jeff-dude, tomfutago, viniabussafi
+      # Freshness monitoring declaration, read by monitoring_config_spellbook_dex into
+      # delta_prod.monitoring.config_spellbook_dex.
+      # Declared here rather than in the model's config() block on purpose: a yml config change
+      # is state:modified.configs, so neither CI nor the prod deploy (state:modified.body)
+      # rebuilds dex.trades over a metadata-only change.
+      monitoring:
+        enabled: true
+        warn_after: {count: 10, period: hour}
+        critical_after: {count: 26, period: hour}
+        oncall: true
     config:
       tags: [ 'dex', 'trades']
+      event_time: block_time
     description: '{{ doc("dex_trades_doc") }}'
+    data_tests:
+      # Consumers merge on (blockchain, tx_hash, evt_index), so it must identify one trade.
+      # Warn-only until the renumbered models are fully refreshed; flip to error after.
+      - dbt_utils.unique_combination_of_columns:
+          config:
+            severity: warn
+            where: "block_time >= now() - interval '3' day"
+          arguments:
+            combination_of_columns:
+              - blockchain
+              - tx_hash
+              - evt_index
     columns:
       - &blockchain
         name: blockchain
@@ -84,5 +106,48 @@ models:
       - &evt_index
         name: evt_index
         description: "Index of the event in the transaction. Can be used to uniquely identify the order of trades within in a transaction"
-      - name: _updated_at
+      - &_updated_at
+        name: _updated_at
         description: "Timestamp when this row was last written or updated by the pipeline"
+
+  - name: dex_evm_trades
+    meta:
+      sector: dex_evm
+      short_description: "DEX trades across EVM-compatible chains, exposed under the explicit dex_evm namespace."
+      monitoring:
+        enabled: true
+        warn_after: {count: 10, period: hour}
+        critical_after: {count: 26, period: hour}
+        oncall: true
+    config:
+      tags: ['dex', 'trades', 'evm']
+      event_time: block_time
+    description: >
+      Compatibility view over dex.trades. It exposes the same column contract and chain coverage
+      under dex_evm.trades for consumers that need an explicitly EVM-scoped namespace.
+    columns:
+      - <<: *blockchain
+      - <<: *project
+      - <<: *version
+      - <<: *block_month
+      - <<: *block_date
+      - <<: *block_time
+      - <<: *block_number
+      - <<: *token_bought_symbol
+      - <<: *token_sold_symbol
+      - <<: *token_pair
+      - <<: *token_bought_amount
+      - <<: *token_sold_amount
+      - <<: *token_bought_amount_raw
+      - <<: *token_sold_amount_raw
+      - <<: *amount_usd
+      - <<: *token_bought_address
+      - <<: *token_sold_address
+      - <<: *taker
+      - <<: *maker
+      - <<: *project_contract_address
+      - <<: *tx_hash
+      - <<: *tx_from
+      - <<: *tx_to
+      - <<: *evt_index
+      - <<: *_updated_at

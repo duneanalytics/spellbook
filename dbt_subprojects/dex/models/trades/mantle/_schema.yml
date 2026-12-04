@@ -24,7 +24,6 @@ models:
       blockchain: mantle
       sector: dex
       project: merchant_moe
-      contributors: hosuke
     config:
       tags: [ 'mantle', 'dex', 'trades', 'merchant_moe' ]
     description: "merchant_moe mantle base trades"
@@ -43,7 +42,6 @@ models:
       blockchain: mantle
       sector: dex
       project: fusionx
-      contributors: hosuke
     config:
       tags: [ 'mantle', 'dex', 'trades', 'fusionx' ]
     description: "FusionX Finance mantle base trades"
@@ -62,7 +60,6 @@ models:
       blockchain: mantle
       sector: dex
       project: agni
-      contributors: hosuke
     config:
       tags: [ 'mantle', 'dex', 'trades', 'agni' ]
     description: "AGNI Finance mantle base trades"
@@ -81,7 +78,6 @@ models:
       blockchain: mantle
       sector: dex
       project: swaap
-      contributors: borelien
     config:
       tags: [ 'mantle', 'dex', 'trades', 'swaap', 'v2']
     description: "swaap v2 mantle base trades"
@@ -102,7 +98,6 @@ models:
       blockchain: mantle
       sector: dex
       project: clipper
-      contributors: 0xTemo
     config:
       tags: [ 'mantle', 'dex', 'trades', 'clipper' ]
     description: "Clipper mantle base trades"
@@ -123,7 +118,6 @@ models:
       blockchain: mantle
       sector: dex
       project: uniswap
-      contributors: trimmer2
     config:
       tags: [ 'zksync', 'dex', 'trades', 'uniswap', 'v3' ]
     description: "uniswap mantle v3 base trades"
@@ -144,7 +138,6 @@ models:
       blockchain: mantle
       sector: dex
       project: tropicalswap
-      contributors: MariaChen22
     config:
       tags: [ 'zksync', 'dex', 'trades', 'tropicalswap']
     description: "tropicalswap mantle base trades"
@@ -163,7 +156,6 @@ models:
       blockchain: mantle
       sector: dex
       project: carbon_defi
-      contributors: NIXBNT
     config:
       tags: ["mantle", "dex", "trades", "carbon_defi"]
     description: "Carbon_defi mantle base trades"
@@ -185,3 +177,25 @@ models:
               - blockchain
               - token_address
               - block_date
+
+  - name: zeroex_settler_mantle_base_trades
+    meta:
+      blockchain: mantle
+      sector: dex
+      project: 0x API
+    config:
+      tags: ["mantle", "dex", "trades", "zeroex", "settler"]
+    description: "0x Settler plain-RFQ (action 0xd92aadfb) PMM base trades on mantle"
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - tx_hash
+              - evt_index
+    columns:
+      - name: tx_hash
+        data_tests:
+          - not_null
+      - name: evt_index
+        data_tests:
+          - not_null

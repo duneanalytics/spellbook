@@ -1,1 +1,1 @@
-Review rules are in `.cursor/rules/`.
+Review guidance is in `AGENTS.md` and `.agents/skills/review-spell/SKILL.md`.

@@ -4,7 +4,6 @@ models:
   - name: meteora_v1_solana_stg_swaps
     meta:
       blockchain: solana
-      contributors: [ ilemi ]
     config:
       tags: [ 'solana','dex' ]
       event_time: block_date
@@ -18,7 +17,6 @@ models:
   - name: meteora_v1_solana_base_trades_backfill
     meta:
       blockchain: solana
-      contributors: [ ilemi ]
     config:
       tags: [ 'solana','dex','microbatch' ]
     description: >
@@ -32,7 +30,6 @@ models:
   - name: meteora_v1_solana_base_trades
     meta:
       blockchain: solana
-      contributors: [ ilemi ]
     config:
       tags: [ 'solana','dex' ]
     description: >
@@ -45,7 +42,6 @@ models:
   - name: meteora_v2_solana_base_trades
     meta:
       blockchain: solana
-      contributors: [ ilemi, 0xsandeshk ]
     config:
       tags: [ 'solana','dex' ]
     description: >
@@ -59,7 +55,6 @@ models:
   - name: meteora_v4_solana_base_trades
     meta:
       blockchain: solana
-      contributors: [ 0xsandeshk ]
     config:
       tags: [ 'solana','dex' ]
     description: >
@@ -73,7 +68,6 @@ models:
   - name: meteora_v3_solana_base_trades
     meta:
       blockchain: solana
-      contributors: [ 0xsandeshk ]
     config:
       tags: [ 'solana','dex' ]
     description: >
@@ -84,10 +78,24 @@ models:
           arguments:
             combination_of_columns: [ 'tx_id', 'outer_instruction_index', 'inner_instruction_index', 'tx_index', 'block_month' ]
 
+  - name: meteora_v3_solana_excluded_mints
+    meta:
+      blockchain: solana
+    config:
+      tags: [ 'static' ]
+    description: >
+        synthetic VDOR/Vanguard mint cohort excluded from meteora_v3_solana_base_trades
+        due to same-tx WSOL round-trip volume
+    columns:
+      - name: token_mint_address
+        description: mint address excluded from meteora v3 base trades
+        tests:
+          - not_null
+          - unique
+
   - name: meteora_version_amm_base_trades
     meta:
       blockchain: solana
-      contributors: [krishgka]
     config:
       tags: ['solana','dex']
     description: >
@@ -96,7 +104,6 @@ models:
   - name: meteora_version_dlmm_base_trades
     meta:
       blockchain: solana
-      contributors: [krishgka]
     config:
       tags: ['solana','dex']
     description: >
@@ -105,7 +112,6 @@ models:
   - name: meteora_version_cpamm_base_trades
     meta:
       blockchain: solana
-      contributors: [krishgka]
     config:
       tags: ['solana','dex']
     description: >

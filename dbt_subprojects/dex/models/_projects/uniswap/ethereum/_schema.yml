@@ -7,7 +7,6 @@ models:
       blockchain: ethereum
       sector: dex
       project: uniswap
-      contributors: Henrystats
     config:
       tags: ['ethereum', 'pools', 'liquidity', 'uniswap']
     description: >
@@ -53,7 +52,6 @@ models:
       blockchain: ethereum
       sector: dex
       project: uniswap
-      contributors: Henrystats, hildobby
     config:
       tags: ['ethereum', 'pools', 'liquidity', 'uniswap']
     description: >
@@ -81,7 +79,6 @@ models:
       blockchain: ethereum
       sector: dex
       project: uniswap
-      contributors: Henrystats, hildobby
     config:
       tags: ['ethereum', 'pools', 'liquidity', 'uniswap']
     description: >
@@ -109,7 +106,6 @@ models:
       blockchain: ethereum
       sector: dex
       project: uniswap
-      contributors: Henrystats, hildobby
     config:
       tags: ['ethereum', 'pools', 'liquidity', 'uniswap']
     description: >
@@ -138,7 +134,6 @@ models:
       blockchain: ethereum
       sector: dex
       project: uniswap
-      contributors: Henrystats
     config:
       tags: ['ethereum', 'pools', 'liquidity', 'uniswap', 'sqrtpricex96']
     description: >
@@ -176,7 +171,6 @@ models:
       blockchain: ethereum
       sector: dex
       project: uniswap
-      contributors: irishlatte19, Henrystats
     config:
       tags: ['ethereum', 'pools', 'liquidity', 'uniswap']
     description: >
@@ -236,7 +230,6 @@ models:
       blockchain: ethereum
       sector: dex
       project: uniswap
-      contributors: Henrystats
     config:
       tags: ['ethereum', 'pools', 'liquidity', 'uniswap']
     description: >
@@ -271,7 +264,6 @@ models:
       blockchain: ethereum
       sector: dex
       project: uniswap
-      contributors: Henrystats
     config:
       tags: ['ethereum', 'pools', 'liquidity', 'uniswap']
     description: >
@@ -306,7 +298,6 @@ models:
       blockchain: ethereum
       sector: dex
       project: uniswap
-      contributors: Henrystats
     config:
       tags: ['ethereum', 'pools', 'liquidity', 'uniswap']
     description: >
@@ -340,7 +331,6 @@ models:
     meta:
       blockchain: ethereum
       sector: dex
-      contributors: Henrystats
     config:
       tags: [ 'dex' ]
     data_tests:
@@ -355,7 +345,6 @@ models:
     meta:
       blockchain: ethereum
       sector: dex
-      contributors: Henrystats
     config:
       tags: [ 'dex' ]
     data_tests:
@@ -370,7 +359,6 @@ models:
     meta:
       blockchain: ethereum
       sector: dex
-      contributors: Henrystats
     config:
       tags: [ 'dex' ]
     data_tests:
@@ -386,7 +374,6 @@ models:
       blockchain: ethereum
       sector: dex
       project: uniswap
-      contributors: thevaizman
     config:
       tags: ['ethereum', 'dex', 'trades', 'uniswap', 'v4']
     description: >
@@ -400,6 +387,16 @@ models:
             combination_of_columns:
               - tx_hash
               - evt_index
+      - check_dex_base_trades_seed:
+          arguments:
+            seed_file: ref('uniswap_ethereum_base_trades_seed')
+            filter:
+              version: 4
+      - check_seed:
+          arguments:
+            seed_file: ref('uniswap_v4_ethereum_taker_seed')
+            match_columns: ['tx_hash', 'evt_index']
+            check_columns: ['token_bought_address', 'taker']
     columns:
       - name: tx_hash
         data_tests:
@@ -413,7 +410,6 @@ models:
       blockchain: ethereum
       sector: dex_aggregator
       project: uniswap
-      contributors: thevaizman
     config:
       tags: ['ethereum', 'dex_aggregator', 'trades', 'uniswap', 'v4']
     description: >
@@ -439,3 +435,45 @@ models:
       - name: evt_index
         data_tests:
           - not_null
+
+  - name: uniswap_v4_ethereum_sqrtpricex96_monthly
+    meta:
+      blockchain: ethereum
+      sector: dex
+      project: uniswap
+    config:
+      tags: ['ethereum', 'pools', 'liquidity', 'uniswap', 'sqrtpricex96']
+    description: >
+      Sparse monthly-latest sqrtPriceX96 rollup: one row per pool per active month (that month's latest price).
+      Seed companion for uniswap_v4_ethereum_sqrtpricex96: lets the price builder avoid
+      self-scanning its full history every run to recover each pool's previous price.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - blockchain
+              - id
+              - block_month
+    columns:
+      - name: blockchain
+        description: "Blockchain"
+        data_tests:
+          - not_null
+      - name: id
+        description: "Pool ID"
+        data_tests:
+          - not_null
+      - name: block_month
+        description: "Calendar month (date-truncated) of the price event; merge/partition key"
+        data_tests:
+          - not_null
+      - name: block_time
+        description: "Block time of this pool's latest price event in the month"
+      - name: block_number
+        description: "Block number of this pool's latest price event in the month"
+      - name: evt_index
+        description: "Event index of this pool's latest price event in the month"
+      - name: block_index_sum
+        description: "Monotonic block/tx/evt ordinal of the month's latest price event"
+      - name: sqrtpricex96
+        description: "Pool price (sqrtPriceX96) at the month's latest price event"

@@ -11,7 +11,8 @@
 }}
 
 {% set base_models = [
-    ref('defiswap_ethereum_base_trades')
+    ref('aero_ethereum_base_trades')
+    , ref('defiswap_ethereum_base_trades')
     , ref('uniswap_v4_ethereum_base_trades')
     , ref('uniswap_v2_ethereum_base_trades')
     , ref('uniswap_v3_ethereum_base_trades')
@@ -55,6 +56,11 @@
     , ref('supernova_v2_ethereum_base_trades')
     , ref('supernova_v3_ethereum_base_trades')
     , ref('zeroex_ethereum_base_trades')
+    , ref('zeroex_settler_ethereum_base_trades')
+    , ref('origin_arm_ethereum_base_trades')
+    , ref('lista_smartswap_ethereum_base_trades')
+    , ref('agra_ethereum_base_trades')
+    , ref('metric_ethereum_base_trades')
 ] %}
 WITH base AS (
     {{ dex_base_trades_macro(

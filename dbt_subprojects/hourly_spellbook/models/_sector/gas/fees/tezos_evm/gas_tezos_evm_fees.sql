@@ -8,6 +8,7 @@
     materialized = 'incremental',
     file_format = 'delta',
     incremental_strategy = 'merge',
+    merge_skip_unchanged = true,
     unique_key = ['block_month', 'tx_hash'],
     incremental_predicates = [incremental_predicate('DBT_INTERNAL_DEST.block_time')]
   )
@@ -64,9 +65,19 @@ base_model as (
     on txns.block_number = blocks.number
     {% if is_incremental() -%}
     and {{ incremental_predicate('blocks.time') }}
+    {% elif target.name == 'ci' -%}
+    and (
+        blocks.time >= current_date - interval '1' day
+        or txns.hash in (select tx_hash from {{ref('evm_gas_fees')}})
+    )
     {% endif %}
   {% if is_incremental() -%}
   where {{ incremental_predicate('txns.block_time') }}
+  {% elif target.name == 'ci' -%}
+  where (
+      txns.block_time >= current_date - interval '1' day
+      or txns.hash in (select tx_hash from {{ref('evm_gas_fees')}})
+  )
   {% endif %}
 )
 

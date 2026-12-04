@@ -50,6 +50,8 @@
     , ref('eulerswap_bnb_base_trades')
     , ref('zeroex_bnb_base_trades')
     , ref('tessera_v_bnb_base_trades')
+    , ref('zeroex_settler_bnb_base_trades')
+    , ref('metric_bnb_base_trades')
 ] %}
 
 {{ dex_base_trades_macro(

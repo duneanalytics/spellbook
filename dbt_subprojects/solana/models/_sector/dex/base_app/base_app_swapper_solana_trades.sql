@@ -4,6 +4,7 @@
     partition_by = ['block_month'],
     materialized = 'incremental',
     incremental_strategy = 'merge',
+    merge_skip_unchanged = true,
     incremental_predicates = [incremental_predicate('DBT_INTERNAL_DEST.block_time')],
     unique_key = ['block_month', 'block_slot', 'tx_index', 'outer_instruction_index', 'inner_instruction_index']
    )
@@ -79,26 +80,15 @@ with filtered_transactions as (
             {% else %}
                 and trades.block_time >= timestamp '{{query_start_date}}'
             {% endif %}
-    ),
-    highest_inner_instruction_index_for_each_trade as (
-        select
-            tx_id,
-            block_date,
-            outer_instruction_index,
-            max(inner_instruction_index) as highest_inner_instruction_index
-        from trades
-        group by tx_id, block_date, outer_instruction_index
     )
 select
     trades.*,
     if(
-        inner_instruction_index = highest_inner_instruction_index, true, false
+        inner_instruction_index
+        = max(inner_instruction_index) over (
+            partition by tx_id, block_date, outer_instruction_index
+        ),
+        true,
+        false
     ) as is_last_trade_in_transaction
 from trades
-join
-    highest_inner_instruction_index_for_each_trade
-    on (
-        trades.block_date = highest_inner_instruction_index_for_each_trade.block_date
-        and trades.tx_id = highest_inner_instruction_index_for_each_trade.tx_id
-        and trades.outer_instruction_index = highest_inner_instruction_index_for_each_trade.outer_instruction_index
-    )

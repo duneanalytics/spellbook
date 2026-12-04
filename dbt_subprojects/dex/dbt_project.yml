@@ -17,6 +17,9 @@ flags:
   require_certificate_validation: true
 
 vars:
+  # Merged into table DDL before model properties; +properties would be replaced wholesale.
+  dune_default_table_properties:
+    change_data_feed_enabled: 'true'
   freshness: 'hourly'
   DBT_ENV_CUSTOM_ENV_S3_BUCKET: "{{ env_var('DBT_ENV_CUSTOM_ENV_S3_BUCKET', 'local') }}"
   DBT_ENV_INCREMENTAL_TIME: "{{ env_var('DBT_ENV_INCREMENTAL_TIME', '3') }}"
@@ -62,8 +65,6 @@ models:
       - sql: "{{ set_trino_session_property(is_materialized(model), 'writer_scaling_min_data_processed', model.config.get('writer_min_size', '500MB')) }}"
         transaction: true
       - sql: "{{ set_trino_session_property(is_materialized(model), 'task_scale_writers_enabled', false) }}"
-        transaction: true
-      - sql: "{{ optimize_spell(this, model.config.materialized) }}"
         transaction: true
       - sql: "{{ mark_as_spell(this, model.config.materialized) }}"
         transaction: true

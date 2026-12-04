@@ -11,7 +11,8 @@
 }}
 
 {% set base_models = [
-    ref('uniswap_v4_base_base_trades')
+    ref('aero_base_base_trades')
+    , ref('uniswap_v4_base_base_trades')
     , ref('uniswap_v3_base_base_trades')
     , ref('uniswap_v2_base_base_trades')
     , ref('sushiswap_v1_base_base_trades')
@@ -70,6 +71,8 @@
     , ref('carbon_defi_base_base_trades')
     , ref('elfomofi_base_base_trades')
     , ref('tessera_v_base_base_trades')
+    , ref('zeroex_settler_base_base_trades')
+    , ref('metric_base_base_trades')
 ] %}
 
 {{ dex_base_trades_macro(

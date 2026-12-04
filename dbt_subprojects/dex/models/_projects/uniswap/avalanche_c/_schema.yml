@@ -7,7 +7,6 @@ models:
       blockchain: avalanche_c
       sector: dex
       project: uniswap
-      contributors: Henrystats
     config:
       tags: ['avalanche_c', 'pools', 'liquidity', 'uniswap']
     description: >
@@ -53,7 +52,6 @@ models:
       blockchain: avalanche_c
       sector: dex
       project: uniswap
-      contributors: Henrystats
     config:
       tags: ['avalanche_c', 'pools', 'liquidity', 'uniswap']
     description: >
@@ -81,7 +79,6 @@ models:
       blockchain: avalanche_c
       sector: dex
       project: uniswap
-      contributors: Henrystats
     config:
       tags: ['avalanche_c', 'pools', 'liquidity', 'uniswap']
     description: >
@@ -109,7 +106,6 @@ models:
       blockchain: avalanche_c
       sector: dex
       project: uniswap
-      contributors: Henrystats
     config:
       tags: ['avalanche_c', 'pools', 'liquidity', 'uniswap']
     description: >
@@ -138,7 +134,6 @@ models:
       blockchain: avalanche_c
       sector: dex
       project: uniswap
-      contributors: Henrystats
     config:
       tags: ['avalanche_c', 'pools', 'liquidity', 'uniswap', 'sqrtpricex96']
     description: >
@@ -176,7 +171,6 @@ models:
       blockchain: avalanche_c
       sector: dex
       project: uniswap
-      contributors: irishlatte19, Henrystats
     config:
       tags: ['avalanche_c', 'pools', 'liquidity', 'uniswap']
     description: >
@@ -231,7 +225,6 @@ models:
       blockchain: avalanche_c
       sector: dex
       project: uniswap
-      contributors: Henrystats
     config:
       tags: ['avalanche_c', 'pools', 'liquidity', 'uniswap']
     description: >
@@ -266,7 +259,6 @@ models:
       blockchain: avalanche_c
       sector: dex
       project: uniswap
-      contributors: Henrystats
     config:
       tags: ['avalanche_c', 'pools', 'liquidity', 'uniswap']
     description: >
@@ -301,7 +293,6 @@ models:
       blockchain: avalanche_c
       sector: dex
       project: uniswap
-      contributors: Henrystats
     config:
       tags: ['avalanche_c', 'pools', 'liquidity', 'uniswap']
     description: >
@@ -335,7 +326,6 @@ models:
     meta:
       blockchain: avalanche_c
       sector: dex
-      contributors: Henrystats
     config:
       tags: [ 'dex' ]
     data_tests:
@@ -351,7 +341,6 @@ models:
       blockchain: avalanche_c
       sector: dex
       project: uniswap
-      contributors: thevaizman
     config:
       tags: ['avalanche_c', 'dex', 'trades', 'uniswap', 'v4']
     description: >
@@ -378,7 +367,6 @@ models:
       blockchain: avalanche_c
       sector: dex_aggregator
       project: uniswap
-      contributors: thevaizman
     config:
       tags: ['avalanche_c', 'dex_aggregator', 'trades', 'uniswap', 'v4']
     description: >
@@ -399,3 +387,45 @@ models:
       - name: evt_index
         data_tests:
           - not_null
+
+  - name: uniswap_v4_avalanche_c_sqrtpricex96_monthly
+    meta:
+      blockchain: avalanche_c
+      sector: dex
+      project: uniswap
+    config:
+      tags: ['avalanche_c', 'pools', 'liquidity', 'uniswap', 'sqrtpricex96']
+    description: >
+      Sparse monthly-latest sqrtPriceX96 rollup: one row per pool per active month (that month's latest price).
+      Seed companion for uniswap_v4_avalanche_c_sqrtpricex96: lets the price builder avoid
+      self-scanning its full history every run to recover each pool's previous price.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - blockchain
+              - id
+              - block_month
+    columns:
+      - name: blockchain
+        description: "Blockchain"
+        data_tests:
+          - not_null
+      - name: id
+        description: "Pool ID"
+        data_tests:
+          - not_null
+      - name: block_month
+        description: "Calendar month (date-truncated) of the price event; merge/partition key"
+        data_tests:
+          - not_null
+      - name: block_time
+        description: "Block time of this pool's latest price event in the month"
+      - name: block_number
+        description: "Block number of this pool's latest price event in the month"
+      - name: evt_index
+        description: "Event index of this pool's latest price event in the month"
+      - name: block_index_sum
+        description: "Monotonic block/tx/evt ordinal of the month's latest price event"
+      - name: sqrtpricex96
+        description: "Pool price (sqrtPriceX96) at the month's latest price event"

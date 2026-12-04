@@ -30,7 +30,33 @@ on:
         default: ''
 
 jobs:
+  # Reads the prod manifest from S3 with the CI role. It runs no PR code, so the OIDC token and
+  # AWS credentials stay out of the dbt job, which compiles untrusted dbt code from forks.
+  fetch-manifest:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    steps:
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@e7f100cf4c008499ea8adda475de1042d6975c7b # v6
+        with:
+          role-to-assume: ${{ secrets.SPELLBOOK_CI_IAM_ROLE }}
+          aws-region: eu-west-1
+
+      - name: Get latest manifest
+        run: aws s3 cp "s3://manifest-spellbook-dunesql/${{ inputs.project }}/manifest.json" manifest.json
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        with:
+          name: prod-manifest-${{ inputs.project }}
+          path: manifest.json
+          retention-days: 1
+          overwrite: true
+
   dbt-test:
+    needs: fetch-manifest
+    # Run even when the manifest fetch failed, so the final step reports the failure to the PR
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -51,7 +77,7 @@ jobs:
             -f "target_url=${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
 
       - name: Check out repository code (trusted)
-        uses: actions/checkout@v6
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6
 
       - name: Drop main-branch dbt code
         if: inputs.trigger_run_id != ''
@@ -59,7 +85,7 @@ jobs:
 
       - name: Download PR dbt subprojects (untrusted)
         if: inputs.trigger_run_id != ''
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
         with:
           name: dbt_subprojects
           path: dbt_subprojects
@@ -68,7 +94,7 @@ jobs:
 
       - name: Download PR sources (untrusted)
         if: inputs.trigger_run_id != ''
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
         with:
           name: sources
           path: sources
@@ -77,7 +103,7 @@ jobs:
 
       - name: Download PR shared macros (untrusted)
         if: inputs.trigger_run_id != ''
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
         with:
           name: dbt_macros_shared
           path: dbt_macros/shared
@@ -85,12 +111,12 @@ jobs:
           github-token: ${{ github.token }}
 
       - name: Set up Python 3.13
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6
         with:
           python-version: "3.13"
 
       - name: Set up uv
-        uses: astral-sh/setup-uv@v8.1.0
+        uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b # v8.1.0
         with:
           enable-cache: true
 
@@ -109,12 +135,14 @@ jobs:
           CI_ID="${{ inputs.pr_number != '' && format('pr{0}', inputs.pr_number) || 'manual' }}"
           echo "DBT_CI_SCHEMA=dune_spellbook_ci__tmp_${CI_ID}_${{ github.run_id }}_${{ github.run_attempt }}" >> $GITHUB_ENV
           echo "PROFILE=--profiles-dir $HOME/.dbt --profile dunesql --target ci" >> $GITHUB_ENV
-          echo "S3_LOCATION=s3://manifest-spellbook-dunesql/${{inputs.project}}" >> $GITHUB_ENV
           PROJECT_DIR=dbt_subprojects/${{ inputs.project }}
           echo "PROJECT_DIR=$PROJECT_DIR" >> $GITHUB_ENV
 
       - name: Get latest manifest
-        run: "aws s3 cp $S3_LOCATION/manifest.json $PROJECT_DIR/manifest.json --no-sign-request --region=eu-west-1"
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: prod-manifest-${{ inputs.project }}
+          path: dbt_subprojects/${{ inputs.project }}
 
       - name: dbt dependencies
         working-directory: ${{env.PROJECT_DIR}}
@@ -125,6 +153,9 @@ jobs:
 
       - name: dbt compile to create manifest to compare to
         run: "uv run dbt --warn-error compile $PROFILE --project-dir ${PROJECT_DIR}"
+
+      - name: Validate meta.monitoring declarations
+        run: "uv run python scripts/validate_monitoring.py --manifest ${PROJECT_DIR}/target/manifest.json"
 
       - name: check schemas
         run: "uv run bash ./scripts/check_schema.sh"

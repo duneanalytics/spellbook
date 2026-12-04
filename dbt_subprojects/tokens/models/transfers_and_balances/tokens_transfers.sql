@@ -2,6 +2,7 @@
     'abstract'
     ,'apechain'
     ,'arbitrum'
+    ,'arc'
     ,'avalanche_c'
     ,'b3'
     ,'base'
@@ -12,10 +13,13 @@
     ,'boba'
     ,'celo'
     ,'corn'
+    ,'cronos'
     ,'degen'
+    ,'elysium'
     ,'ethereum'
     ,'fantom'
     ,'flare'
+    ,'flow'
     ,'gnosis'
     ,'hemi'
     ,'henesys'
@@ -36,6 +40,7 @@
     ,'plasma'
     ,'plume'
     ,'polygon'
+    ,'robinhood'
     ,'ronin'
     ,'rise'
     ,'scroll'
@@ -64,13 +69,15 @@
 {{ config(
         schema = 'tokens'
         , alias = 'transfers'
+        , filtering_columns = ['block_month', 'blockchain']
         , post_hook='{{ expose_spells(blockchains = \'["' + chains | join('","') + '"]\',
                                         spell_type = "sector",
-                                        spell_name = "tokens",
-                                        contributors = \'["aalan3", "jeff-dude", "0xBoxer", "hildobby", "0xRob", "hosuke", "tomfutago"]\') }}'
+                                        spell_name = "tokens") }}'
         )
 }}
 
+{# Tron transfers are built in this subproject. Every other chain's table is written outside
+   Spellbook, so it is read by source(). #}
 SELECT *
 FROM (
     {% for chain in chains %}
@@ -97,7 +104,11 @@ FROM (
         , price_usd
         , amount_usd
         , _updated_at
-    FROM {{ ref('tokens_'~chain~'_transfers') }}
+    {% if chain == 'tron' -%}
+    FROM {{ ref('tokens_tron_transfers') }}
+    {% else -%}
+    FROM {{ source('tokens_' ~ chain, 'transfers') }}
+    {% endif -%}
     {% if not loop.last %}
     UNION ALL
     {% endif %}

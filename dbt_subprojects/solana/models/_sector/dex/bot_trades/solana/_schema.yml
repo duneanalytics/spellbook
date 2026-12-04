@@ -5,100 +5,98 @@ models:
     meta:
       blockchain: solana
       sector: dex
-      contributors: ["whale_hunter", "hosuke"]
     config:
       tags: ["solana", "dex", "bot", "trades"]
       description: >
         Trades by trading bots on Solana
-      columns:
-        - &bot
-          name: bot
-          description: "Trading bot which executed the trade"
-        - &blockchain
-          name: blockchain
-          description: "Blockchain which the DEX is deployed"
-        - &block_time
-          name: block_time
-          description: "UTC event block time of each DEX trade"
-        - &block_date
-          name: block_date
-          description: "UTC event block date of each DEX trade"
-        - &block_month
-          name: block_month
-          description: "UTC event block month of each DEX trade"
-        - &amount_usd
-          name: amount_usd
-          description: "USD value of the trade at time of execution"
-        - &type
-          name: type
-          description: "Wether the trade is a buy or sell"
-        - &token_bought_amount
-          name: token_bought_amount
-          description: "Value of the token bought at time of execution in the original currency"
-        - &token_bought_symbol
-          name: token_bought_symbol
-          description: "Token symbol for token bought in the trade"
-        - &token_bought_address
-          name: token_bought_address
-          description: "Contract address of the token bought"
-        - &token_sold_amount
-          name: token_sold_amount
-          description: "Value of the token sold at time of execution in the original currency"
-        - &token_sold_symbol
-          name: token_sold_symbol
-          description: "Token symbol for token sold in the trade"
-        - &token_sold_address
-          name: token_sold_address
-          description: "Contract address of the token sold"
-        - &fee_usd
-          name: fee_usd
-          description: "USD value of the fee at time of execution"
-        - &fee_token_amount
-          name: fee_token_amount
-          description: "Value of the fee paid at time of execution in the original currency"
-        - &fee_token_symbol
-          name: fee_token_symbol
-          description: "Token symbol for fee token"
-        - &fee_token_address
-          name: fee_token_address
-          description: "Contract address of the fee token"
-        - &project
-          name: project
-          description: "Project name of the DEX"
-        - &version
-          name: version
-          description: "Version of the contract built and deployed by the DEX project"
-        - &token_pair
-          name: token_pair
-          description: "Token symbol pair for each token involved in the trade"
-        - &project_contract_address
-          name: project_contract_address
-          description: "Project contract address which executed the trade on the blockchain"
-        - &user
-          name: user
-          description: "Address which initiated the trade"
-        - &tx_id
-          name: tx_id
-          description: "Unique transaction hash value tied to each transaction on the DEX"
-        - &tx_index
-          name: tx_index
-          description: "Index of the corresponding trade event"
-        - &outer_instruction_index
-          name: outer_instruction_index
-          description: "Index of the outer instruction in the transaction"
-        - &inner_instruction_index
-          name: inner_instruction_index
-          description: "Index of the inner instruction in the transaction"
-        - &is_last_trade_in_transaction
-          name: is_last_trade_in_transaction
-          description: "Wether the trade is the last hop of the trade transaction, in case of a multi-hop trade"
+    columns:
+      - &bot
+        name: bot
+        description: "Trading bot which executed the trade"
+      - &blockchain
+        name: blockchain
+        description: "Blockchain which the DEX is deployed"
+      - &block_time
+        name: block_time
+        description: "UTC event block time of each DEX trade"
+      - &block_date
+        name: block_date
+        description: "UTC event block date of each DEX trade"
+      - &block_month
+        name: block_month
+        description: "UTC event block month of each DEX trade"
+      - &amount_usd
+        name: amount_usd
+        description: "USD value of the trade at time of execution"
+      - &type
+        name: type
+        description: "Wether the trade is a buy or sell"
+      - &token_bought_amount
+        name: token_bought_amount
+        description: "Value of the token bought at time of execution in the original currency"
+      - &token_bought_symbol
+        name: token_bought_symbol
+        description: "Token symbol for token bought in the trade"
+      - &token_bought_address
+        name: token_bought_address
+        description: "Contract address of the token bought"
+      - &token_sold_amount
+        name: token_sold_amount
+        description: "Value of the token sold at time of execution in the original currency"
+      - &token_sold_symbol
+        name: token_sold_symbol
+        description: "Token symbol for token sold in the trade"
+      - &token_sold_address
+        name: token_sold_address
+        description: "Contract address of the token sold"
+      - &fee_usd
+        name: fee_usd
+        description: "USD value of the fee at time of execution"
+      - &fee_token_amount
+        name: fee_token_amount
+        description: "Value of the fee paid at time of execution in the original currency"
+      - &fee_token_symbol
+        name: fee_token_symbol
+        description: "Token symbol for fee token"
+      - &fee_token_address
+        name: fee_token_address
+        description: "Contract address of the fee token"
+      - &project
+        name: project
+        description: "Project name of the DEX"
+      - &version
+        name: version
+        description: "Version of the contract built and deployed by the DEX project"
+      - &token_pair
+        name: token_pair
+        description: "Token symbol pair for each token involved in the trade"
+      - &project_contract_address
+        name: project_contract_address
+        description: "Project contract address which executed the trade on the blockchain"
+      - &user
+        name: user
+        description: "Address which initiated the trade"
+      - &tx_id
+        name: tx_id
+        description: "Unique transaction hash value tied to each transaction on the DEX"
+      - &tx_index
+        name: tx_index
+        description: "Index of the corresponding trade event"
+      - &outer_instruction_index
+        name: outer_instruction_index
+        description: "Index of the outer instruction in the transaction"
+      - &inner_instruction_index
+        name: inner_instruction_index
+        description: "Index of the inner instruction in the transaction"
+      - &is_last_trade_in_transaction
+        name: is_last_trade_in_transaction
+        description: "Wether the trade is the last hop of the trade transaction, in case of a multi-hop trade"
 
   - name: trojan_solana_bot_trades
     meta:
       blockchain: solana
       sector: dex
       project: trojan
-      contributors: whale_hunter
     config:
       tags: ["solana", "dex", "bot", "trojan", "trades"]
     description: >
@@ -122,7 +120,6 @@ models:
       blockchain: solana
       sector: dex
       project: banana_gun
-      contributors: whale_hunter
     config:
       tags: ["solana", "dex", "banana_gun", "trades"]
     description: >
@@ -146,7 +143,6 @@ models:
       blockchain: solana
       sector: dex
       project: sol_trading_bot
-      contributors: whale_hunter
     config:
       tags: ["solana", "dex", "soltradingbot", "trades"]
     description: >
@@ -170,7 +166,6 @@ models:
       blockchain: solana
       sector: dex
       project: pepe_boost
-      contributors: whale_hunter
     config:
       tags: ["solana", "dex", "pepeboost", "trades"]
     description: >
@@ -194,7 +189,6 @@ models:
       blockchain: solana
       sector: dex
       project: maestro
-      contributors: whale_hunter
     config:
       tags: ["solana", "dex", "maestro", "trades"]
     description: >
@@ -218,7 +212,6 @@ models:
       blockchain: solana
       sector: dex
       project: shuriken
-      contributors: whale_hunter
     config:
       tags: ["solana", "dex", "shuriken", "trades"]
     description: >
@@ -242,7 +235,6 @@ models:
       blockchain: solana
       sector: dex
       project: magnum
-      contributors: whale_hunter
     config:
       tags: ["solana", "dex", "magnum", "trades"]
     description: >
@@ -266,7 +258,6 @@ models:
       blockchain: solana
       sector: dex
       project: readyswap
-      contributors: whale_hunter
     config:
       tags: ["solana", "dex", "readyswap", "trades"]
     description: >
@@ -290,7 +281,6 @@ models:
       blockchain: solana
       sector: dex
       project: sol_gun
-      contributors: whale_hunter
     config:
       tags: ["solana", "dex", "solgun", "trades"]
     description: >
@@ -314,7 +304,6 @@ models:
       blockchain: solana
       sector: dex
       project: looter
-      contributors: whale_hunter
     config:
       tags: ["solana", "dex", "looter", "trades"]
     description: >
@@ -338,7 +327,6 @@ models:
       blockchain: solana
       sector: dex
       project: consortium_key
-      contributors: clizzard
     config:
       tags: ["solana", "dex", "consortium_key", "trades"]
     description: >
@@ -362,7 +350,6 @@ models:
       blockchain: solana
       sector: dex
       project: wifbot
-      contributors: whale_hunter
     config:
       tags: ["solana", "dex", "wifbot", "trades"]
     description: >
@@ -386,7 +373,6 @@ models:
       blockchain: solana
       sector: dex
       project: soul_sniper
-      contributors: whale_hunter
     config:
       tags: ["solana", "dex", "soul_sniper", "trades"]
     description: >
@@ -410,14 +396,14 @@ models:
       blockchain: solana
       sector: dex
       project: consortium_key
-      contributors: whale_hunter
     description: >
       consortium_key users on Solana
     config:
       tags: ["solana", "dex", "bot_trades"]
-      columns:
-        - name: user
-          data_tests: unique
+    columns:
+      - name: user
+        data_tests:
+          - unique
     data_tests:
       - dbt_utils.unique_combination_of_columns:
           arguments:
@@ -429,21 +415,20 @@ models:
       blockchain: solana
       sector: dex
       project: soul_sniper
-      contributors: whale_hunter
     description: >
       soul_sniper users on Solana
     config:
       tags: ["solana", "dex", "bot_trades"]
-      columns:
-        - name: user
-          data_tests: unique
+    columns:
+      - name: user
+        data_tests:
+          - unique
 
   - name: tirador_solana_bot_trades
     meta:
       blockchain: solana
       sector: dex
       project: tirador
-      contributors: whale_hunter
     config:
       tags: ["solana", "dex", "tirador", "trades"]
     description: >
@@ -467,7 +452,6 @@ models:
       blockchain: solana
       sector: dex
       project: unibot
-      contributors: whale_hunter
     config:
       tags: ["solana", "dex", "unibot", "trades"]
     description: >
@@ -491,7 +475,6 @@ models:
       blockchain: solana
       sector: dex
       project: mev_x
-      contributors: whale_hunter
     config:
       tags: ["solana", "dex", "mev_x", "trades"]
     description: >
@@ -515,7 +498,6 @@ models:
       blockchain: solana
       sector: dex
       project: alpha_dex
-      contributors: whale_hunter
     config:
       tags: ["solana", "dex", "alpha_dex", "trades"]
     description: >
@@ -539,21 +521,20 @@ models:
       blockchain: solana
       sector: dex
       project: alpha_dex
-      contributors: whale_hunter
     description: >
       alpha_dex users on Solana
     config:
       tags: ["solana", "dex", "bot_trades"]
-      columns:
-        - name: user
-          data_tests: unique
+    columns:
+      - name: user
+        data_tests:
+          - unique
 
   - name: jupbot_solana_bot_trades
     meta:
       blockchain: solana
       sector: dex
       project: jupbot
-      contributors: whale_hunter
     config:
       tags: ["solana", "dex", "jupbot", "trades"]
     description: >
@@ -577,7 +558,6 @@ models:
       blockchain: solana
       sector: dex
       project: pinkpunk
-      contributors: whale_hunter
     config:
       tags: ["solana", "dex", "pinkpunk", "trades"]
     description: >
@@ -601,7 +581,6 @@ models:
       blockchain: solana
       sector: dex
       project: falcon
-      contributors: whale_hunter
     config:
       tags: ["solana", "dex", "falcon", "trades"]
     description: >
@@ -625,7 +604,6 @@ models:
       blockchain: solana
       sector: dex
       project: bloom
-      contributors: whale_hunter
     config:
       tags: ["solana", "dex", "bloom", "trades"]
     description: >
@@ -649,7 +627,6 @@ models:
       blockchain: solana
       sector: dex
       project: autosnipe
-      contributors: whale_hunter
     config:
       tags: ["solana", "dex", "autosnipe", "trades"]
     description: >
@@ -673,7 +650,6 @@ models:
       blockchain: solana
       sector: dex
       project: bitfoot
-      contributors: whale_hunter
     config:
       tags: ["solana", "dex", "bitfoot", "trades"]
     description: >
@@ -697,7 +673,6 @@ models:
       blockchain: solana
       sector: dex
       project: tradewiz
-      contributors: whale_hunter
     config:
       tags: ["solana", "dex", "tradewiz", "trades"]
     description: >
@@ -721,7 +696,6 @@ models:
       blockchain: solana
       sector: dex
       project: ChainSwap
-      contributors: whale_hunter
     config:
       tags: ["solana", "dex", "cswap", "trades"]
     description: >
@@ -745,7 +719,6 @@ models:
       blockchain: solana
       sector: dex
       project: prophetbots
-      contributors: whale_hunter
     config:
       tags: ["solana", "dex", "prophetbots", "trades"]
     description: >
@@ -769,7 +742,6 @@ models:
       blockchain: solana
       sector: dex
       project: nova
-      contributors: whale_hunter
     config:
       tags: ["solana", "dex", "nova", "trades"]
     description: >
@@ -793,7 +765,6 @@ models:
       blockchain: solana
       sector: dex
       project: sanji
-      contributors: whale_hunter
     config:
       tags: ["solana", "dex", "sanji", "trades"]
     description: >
@@ -817,7 +788,6 @@ models:
       blockchain: solana
       sector: dex
       project: padre
-      contributors: clizzard
     config:
       tags: ["solana", "dex", "padre", "trades"]
     description: >
@@ -841,14 +811,14 @@ models:
       blockchain: solana
       sector: dex
       project: padre
-      contributors: whale_hunter
     description: >
       padre users on Solana
     config:
       tags: ["solana", "dex", "bot_trades"]
-      columns:
-        - name: user
-          data_tests: unique
+    columns:
+      - name: user
+        data_tests:
+          - unique
     data_tests:
       - dbt_utils.unique_combination_of_columns:
           arguments:

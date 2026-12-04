@@ -124,6 +124,9 @@ sources:
   - name: cow_protocol_ink
     tables:
       - name: trades
+  - name: cow_protocol_robinhood
+    tables:
+      - name: trades
   - name: jelly_swap
     tables:
       - name: trades
@@ -131,6 +134,9 @@ sources:
     tables:
       - name: trades
   - name: zeroex_arbitrum
+    tables:
+      - name: settler_addresses
+  - name: zeroex_arc
     tables:
       - name: settler_addresses
   - name: zeroex_avalanche_c
@@ -151,13 +157,22 @@ sources:
   - name: zeroex_fantom
     tables:
       - name: settler_addresses
+  - name: zeroex_hyperevm
+    tables:
+      - name: settler_addresses
   - name: zeroex_linea
+    tables:
+      - name: settler_addresses
+  - name: zeroex_monad
     tables:
       - name: settler_addresses
   - name: zeroex_optimism
     tables:
       - name: settler_addresses
   - name: zeroex_polygon
+    tables:
+      - name: settler_addresses
+  - name: zeroex_robinhood
     tables:
       - name: settler_addresses
   - name: zeroex_unichain

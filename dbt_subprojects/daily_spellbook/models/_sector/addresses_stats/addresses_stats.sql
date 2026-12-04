@@ -1,5 +1,6 @@
 {% set chains = [
 	'arbitrum',
+	'arc',
 	'avalanche_c',
 	'base',
 	'bnb',
@@ -9,6 +10,7 @@
 	'monad',
 	'optimism',
 	'polygon',
+	'robinhood',
 	'sei',
 	'zksync',
 ] %}
@@ -17,10 +19,7 @@
 	schema='addresses',
 	alias='stats',
 	materialized='view',
-	post_hook='{{ expose_spells(blockchains = \'["' ~ chains | join('","') ~ '"]\',
-		spell_type = "sector",
-		spell_name = "addresses",
-		contributors = \'["kryptaki"]\') }}',
+	post_hook = '{{ hide_spells() }}',
 ) }}
 
 select

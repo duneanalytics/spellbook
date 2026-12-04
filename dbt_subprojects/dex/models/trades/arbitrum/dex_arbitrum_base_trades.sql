@@ -11,7 +11,8 @@
 }}
 
 {% set base_models = [
-    ref('uniswap_v4_arbitrum_base_trades')
+    ref('aero_arbitrum_base_trades')
+    , ref('uniswap_v4_arbitrum_base_trades')
     , ref('uniswap_v3_arbitrum_base_trades')
     , ref('uniswap_v2_arbitrum_base_trades')
     , ref('camelot_v2_arbitrum_base_trades')
@@ -64,6 +65,8 @@
     , ref('native_arbitrum_base_trades')
     , ref('eulerswap_arbitrum_base_trades')
     , ref('zeroex_arbitrum_base_trades')
+    , ref('zeroex_settler_arbitrum_base_trades')
+    , ref('metric_arbitrum_base_trades')
 ] %}
 
 {{ dex_base_trades_macro(

@@ -4,11 +4,11 @@ models:
   - name: zerofi_solana_stg_raw_swaps
     meta:
       blockchain: solana
-      contributors: [ Sector920 ]
     config:
       tags: [ 'solana','dex', 'zerofi' ]
     description: >
-      staging model for zerofi swap data from instruction_calls
+      staging model for zerofi swap data from instruction_calls.
+      Covers the Swap (0x06) and SwapV4 (0x10) instructions.
     data_tests:
       - dbt_utils.unique_combination_of_columns:
           arguments:
@@ -17,7 +17,6 @@ models:
   - name: zerofi_solana_base_trades
     meta:
       blockchain: solana
-      contributors: [ Sector920 ]
     config:
       tags: [ 'solana','dex', 'zerofi' ]
     description: >
@@ -31,7 +30,6 @@ models:
   - name: zerofi_solana_trades
     meta:
       blockchain: solana
-      contributors: [Sector920]
     config:
       tags: ['solana','dex', 'zerofi']
     description: >

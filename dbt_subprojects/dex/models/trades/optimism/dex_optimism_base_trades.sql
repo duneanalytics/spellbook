@@ -11,7 +11,8 @@
 }}
 
 {% set base_models = [
-    ref('uniswap_v4_optimism_base_trades')
+    ref('aero_optimism_base_trades')
+    , ref('uniswap_v4_optimism_base_trades')
     , ref('uniswap_v3_optimism_base_trades')
     , ref('uniswap_v2_optimism_base_trades')
     , ref('woofi_optimism_base_trades')
@@ -44,6 +45,7 @@
     , ref('bridgers_optimism_base_trades')
     , ref('saddle_finance_optimism_base_trades')
     , ref('zeroex_optimism_base_trades')
+    , ref('zeroex_settler_optimism_base_trades')
 ] %}
 
 {{ dex_base_trades_macro(

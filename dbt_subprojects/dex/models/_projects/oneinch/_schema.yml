@@ -3,9 +3,8 @@ version: 2
 models:
   - name: oneinch_ar
     meta:
-      blockchain: ['ethereum', 'bnb', 'polygon', 'arbitrum', 'avalanche_c', 'gnosis', 'optimism', 'fantom', 'base', 'zksync', 'linea', 'sonic', 'unichain']
+      blockchain: ['ethereum', 'bnb', 'polygon', 'arbitrum', 'avalanche_c', 'gnosis', 'optimism', 'fantom', 'base', 'zksync', 'linea', 'sonic', 'unichain', 'robinhood', 'cronos', 'monad', 'hyperevm', 'arc']
       sector: oneinch
-      contributors: ['max-morrow', 'grkhr']
     config:
       tags: ['oneinch', 'ar', 'calls']
     description: >
@@ -69,9 +68,8 @@ models:
 
   - name: oneinch_lo
     meta:
-      blockchain: ['ethereum', 'bnb', 'polygon', 'arbitrum', 'avalanche_c', 'gnosis', 'optimism', 'fantom', 'base', 'zksync', 'linea', 'sonic', 'unichain']
+      blockchain: ['ethereum', 'bnb', 'polygon', 'arbitrum', 'avalanche_c', 'gnosis', 'optimism', 'fantom', 'base', 'zksync', 'linea', 'sonic', 'unichain', 'robinhood', 'cronos', 'monad', 'hyperevm', 'arc']
       sector: oneinch
-      contributors: ['max-morrow', 'grkhr']
     config:
       tags: ['oneinch', 'lo', 'calls']
     description: >
@@ -135,9 +133,8 @@ models:
 
   - name: oneinch_cc
     meta:
-      blockchain: ['ethereum', 'bnb', 'polygon', 'arbitrum', 'avalanche_c', 'gnosis', 'optimism', 'fantom', 'base', 'zksync', 'linea', 'sonic', 'unichain']
+      blockchain: ['ethereum', 'bnb', 'polygon', 'arbitrum', 'avalanche_c', 'gnosis', 'optimism', 'fantom', 'base', 'zksync', 'linea', 'sonic', 'unichain', 'robinhood', 'cronos', 'monad', 'hyperevm', 'arc']
       sector: oneinch
-      contributors: ['max-morrow', 'grkhr']
     config:
       tags: ['oneinch', 'cc', 'calls']
     description: >
@@ -204,11 +201,91 @@ models:
       - name: native_price
       - name: native_decimals
 
+  - name: oneinch_cc_executions
+    meta:
+      blockchain: ['ethereum', 'bnb', 'polygon', 'arbitrum', 'avalanche_c', 'gnosis', 'optimism', 'base', 'zksync', 'linea', 'sonic', 'unichain', 'robinhood', 'cronos', 'monad', 'hyperevm', 'arc']
+      sector: oneinch
+    config:
+      tags: ['oneinch', 'cc', 'executions']
+    description: >
+        1inch cross-chain executions: one row per source-chain escrow creation, enriched with
+        every action of the trade collected across chains by order hash and hashlock
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - blockchain
+              - block_month
+              - tx_hash
+              - call_trace_address
+    columns:
+      - name: blockchain
+        data_tests:
+          - not_null
+      - name: chain_id
+      - name: block_number
+      - name: block_time
+      - name: tx_hash
+        data_tests:
+          - not_null
+      - name: tx_success
+      - name: tx_from
+      - name: tx_to
+      - name: tx_nonce
+      - name: tx_gas_used
+      - name: tx_gas_price
+      - name: tx_priority_fee_per_gas
+      - name: tx_index
+      - name: call_trace_address
+        data_tests:
+          - not_null
+      - name: call_success
+      - name: call_gas_used
+      - name: call_selector
+      - name: call_method
+      - name: call_from
+      - name: call_to
+      - name: call_output
+      - name: call_error
+      - name: call_type
+      - name: protocol
+      - name: protocol_version
+      - name: contract_name
+      - name: amount_usd
+      - name: execution_cost
+      - name: user
+      - name: receiver
+      - name: src_token_address
+      - name: src_token_amount
+      - name: src_executed_address
+      - name: src_executed_symbol
+      - name: src_executed_amount
+      - name: src_executed_amount_usd
+      - name: dst_blockchain
+      - name: dst_token_address
+      - name: dst_token_amount
+      - name: dst_executed_address
+      - name: dst_executed_symbol
+      - name: dst_executed_amount
+      - name: dst_executed_amount_usd
+      - name: order_hash
+      - name: hashlock
+      - name: actions
+      - name: complement
+      - name: remains
+      - name: flags
+      - name: minute
+      - name: block_date
+      - name: block_month
+        data_tests:
+          - not_null
+      - name: native_price
+      - name: native_decimals
+
   - name: oneinch_evms_transfers
     meta:
-      blockchain: ['ethereum', 'bnb', 'polygon', 'arbitrum', 'avalanche_c', 'gnosis', 'optimism', 'fantom', 'base', 'zksync', 'linea', 'sonic', 'unichain']
+      blockchain: ['ethereum', 'bnb', 'polygon', 'arbitrum', 'avalanche_c', 'gnosis', 'optimism', 'fantom', 'base', 'zksync', 'linea', 'sonic', 'unichain', 'robinhood', 'cronos', 'monad', 'hyperevm', 'arc']
       sector: oneinch
-      contributors: ['max-morrow', 'grkhr']
     config:
       tags: ['oneinch', 'transfers']
     description: >
@@ -263,9 +340,8 @@ models:
 
   - name: oneinch_blockchains
     meta:
-      blockchain: ['ethereum', 'bnb', 'polygon', 'arbitrum', 'avalanche_c', 'gnosis', 'optimism', 'fantom', 'base', 'zksync', 'linea', 'sonic', 'unichain']
+      blockchain: ['ethereum', 'bnb', 'polygon', 'arbitrum', 'avalanche_c', 'gnosis', 'optimism', 'fantom', 'base', 'zksync', 'linea', 'sonic', 'unichain', 'robinhood', 'cronos', 'monad', 'hyperevm', 'arc']
       sector: oneinch
-      contributors: ['max-morrow', 'grkhr']
     config:
       tags: ['oneinch', 'blockchain']
     description: >
@@ -285,9 +361,8 @@ models:
 
   - name: oneinch_evms_ptfc
     meta:
-      blockchain: ['ethereum', 'bnb', 'polygon', 'arbitrum', 'avalanche_c', 'gnosis', 'optimism', 'fantom', 'base', 'zksync', 'linea', 'sonic', 'unichain']
+      blockchain: ['ethereum', 'bnb', 'polygon', 'arbitrum', 'avalanche_c', 'gnosis', 'optimism', 'fantom', 'base', 'zksync', 'linea', 'sonic', 'unichain', 'robinhood', 'cronos', 'monad', 'hyperevm', 'arc']
       sector: oneinch
-      contributors: ['max-morrow', 'grkhr']
     config:
       tags: ['oneinch', 'internal']
     description: >
@@ -307,9 +382,8 @@ models:
 
   - name: oneinch_ar_trades
     meta:
-      blockchain: ['ethereum', 'bnb', 'polygon', 'arbitrum', 'avalanche_c', 'gnosis', 'optimism', 'fantom', 'base', 'zksync', 'linea', 'sonic', 'unichain']
+      blockchain: ['ethereum', 'bnb', 'polygon', 'arbitrum', 'avalanche_c', 'gnosis', 'optimism', 'fantom', 'base', 'zksync', 'linea', 'sonic', 'unichain', 'robinhood', 'cronos', 'monad', 'hyperevm', 'arc']
       sector: oneinch
-      contributors: ['max-morrow', 'grkhr', 'thevaizman']
     config:
       tags: ['oneinch', 'ar', 'trades']
     description: >
@@ -357,9 +431,8 @@ models:
 
   - name: oneinch_lop_own_trades
     meta:
-      blockchain: ['ethereum', 'bnb', 'polygon', 'arbitrum', 'avalanche_c', 'gnosis', 'optimism', 'fantom', 'base', 'zksync', 'linea', 'sonic', 'unichain']
+      blockchain: ['ethereum', 'bnb', 'polygon', 'arbitrum', 'avalanche_c', 'gnosis', 'optimism', 'fantom', 'base', 'zksync', 'linea', 'sonic', 'unichain', 'robinhood', 'cronos', 'monad', 'hyperevm', 'arc']
       sector: oneinch
-      contributors: ['max-morrow', 'grkhr', 'thevaizman']
     config:
       tags: ['oneinch', 'lo', 'trades']
     description: >
@@ -412,24 +485,23 @@ models:
         data_tests:
           - not_null
 
-  - name: oneinch_lop_venue_settled_fills
+  - name: oneinch_ethereum_lop_venue_settled_fills
     meta:
-      blockchain: ['ethereum', 'bnb', 'polygon', 'arbitrum', 'avalanche_c', 'gnosis', 'optimism', 'fantom', 'base', 'zksync', 'linea', 'sonic', 'unichain']
+      blockchain: ['ethereum']
       sector: oneinch
-      contributors: ['thevaizman']
     config:
       tags: ['oneinch', 'lo']
     description: >
-        1inch limit order protocol fills that a resolver settled on an underlying DEX in
-        the same tx (the venue's own row co-occurs in dex_<blockchain>_base_trades).
-        These fills are excluded from oneinch_lop_own_trades (dex.trades) and emitted
-        into dex_aggregator.trades via oneinch_lop_aggregator_trades. Fills nested under
+        1inch limit order protocol fills on ethereum that a resolver settled on an
+        underlying DEX in the same tx (the venue's own row co-occurs in
+        dex_ethereum_base_trades). These fills are excluded from
+        oneinch_ethereum_lop_own_trades (dex.trades) and emitted into
+        dex_aggregator.trades via oneinch_lop_aggregator_trades. Fills nested under
         a classic/fusion/cross-chain execution and direct fills are kept out of this set.
     data_tests:
       - dbt_utils.unique_combination_of_columns:
           arguments:
             combination_of_columns:
-              - blockchain
               - block_month
               - block_date
               - execution_id
@@ -457,11 +529,1008 @@ models:
         data_tests:
           - not_null
 
+  - name: oneinch_ethereum_lop_own_trades
+    meta:
+      blockchain: ['ethereum']
+      sector: oneinch
+    config:
+      tags: ['oneinch', 'lo', 'trades']
+    description: >
+        1inch limit order protocol trades on ethereum - per-chain input for
+        dex_ethereum_trades. Venue-settled fills are excluded here (see
+        oneinch_ethereum_lop_venue_settled_fills) and reclassified into
+        dex_aggregator.trades via oneinch_lop_aggregator_trades. Fills pass through
+        with a maturity delay so the venue side's decoded events have landed before
+        dex_ethereum_trades merges them.
+
+  - name: oneinch_bnb_lop_venue_settled_fills
+    meta:
+      blockchain: ['bnb']
+      sector: oneinch
+    config:
+      tags: ['oneinch', 'lo']
+    description: >
+        1inch limit order protocol fills on bnb that a resolver settled on an
+        underlying DEX in the same tx (the venue's own row co-occurs in
+        dex_bnb_base_trades). These fills are excluded from
+        oneinch_bnb_lop_own_trades (dex.trades) and emitted into
+        dex_aggregator.trades via oneinch_lop_aggregator_trades. Fills nested under
+        a classic/fusion/cross-chain execution and direct fills are kept out of this set.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - block_month
+              - block_date
+              - execution_id
+    columns:
+      - name: blockchain
+        data_tests:
+          - not_null
+      - name: block_month
+        data_tests:
+          - not_null
+      - name: block_date
+        data_tests:
+          - not_null
+      - name: block_time
+      - name: tx_hash
+        data_tests:
+          - not_null
+      - name: call_trace_address
+        data_tests:
+          - not_null
+      - name: execution_id
+        data_tests:
+          - not_null
+      - name: evt_index
+        data_tests:
+          - not_null
+
+  - name: oneinch_bnb_lop_own_trades
+    meta:
+      blockchain: ['bnb']
+      sector: oneinch
+    config:
+      tags: ['oneinch', 'lo', 'trades']
+    description: >
+        1inch limit order protocol trades on bnb - per-chain input for
+        dex_bnb_trades. Venue-settled fills are excluded here (see
+        oneinch_bnb_lop_venue_settled_fills) and reclassified into
+        dex_aggregator.trades via oneinch_lop_aggregator_trades. Fills pass through
+        with a maturity delay so the venue side's decoded events have landed before
+        dex_bnb_trades merges them.
+
+  - name: oneinch_polygon_lop_venue_settled_fills
+    meta:
+      blockchain: ['polygon']
+      sector: oneinch
+    config:
+      tags: ['oneinch', 'lo']
+    description: >
+        1inch limit order protocol fills on polygon that a resolver settled on an
+        underlying DEX in the same tx (the venue's own row co-occurs in
+        dex_polygon_base_trades). These fills are excluded from
+        oneinch_polygon_lop_own_trades (dex.trades) and emitted into
+        dex_aggregator.trades via oneinch_lop_aggregator_trades. Fills nested under
+        a classic/fusion/cross-chain execution and direct fills are kept out of this set.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - block_month
+              - block_date
+              - execution_id
+    columns:
+      - name: blockchain
+        data_tests:
+          - not_null
+      - name: block_month
+        data_tests:
+          - not_null
+      - name: block_date
+        data_tests:
+          - not_null
+      - name: block_time
+      - name: tx_hash
+        data_tests:
+          - not_null
+      - name: call_trace_address
+        data_tests:
+          - not_null
+      - name: execution_id
+        data_tests:
+          - not_null
+      - name: evt_index
+        data_tests:
+          - not_null
+
+  - name: oneinch_polygon_lop_own_trades
+    meta:
+      blockchain: ['polygon']
+      sector: oneinch
+    config:
+      tags: ['oneinch', 'lo', 'trades']
+    description: >
+        1inch limit order protocol trades on polygon - per-chain input for
+        dex_polygon_trades. Venue-settled fills are excluded here (see
+        oneinch_polygon_lop_venue_settled_fills) and reclassified into
+        dex_aggregator.trades via oneinch_lop_aggregator_trades. Fills pass through
+        with a maturity delay so the venue side's decoded events have landed before
+        dex_polygon_trades merges them.
+
+  - name: oneinch_arbitrum_lop_venue_settled_fills
+    meta:
+      blockchain: ['arbitrum']
+      sector: oneinch
+    config:
+      tags: ['oneinch', 'lo']
+    description: >
+        1inch limit order protocol fills on arbitrum that a resolver settled on an
+        underlying DEX in the same tx (the venue's own row co-occurs in
+        dex_arbitrum_base_trades). These fills are excluded from
+        oneinch_arbitrum_lop_own_trades (dex.trades) and emitted into
+        dex_aggregator.trades via oneinch_lop_aggregator_trades. Fills nested under
+        a classic/fusion/cross-chain execution and direct fills are kept out of this set.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - block_month
+              - block_date
+              - execution_id
+    columns:
+      - name: blockchain
+        data_tests:
+          - not_null
+      - name: block_month
+        data_tests:
+          - not_null
+      - name: block_date
+        data_tests:
+          - not_null
+      - name: block_time
+      - name: tx_hash
+        data_tests:
+          - not_null
+      - name: call_trace_address
+        data_tests:
+          - not_null
+      - name: execution_id
+        data_tests:
+          - not_null
+      - name: evt_index
+        data_tests:
+          - not_null
+
+  - name: oneinch_arbitrum_lop_own_trades
+    meta:
+      blockchain: ['arbitrum']
+      sector: oneinch
+    config:
+      tags: ['oneinch', 'lo', 'trades']
+    description: >
+        1inch limit order protocol trades on arbitrum - per-chain input for
+        dex_arbitrum_trades. Venue-settled fills are excluded here (see
+        oneinch_arbitrum_lop_venue_settled_fills) and reclassified into
+        dex_aggregator.trades via oneinch_lop_aggregator_trades. Fills pass through
+        with a maturity delay so the venue side's decoded events have landed before
+        dex_arbitrum_trades merges them.
+
+  - name: oneinch_optimism_lop_venue_settled_fills
+    meta:
+      blockchain: ['optimism']
+      sector: oneinch
+    config:
+      tags: ['oneinch', 'lo']
+    description: >
+        1inch limit order protocol fills on optimism that a resolver settled on an
+        underlying DEX in the same tx (the venue's own row co-occurs in
+        dex_optimism_base_trades). These fills are excluded from
+        oneinch_optimism_lop_own_trades (dex.trades) and emitted into
+        dex_aggregator.trades via oneinch_lop_aggregator_trades. Fills nested under
+        a classic/fusion/cross-chain execution and direct fills are kept out of this set.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - block_month
+              - block_date
+              - execution_id
+    columns:
+      - name: blockchain
+        data_tests:
+          - not_null
+      - name: block_month
+        data_tests:
+          - not_null
+      - name: block_date
+        data_tests:
+          - not_null
+      - name: block_time
+      - name: tx_hash
+        data_tests:
+          - not_null
+      - name: call_trace_address
+        data_tests:
+          - not_null
+      - name: execution_id
+        data_tests:
+          - not_null
+      - name: evt_index
+        data_tests:
+          - not_null
+
+  - name: oneinch_optimism_lop_own_trades
+    meta:
+      blockchain: ['optimism']
+      sector: oneinch
+    config:
+      tags: ['oneinch', 'lo', 'trades']
+    description: >
+        1inch limit order protocol trades on optimism - per-chain input for
+        dex_optimism_trades. Venue-settled fills are excluded here (see
+        oneinch_optimism_lop_venue_settled_fills) and reclassified into
+        dex_aggregator.trades via oneinch_lop_aggregator_trades. Fills pass through
+        with a maturity delay so the venue side's decoded events have landed before
+        dex_optimism_trades merges them.
+
+  - name: oneinch_avalanche_c_lop_venue_settled_fills
+    meta:
+      blockchain: ['avalanche_c']
+      sector: oneinch
+    config:
+      tags: ['oneinch', 'lo']
+    description: >
+        1inch limit order protocol fills on avalanche_c that a resolver settled on an
+        underlying DEX in the same tx (the venue's own row co-occurs in
+        dex_avalanche_c_base_trades). These fills are excluded from
+        oneinch_avalanche_c_lop_own_trades (dex.trades) and emitted into
+        dex_aggregator.trades via oneinch_lop_aggregator_trades. Fills nested under
+        a classic/fusion/cross-chain execution and direct fills are kept out of this set.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - block_month
+              - block_date
+              - execution_id
+    columns:
+      - name: blockchain
+        data_tests:
+          - not_null
+      - name: block_month
+        data_tests:
+          - not_null
+      - name: block_date
+        data_tests:
+          - not_null
+      - name: block_time
+      - name: tx_hash
+        data_tests:
+          - not_null
+      - name: call_trace_address
+        data_tests:
+          - not_null
+      - name: execution_id
+        data_tests:
+          - not_null
+      - name: evt_index
+        data_tests:
+          - not_null
+
+  - name: oneinch_avalanche_c_lop_own_trades
+    meta:
+      blockchain: ['avalanche_c']
+      sector: oneinch
+    config:
+      tags: ['oneinch', 'lo', 'trades']
+    description: >
+        1inch limit order protocol trades on avalanche_c - per-chain input for
+        dex_avalanche_c_trades. Venue-settled fills are excluded here (see
+        oneinch_avalanche_c_lop_venue_settled_fills) and reclassified into
+        dex_aggregator.trades via oneinch_lop_aggregator_trades. Fills pass through
+        with a maturity delay so the venue side's decoded events have landed before
+        dex_avalanche_c_trades merges them.
+
+  - name: oneinch_gnosis_lop_venue_settled_fills
+    meta:
+      blockchain: ['gnosis']
+      sector: oneinch
+    config:
+      tags: ['oneinch', 'lo']
+    description: >
+        1inch limit order protocol fills on gnosis that a resolver settled on an
+        underlying DEX in the same tx (the venue's own row co-occurs in
+        dex_gnosis_base_trades). These fills are excluded from
+        oneinch_gnosis_lop_own_trades (dex.trades) and emitted into
+        dex_aggregator.trades via oneinch_lop_aggregator_trades. Fills nested under
+        a classic/fusion/cross-chain execution and direct fills are kept out of this set.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - block_month
+              - block_date
+              - execution_id
+    columns:
+      - name: blockchain
+        data_tests:
+          - not_null
+      - name: block_month
+        data_tests:
+          - not_null
+      - name: block_date
+        data_tests:
+          - not_null
+      - name: block_time
+      - name: tx_hash
+        data_tests:
+          - not_null
+      - name: call_trace_address
+        data_tests:
+          - not_null
+      - name: execution_id
+        data_tests:
+          - not_null
+      - name: evt_index
+        data_tests:
+          - not_null
+
+  - name: oneinch_gnosis_lop_own_trades
+    meta:
+      blockchain: ['gnosis']
+      sector: oneinch
+    config:
+      tags: ['oneinch', 'lo', 'trades']
+    description: >
+        1inch limit order protocol trades on gnosis - per-chain input for
+        dex_gnosis_trades. Venue-settled fills are excluded here (see
+        oneinch_gnosis_lop_venue_settled_fills) and reclassified into
+        dex_aggregator.trades via oneinch_lop_aggregator_trades. Fills pass through
+        with a maturity delay so the venue side's decoded events have landed before
+        dex_gnosis_trades merges them.
+
+  - name: oneinch_base_lop_venue_settled_fills
+    meta:
+      blockchain: ['base']
+      sector: oneinch
+    config:
+      tags: ['oneinch', 'lo']
+    description: >
+        1inch limit order protocol fills on base that a resolver settled on an
+        underlying DEX in the same tx (the venue's own row co-occurs in
+        dex_base_base_trades). These fills are excluded from
+        oneinch_base_lop_own_trades (dex.trades) and emitted into
+        dex_aggregator.trades via oneinch_lop_aggregator_trades. Fills nested under
+        a classic/fusion/cross-chain execution and direct fills are kept out of this set.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - block_month
+              - block_date
+              - execution_id
+    columns:
+      - name: blockchain
+        data_tests:
+          - not_null
+      - name: block_month
+        data_tests:
+          - not_null
+      - name: block_date
+        data_tests:
+          - not_null
+      - name: block_time
+      - name: tx_hash
+        data_tests:
+          - not_null
+      - name: call_trace_address
+        data_tests:
+          - not_null
+      - name: execution_id
+        data_tests:
+          - not_null
+      - name: evt_index
+        data_tests:
+          - not_null
+
+  - name: oneinch_base_lop_own_trades
+    meta:
+      blockchain: ['base']
+      sector: oneinch
+    config:
+      tags: ['oneinch', 'lo', 'trades']
+    description: >
+        1inch limit order protocol trades on base - per-chain input for
+        dex_base_trades. Venue-settled fills are excluded here (see
+        oneinch_base_lop_venue_settled_fills) and reclassified into
+        dex_aggregator.trades via oneinch_lop_aggregator_trades. Fills pass through
+        with a maturity delay so the venue side's decoded events have landed before
+        dex_base_trades merges them.
+
+  - name: oneinch_fantom_lop_venue_settled_fills
+    meta:
+      blockchain: ['fantom']
+      sector: oneinch
+    config:
+      tags: ['oneinch', 'lo']
+    description: >
+        1inch limit order protocol fills on fantom that a resolver settled on an
+        underlying DEX in the same tx (the venue's own row co-occurs in
+        dex_fantom_base_trades). These fills are excluded from
+        oneinch_fantom_lop_own_trades (dex.trades) and emitted into
+        dex_aggregator.trades via oneinch_lop_aggregator_trades. Fills nested under
+        a classic/fusion/cross-chain execution and direct fills are kept out of this set.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - block_month
+              - block_date
+              - execution_id
+    columns:
+      - name: blockchain
+        data_tests:
+          - not_null
+      - name: block_month
+        data_tests:
+          - not_null
+      - name: block_date
+        data_tests:
+          - not_null
+      - name: block_time
+      - name: tx_hash
+        data_tests:
+          - not_null
+      - name: call_trace_address
+        data_tests:
+          - not_null
+      - name: execution_id
+        data_tests:
+          - not_null
+      - name: evt_index
+        data_tests:
+          - not_null
+
+  - name: oneinch_fantom_lop_own_trades
+    meta:
+      blockchain: ['fantom']
+      sector: oneinch
+    config:
+      tags: ['oneinch', 'lo', 'trades']
+    description: >
+        1inch limit order protocol trades on fantom - per-chain input for
+        dex_fantom_trades. Venue-settled fills are excluded here (see
+        oneinch_fantom_lop_venue_settled_fills) and reclassified into
+        dex_aggregator.trades via oneinch_lop_aggregator_trades. Fills pass through
+        with a maturity delay so the venue side's decoded events have landed before
+        dex_fantom_trades merges them.
+
+  - name: oneinch_zksync_lop_venue_settled_fills
+    meta:
+      blockchain: ['zksync']
+      sector: oneinch
+    config:
+      tags: ['oneinch', 'lo']
+    description: >
+        1inch limit order protocol fills on zksync that a resolver settled on an
+        underlying DEX in the same tx (the venue's own row co-occurs in
+        dex_zksync_base_trades). These fills are excluded from
+        oneinch_zksync_lop_own_trades (dex.trades) and emitted into
+        dex_aggregator.trades via oneinch_lop_aggregator_trades. Fills nested under
+        a classic/fusion/cross-chain execution and direct fills are kept out of this set.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - block_month
+              - block_date
+              - execution_id
+    columns:
+      - name: blockchain
+        data_tests:
+          - not_null
+      - name: block_month
+        data_tests:
+          - not_null
+      - name: block_date
+        data_tests:
+          - not_null
+      - name: block_time
+      - name: tx_hash
+        data_tests:
+          - not_null
+      - name: call_trace_address
+        data_tests:
+          - not_null
+      - name: execution_id
+        data_tests:
+          - not_null
+      - name: evt_index
+        data_tests:
+          - not_null
+
+  - name: oneinch_zksync_lop_own_trades
+    meta:
+      blockchain: ['zksync']
+      sector: oneinch
+    config:
+      tags: ['oneinch', 'lo', 'trades']
+    description: >
+        1inch limit order protocol trades on zksync - per-chain input for
+        dex_zksync_trades. Venue-settled fills are excluded here (see
+        oneinch_zksync_lop_venue_settled_fills) and reclassified into
+        dex_aggregator.trades via oneinch_lop_aggregator_trades. Fills pass through
+        with a maturity delay so the venue side's decoded events have landed before
+        dex_zksync_trades merges them.
+
+  - name: oneinch_linea_lop_venue_settled_fills
+    meta:
+      blockchain: ['linea']
+      sector: oneinch
+    config:
+      tags: ['oneinch', 'lo']
+    description: >
+        1inch limit order protocol fills on linea that a resolver settled on an
+        underlying DEX in the same tx (the venue's own row co-occurs in
+        dex_linea_base_trades). These fills are excluded from
+        oneinch_linea_lop_own_trades (dex.trades) and emitted into
+        dex_aggregator.trades via oneinch_lop_aggregator_trades. Fills nested under
+        a classic/fusion/cross-chain execution and direct fills are kept out of this set.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - block_month
+              - block_date
+              - execution_id
+    columns:
+      - name: blockchain
+        data_tests:
+          - not_null
+      - name: block_month
+        data_tests:
+          - not_null
+      - name: block_date
+        data_tests:
+          - not_null
+      - name: block_time
+      - name: tx_hash
+        data_tests:
+          - not_null
+      - name: call_trace_address
+        data_tests:
+          - not_null
+      - name: execution_id
+        data_tests:
+          - not_null
+      - name: evt_index
+        data_tests:
+          - not_null
+
+  - name: oneinch_linea_lop_own_trades
+    meta:
+      blockchain: ['linea']
+      sector: oneinch
+    config:
+      tags: ['oneinch', 'lo', 'trades']
+    description: >
+        1inch limit order protocol trades on linea - per-chain input for
+        dex_linea_trades. Venue-settled fills are excluded here (see
+        oneinch_linea_lop_venue_settled_fills) and reclassified into
+        dex_aggregator.trades via oneinch_lop_aggregator_trades. Fills pass through
+        with a maturity delay so the venue side's decoded events have landed before
+        dex_linea_trades merges them.
+
+  - name: oneinch_sonic_lop_venue_settled_fills
+    meta:
+      blockchain: ['sonic']
+      sector: oneinch
+    config:
+      tags: ['oneinch', 'lo']
+    description: >
+        1inch limit order protocol fills on sonic that a resolver settled on an
+        underlying DEX in the same tx (the venue's own row co-occurs in
+        dex_sonic_base_trades). These fills are excluded from
+        oneinch_sonic_lop_own_trades (dex.trades) and emitted into
+        dex_aggregator.trades via oneinch_lop_aggregator_trades. Fills nested under
+        a classic/fusion/cross-chain execution and direct fills are kept out of this set.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - block_month
+              - block_date
+              - execution_id
+    columns:
+      - name: blockchain
+        data_tests:
+          - not_null
+      - name: block_month
+        data_tests:
+          - not_null
+      - name: block_date
+        data_tests:
+          - not_null
+      - name: block_time
+      - name: tx_hash
+        data_tests:
+          - not_null
+      - name: call_trace_address
+        data_tests:
+          - not_null
+      - name: execution_id
+        data_tests:
+          - not_null
+      - name: evt_index
+        data_tests:
+          - not_null
+
+  - name: oneinch_sonic_lop_own_trades
+    meta:
+      blockchain: ['sonic']
+      sector: oneinch
+    config:
+      tags: ['oneinch', 'lo', 'trades']
+    description: >
+        1inch limit order protocol trades on sonic - per-chain input for
+        dex_sonic_trades. Venue-settled fills are excluded here (see
+        oneinch_sonic_lop_venue_settled_fills) and reclassified into
+        dex_aggregator.trades via oneinch_lop_aggregator_trades. Fills pass through
+        with a maturity delay so the venue side's decoded events have landed before
+        dex_sonic_trades merges them.
+
+  - name: oneinch_unichain_lop_venue_settled_fills
+    meta:
+      blockchain: ['unichain']
+      sector: oneinch
+    config:
+      tags: ['oneinch', 'lo']
+    description: >
+        1inch limit order protocol fills on unichain that a resolver settled on an
+        underlying DEX in the same tx (the venue's own row co-occurs in
+        dex_unichain_base_trades). These fills are excluded from
+        oneinch_unichain_lop_own_trades (dex.trades) and emitted into
+        dex_aggregator.trades via oneinch_lop_aggregator_trades. Fills nested under
+        a classic/fusion/cross-chain execution and direct fills are kept out of this set.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - block_month
+              - block_date
+              - execution_id
+    columns:
+      - name: blockchain
+        data_tests:
+          - not_null
+      - name: block_month
+        data_tests:
+          - not_null
+      - name: block_date
+        data_tests:
+          - not_null
+      - name: block_time
+      - name: tx_hash
+        data_tests:
+          - not_null
+      - name: call_trace_address
+        data_tests:
+          - not_null
+      - name: execution_id
+        data_tests:
+          - not_null
+      - name: evt_index
+        data_tests:
+          - not_null
+
+  - name: oneinch_unichain_lop_own_trades
+    meta:
+      blockchain: ['unichain']
+      sector: oneinch
+    config:
+      tags: ['oneinch', 'lo', 'trades']
+    description: >
+        1inch limit order protocol trades on unichain - per-chain input for
+        dex_unichain_trades. Venue-settled fills are excluded here (see
+        oneinch_unichain_lop_venue_settled_fills) and reclassified into
+        dex_aggregator.trades via oneinch_lop_aggregator_trades. Fills pass through
+        with a maturity delay so the venue side's decoded events have landed before
+        dex_unichain_trades merges them.
+
+  - name: oneinch_robinhood_lop_venue_settled_fills
+    meta:
+      blockchain: ['robinhood']
+      sector: oneinch
+    config:
+      tags: ['oneinch', 'lo']
+    description: >
+        1inch limit order protocol fills on robinhood that a resolver settled on an
+        underlying DEX in the same tx (the venue's own row co-occurs in
+        dex_robinhood_base_trades). These fills are excluded from
+        oneinch_robinhood_lop_own_trades (dex.trades) and emitted into
+        dex_aggregator.trades via oneinch_lop_aggregator_trades. Fills nested under
+        a classic/fusion/cross-chain execution and direct fills are kept out of this set.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - block_month
+              - block_date
+              - execution_id
+    columns:
+      - name: blockchain
+        data_tests:
+          - not_null
+      - name: block_month
+        data_tests:
+          - not_null
+      - name: block_date
+        data_tests:
+          - not_null
+      - name: block_time
+      - name: tx_hash
+        data_tests:
+          - not_null
+      - name: call_trace_address
+        data_tests:
+          - not_null
+      - name: execution_id
+        data_tests:
+          - not_null
+      - name: evt_index
+        data_tests:
+          - not_null
+
+  - name: oneinch_robinhood_lop_own_trades
+    meta:
+      blockchain: ['robinhood']
+      sector: oneinch
+    config:
+      tags: ['oneinch', 'lo', 'trades']
+    description: >
+        1inch limit order protocol trades on robinhood - per-chain input for
+        dex_robinhood_trades. Venue-settled fills are excluded here (see
+        oneinch_robinhood_lop_venue_settled_fills) and reclassified into
+        dex_aggregator.trades via oneinch_lop_aggregator_trades. Fills pass through
+        with a maturity delay so the venue side's decoded events have landed before
+        dex_robinhood_trades merges them.
+
+  - name: oneinch_cronos_lop_venue_settled_fills
+    meta:
+      blockchain: ['cronos']
+      sector: oneinch
+    config:
+      tags: ['oneinch', 'lo']
+    description: >
+        1inch limit order protocol fills on cronos that a resolver settled on an
+        underlying DEX in the same tx (the venue's own row co-occurs in
+        dex_cronos_base_trades). These fills are excluded from
+        oneinch_cronos_lop_own_trades (dex.trades) and emitted into
+        dex_aggregator.trades via oneinch_lop_aggregator_trades. Fills nested under
+        a classic/fusion/cross-chain execution and direct fills are kept out of this set.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - block_month
+              - block_date
+              - execution_id
+    columns:
+      - name: blockchain
+        data_tests:
+          - not_null
+      - name: block_month
+        data_tests:
+          - not_null
+      - name: block_date
+        data_tests:
+          - not_null
+      - name: block_time
+      - name: tx_hash
+        data_tests:
+          - not_null
+      - name: call_trace_address
+        data_tests:
+          - not_null
+      - name: execution_id
+        data_tests:
+          - not_null
+      - name: evt_index
+        data_tests:
+          - not_null
+
+  - name: oneinch_cronos_lop_own_trades
+    meta:
+      blockchain: ['cronos']
+      sector: oneinch
+    config:
+      tags: ['oneinch', 'lo', 'trades']
+    description: >
+        1inch limit order protocol trades on cronos - per-chain input for
+        dex_cronos_trades. Venue-settled fills are excluded here (see
+        oneinch_cronos_lop_venue_settled_fills) and reclassified into
+        dex_aggregator.trades via oneinch_lop_aggregator_trades. Fills pass through
+        with a maturity delay so the venue side's decoded events have landed before
+        dex_cronos_trades merges them.
+
+  - name: oneinch_monad_lop_venue_settled_fills
+    meta:
+      blockchain: ['monad']
+      sector: oneinch
+    config:
+      tags: ['oneinch', 'lo']
+    description: >
+        1inch limit order protocol fills on monad that a resolver settled on an
+        underlying DEX in the same tx (the venue's own row co-occurs in
+        dex_monad_base_trades). These fills are excluded from
+        oneinch_monad_lop_own_trades (dex.trades) and emitted into
+        dex_aggregator.trades via oneinch_lop_aggregator_trades. Fills nested under
+        a classic/fusion/cross-chain execution and direct fills are kept out of this set.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - block_month
+              - block_date
+              - execution_id
+    columns:
+      - name: blockchain
+        data_tests:
+          - not_null
+      - name: block_month
+        data_tests:
+          - not_null
+      - name: block_date
+        data_tests:
+          - not_null
+      - name: block_time
+      - name: tx_hash
+        data_tests:
+          - not_null
+      - name: call_trace_address
+        data_tests:
+          - not_null
+      - name: execution_id
+        data_tests:
+          - not_null
+      - name: evt_index
+        data_tests:
+          - not_null
+
+  - name: oneinch_monad_lop_own_trades
+    meta:
+      blockchain: ['monad']
+      sector: oneinch
+    config:
+      tags: ['oneinch', 'lo', 'trades']
+    description: >
+        1inch limit order protocol trades on monad - per-chain input for
+        dex_monad_trades. Venue-settled fills are excluded here (see
+        oneinch_monad_lop_venue_settled_fills) and reclassified into
+        dex_aggregator.trades via oneinch_lop_aggregator_trades. Fills pass through
+        with a maturity delay so the venue side's decoded events have landed before
+        dex_monad_trades merges them.
+
+  - name: oneinch_hyperevm_lop_venue_settled_fills
+    meta:
+      blockchain: ['hyperevm']
+      sector: oneinch
+    config:
+      tags: ['oneinch', 'lo']
+    description: >
+        1inch limit order protocol fills on hyperevm that a resolver settled on an
+        underlying DEX in the same tx (the venue's own row co-occurs in
+        dex_hyperevm_base_trades). These fills are excluded from
+        oneinch_hyperevm_lop_own_trades (dex.trades) and emitted into
+        dex_aggregator.trades via oneinch_lop_aggregator_trades. Fills nested under
+        a classic/fusion/cross-chain execution and direct fills are kept out of this set.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - block_month
+              - block_date
+              - execution_id
+    columns:
+      - name: blockchain
+        data_tests:
+          - not_null
+      - name: block_month
+        data_tests:
+          - not_null
+      - name: block_date
+        data_tests:
+          - not_null
+      - name: block_time
+      - name: tx_hash
+        data_tests:
+          - not_null
+      - name: call_trace_address
+        data_tests:
+          - not_null
+      - name: execution_id
+        data_tests:
+          - not_null
+      - name: evt_index
+        data_tests:
+          - not_null
+
+  - name: oneinch_hyperevm_lop_own_trades
+    meta:
+      blockchain: ['hyperevm']
+      sector: oneinch
+    config:
+      tags: ['oneinch', 'lo', 'trades']
+    description: >
+        1inch limit order protocol trades on hyperevm - per-chain input for
+        dex_hyperevm_trades. Venue-settled fills are excluded here (see
+        oneinch_hyperevm_lop_venue_settled_fills) and reclassified into
+        dex_aggregator.trades via oneinch_lop_aggregator_trades. Fills pass through
+        with a maturity delay so the venue side's decoded events have landed before
+        dex_hyperevm_trades merges them.
+
+  - name: oneinch_arc_lop_venue_settled_fills
+    meta:
+      blockchain: ['arc']
+      sector: oneinch
+    config:
+      tags: ['oneinch', 'lo']
+    description: >
+        1inch limit order protocol fills on arc that a resolver settled on an
+        underlying DEX in the same tx. Arc has no dex_arc_base_trades model yet, so
+        no venue row can co-occur and this model is empty by definition
+        (dex_base_trades = false in the chain config); it exists because
+        oneinch_lop_aggregator_trades refs it for every lo-exposed chain. Once dex
+        trades land on arc, drop the flag and the standard logic applies.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - block_month
+              - block_date
+              - execution_id
+    columns:
+      - name: blockchain
+        data_tests:
+          - not_null
+      - name: block_month
+        data_tests:
+          - not_null
+      - name: block_date
+        data_tests:
+          - not_null
+      - name: block_time
+      - name: tx_hash
+        data_tests:
+          - not_null
+      - name: call_trace_address
+        data_tests:
+          - not_null
+      - name: execution_id
+        data_tests:
+          - not_null
+      - name: evt_index
+        data_tests:
+          - not_null
+
+  - name: oneinch_arc_lop_own_trades
+    meta:
+      blockchain: ['arc']
+      sector: oneinch
+    config:
+      tags: ['oneinch', 'lo', 'trades']
+    description: >
+        1inch limit order protocol trades on arc - per-chain input for a future
+        dex_arc_trades (no dex trades model exists on arc yet, so these rows do not
+        reach dex.trades until one is added and the oneinch_lop_dex_trades_passthrough
+        is wired into it). Feeds oneinch_lop_own_trades.
+
   - name: oneinch_lop_aggregator_trades
     meta:
-      blockchain: ['ethereum', 'bnb', 'polygon', 'arbitrum', 'avalanche_c', 'gnosis', 'optimism', 'fantom', 'base', 'zksync', 'linea', 'sonic', 'unichain']
+      blockchain: ['ethereum', 'bnb', 'polygon', 'arbitrum', 'avalanche_c', 'gnosis', 'optimism', 'fantom', 'base', 'zksync', 'linea', 'sonic', 'unichain', 'robinhood', 'cronos', 'monad', 'hyperevm', 'arc']
       sector: oneinch
-      contributors: ['thevaizman']
     config:
       tags: ['oneinch', 'lo', 'trades']
     description: >
@@ -479,11 +1548,6 @@ models:
               - tx_hash
               - trace_address
               - evt_index
-      - check_dex_aggregator_seed:
-          arguments:
-            blockchain: arbitrum
-            project: 1inch-LOP
-            version: '4.0'
     columns:
       - name: blockchain
         data_tests:
@@ -518,9 +1582,8 @@ models:
 
   - name: oneinch_intent_resolvers
     meta:
-      blockchain: ['ethereum', 'bnb', 'polygon', 'arbitrum', 'avalanche_c', 'gnosis', 'optimism', 'fantom', 'base', 'zksync', 'linea', 'sonic', 'unichain']
+      blockchain: ['ethereum', 'bnb', 'polygon', 'arbitrum', 'avalanche_c', 'gnosis', 'optimism', 'fantom', 'base', 'zksync', 'linea', 'sonic', 'unichain', 'robinhood', 'cronos', 'monad', 'hyperevm', 'arc']
       sector: oneinch
-      contributors: ['max-morrow']
     config:
       tags: ['oneinch', 'metadata']
     description: >
@@ -545,9 +1608,8 @@ models:
 
   - name: oneinch_intent_executors
     meta:
-      blockchain: ['ethereum', 'optimism', 'polygon', 'arbitrum', 'avalanche_c', 'gnosis', 'bnb', 'fantom', 'zksync', 'linea', 'sonic', 'unichain']
+      blockchain: ['ethereum', 'optimism', 'polygon', 'arbitrum', 'avalanche_c', 'gnosis', 'bnb', 'fantom', 'zksync', 'linea', 'sonic', 'unichain', 'robinhood', 'cronos', 'monad', 'hyperevm', 'arc']
       sector: oneinch
-      contributors: ['max-morrow']
     config:
       tags: ['oneinch', 'metadata']
     description: >
@@ -580,9 +1642,8 @@ models:
 
   - name: oneinch_intent_accounts
     meta:
-      blockchain: ['ethereum', 'bnb', 'polygon', 'arbitrum', 'avalanche_c', 'gnosis', 'optimism', 'fantom', 'base', 'zksync', 'linea', 'sonic', 'unichain']
+      blockchain: ['ethereum', 'bnb', 'polygon', 'arbitrum', 'avalanche_c', 'gnosis', 'optimism', 'fantom', 'base', 'zksync', 'linea', 'sonic', 'unichain', 'robinhood', 'cronos', 'monad', 'hyperevm', 'arc']
       sector: oneinch
-      contributors: ['max-morrow']
     config:
       tags: ['oneinch', 'metadata']
     description: >
