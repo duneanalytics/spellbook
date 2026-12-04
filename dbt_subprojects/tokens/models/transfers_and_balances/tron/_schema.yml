@@ -6,7 +6,7 @@ models:
       blockchain: tron
       sector: tokens
     config:
-      tags: ['tokens','transfers', 'tron']
+      tags: ['tokens','transfers', 'tron', 'prod_exclude']
     description: >
       Token transfers
     data_tests:
@@ -64,7 +64,7 @@ models:
         oncall: false
     config:
       event_time: block_time
-      tags: ['tokens','transfers', 'tron']
+      tags: ['tokens','transfers', 'tron', 'prod_exclude']
     description: >
       Token transfers
     data_tests:
