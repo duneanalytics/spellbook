@@ -469,3 +469,13 @@ sources:
             data_type: varchar
           - name: decimals
             data_type: integer
+      - name: trc10
+        columns:
+          - name: token_id
+            data_type: varchar
+          - name: name
+            data_type: varchar
+          - name: symbol
+            data_type: varchar
+          - name: decimals
+            data_type: integer

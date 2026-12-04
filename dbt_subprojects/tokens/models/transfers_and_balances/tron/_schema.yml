@@ -31,9 +31,11 @@ models:
       - name: evt_index
         description: "The log event index of the transfer if any"
       - name: trace_address
-        description: "The trace address of the transfer if any"
+        description: "The trace address of the transfer if any. For internal transfers, the internal transaction index"
       - name: token_standard
         description: "The token standard of the transfer"
+      - name: token_id
+        description: "TRC-10 token id for trc10 transfers, null otherwise. TRC-10 transfers have no contract_address"
       - name: tx_from
         description: "The transaction sender"
       - name: tx_to
@@ -89,9 +91,11 @@ models:
       - name: evt_index
         description: "The log event index of the transfer if any"
       - name: trace_address
-        description: "The trace address of the transfer if any"
+        description: "The trace address of the transfer if any. For internal transfers, the internal transaction index"
       - name: token_standard
         description: "The token standard of the transfer"
+      - name: token_id
+        description: "TRC-10 token id for trc10 transfers, null otherwise. TRC-10 transfers have no contract_address"
       - name: tx_from
         description: "The transaction sender"
       - name: tx_to
@@ -111,9 +115,9 @@ models:
       - name: amount
         description: "The formatted amount of the transfer"
       - name: price_usd
-        description: "The USD price used to calculate the amount_usd. Only set for trc20 transfers; null for native and trc10 transfers, which Tron's Ethereum JSON-RPC cannot tell apart"
+        description: "The USD price used to calculate the amount_usd. Null for trc10 transfers"
       - name: amount_usd
-        description: "The USD amount of the transfer. Only set for trc20 transfers; null for native and trc10 transfers, which Tron's Ethereum JSON-RPC cannot tell apart"
+        description: "The USD amount of the transfer. Null for trc10 transfers"
       - name: _updated_at
         description: "Timestamp when this row was last written"
 
