@@ -39,6 +39,7 @@
     , ref('zeroex_settler_polygon_base_trades')
     , ref('metric_polygon_base_trades')
     , ref('curve_polygon_base_trades')
+    , ref('textile_polygon_base_trades')
 ] %}
 
 {{ dex_base_trades_macro(

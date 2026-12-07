@@ -240,3 +240,21 @@ models:
               - blockchain
               - token_address
               - block_date
+
+  - name: textile_celo_base_trades
+    meta:
+      blockchain: celo
+      sector: dex
+      project: textile
+    config:
+      tags: ['celo', 'dex', 'trades', 'textile']
+    description: "Textile FX celo base trades: RFQ fills on the Textile LimitOrderReactor, legs taken from ERC-20 transfers in the same transaction"
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - tx_hash
+              - evt_index
+      - check_dex_base_trades_seed:
+          arguments:
+            seed_file: ref('textile_celo_base_trades_seed')

@@ -1400,3 +1400,21 @@ models:
       - check_dex_base_trades_seed:
           arguments:
             seed_file: ref('curve_base_base_trades_seed')
+
+  - name: textile_base_base_trades
+    meta:
+      blockchain: base
+      sector: dex
+      project: textile
+    config:
+      tags: ['base', 'dex', 'trades', 'textile']
+    description: "Textile FX base base trades: RFQ fills on the Textile LimitOrderReactor, legs taken from ERC-20 transfers in the same transaction"
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - tx_hash
+              - evt_index
+      - check_dex_base_trades_seed:
+          arguments:
+            seed_file: ref('textile_base_base_trades_seed')

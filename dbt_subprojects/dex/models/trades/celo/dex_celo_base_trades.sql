@@ -21,7 +21,8 @@
     ref('carbon_defi_celo_base_trades'),
     ref('gooddollar_reserve_celo_base_trades'),
     ref('uniswap_v4_celo_base_trades'),
-    ref('velodrome_celo_base_trades')
+    ref('velodrome_celo_base_trades'),
+    ref('textile_celo_base_trades')
 ] %}
 
 {{ dex_base_trades_macro(
