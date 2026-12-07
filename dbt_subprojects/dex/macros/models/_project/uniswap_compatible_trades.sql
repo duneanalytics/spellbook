@@ -145,6 +145,7 @@ FROM
     is_aggregator_hook_swap flag -#}
 {#- A nonzero Swap event sets direction (afterSwap hooks can rewrite the caller delta after it is
     emitted); an empty event means a custom-accounting hook settled via the delta, so the delta does -#}
+{#- 2026-12: rebuild full history so rows before 2026-10-19 get the direction and taker fix from #10082 -#}
 {%- set buy_is_currency1 = "(CASE WHEN e.amount0 = INT256 '0' AND e.amount1 = INT256 '0' THEN (c.amount0 < INT256 '0' OR c.amount1 > INT256 '0') ELSE (e.amount0 < INT256 '0' OR e.amount1 > INT256 '0') END)" -%}
 {#- Calls pair with Swap events by rank within the tx, so calls must rank in event emission order.
     PoolManager.swap emits Swap after its beforeSwap hook call and before afterSwap, so a swap a hook
