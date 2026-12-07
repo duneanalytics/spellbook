@@ -60,6 +60,64 @@ WITH pools AS (
     FROM {{ ref('pumpswap_solana_stg_decoded_swaps') }}
 )
 
+-- One fee and amount rule for every PumpSwap trade, taken from the program's own Buy/Sell events:
+-- fee_tier is everything the trader pays (LP + protocol + coin creator; the sell-side buyback fee is a share of the protocol fee),
+-- the quote leg of a buy is the total the trader paid, and the quote leg of a sell is what the trader received after all fees.
+, events AS (
+    SELECT
+          1 AS is_buy
+        , evt_block_date
+        , evt_block_time
+        , evt_block_slot
+        , evt_tx_id
+        , evt_tx_index
+        , evt_outer_instruction_index
+        , evt_inner_instruction_index
+        , evt_outer_executing_account
+        , pool
+        , user
+        , base_amount_out AS base_amount
+        , quote_amount_in_with_lp_fee + protocol_fee + COALESCE(coin_creator_fee, UINT256 '0') AS quote_amount
+        , CAST(lp_fee_basis_points + protocol_fee_basis_points + COALESCE(coin_creator_fee_basis_points, UINT256 '0') AS DOUBLE) / 10000.0 AS fee_tier
+    FROM {{ source('pumpdotfun_solana', 'pump_amm_evt_buyevent') }}
+
+    UNION ALL
+
+    SELECT
+          0 AS is_buy
+        , evt_block_date
+        , evt_block_time
+        , evt_block_slot
+        , evt_tx_id
+        , evt_tx_index
+        , evt_outer_instruction_index
+        , evt_inner_instruction_index
+        , evt_outer_executing_account
+        , pool
+        , user
+        , base_amount_in AS base_amount
+        , user_quote_amount_out AS quote_amount
+        , CAST(lp_fee_basis_points + protocol_fee_basis_points + COALESCE(coin_creator_fee_basis_points, UINT256 '0') AS DOUBLE) / 10000.0 AS fee_tier
+    FROM {{ source('pumpdotfun_solana', 'pump_amm_evt_sellevent') }}
+)
+
+-- Events that identify exactly one swap, so decoded calls can take their fee and quote amount without fan-out
+, event_by_swap AS (
+    SELECT
+          evt_block_date
+        , evt_tx_id
+        , evt_outer_instruction_index
+        , pool
+        , is_buy
+        , base_amount
+        , arbitrary(quote_amount) AS quote_amount
+        , arbitrary(fee_tier) AS fee_tier
+    FROM events
+    GROUP BY 1, 2, 3, 4, 5, 6
+    HAVING count(*) = 1
+)
+
+-- Fallback for decoded calls without a matching event: the global LP + protocol rate
 , fee_configs_with_time_ranges AS (
     SELECT
           call_block_time AS start_time
@@ -143,10 +201,10 @@ WITH pools AS (
             ELSE sp.outer_executing_account
           END AS trade_source
         , CASE WHEN sp.is_buy = 1 THEN p.baseMint ELSE p.quoteMint END AS token_bought_mint_address
-        , CASE WHEN sp.is_buy = 1 THEN sp.base_token_amount ELSE sp.quote_token_amount END AS token_bought_amount_raw
+        , CASE WHEN sp.is_buy = 1 THEN sp.base_token_amount ELSE COALESCE(ev.quote_amount, sp.quote_token_amount) END AS token_bought_amount_raw
         , CASE WHEN sp.is_buy = 0 THEN p.baseMint ELSE p.quoteMint END AS token_sold_mint_address
-        , CASE WHEN sp.is_buy = 0 THEN sp.base_token_amount ELSE sp.quote_token_amount END AS token_sold_amount_raw
-        , CAST(sp.total_fee_rate AS DOUBLE) AS fee_tier
+        , CASE WHEN sp.is_buy = 0 THEN sp.base_token_amount ELSE COALESCE(ev.quote_amount, sp.quote_token_amount) END AS token_sold_amount_raw
+        , COALESCE(ev.fee_tier, CAST(sp.total_fee_rate AS DOUBLE)) AS fee_tier
         , sp.pool AS pool_id
         , sp.user_account AS trader_id
         , sp.tx_id
@@ -157,10 +215,18 @@ WITH pools AS (
         , CASE WHEN sp.is_buy = 1 THEN sp.account_pool_quote_token_account ELSE sp.account_pool_base_token_account END AS token_sold_vault
     FROM swaps_with_transfers sp
     LEFT JOIN pools p ON p.pool = sp.pool
+    LEFT JOIN event_by_swap ev
+        ON ev.evt_block_date = sp.block_date
+        AND ev.evt_tx_id = sp.tx_id
+        AND ev.evt_outer_instruction_index = sp.outer_instruction_index
+        AND ev.pool = sp.pool
+        AND ev.is_buy = sp.is_buy
+        AND ev.base_amount = sp.base_token_amount
     WHERE sp.rn = 1
       AND COALESCE(p.is_valid_pool, false)
 )
 
+-- buy_exact_quote_in has no decoded call table; take buys from BuyEvent that have no decoded buy call
 , buy_exact_quote_in_trades AS (
     SELECT
           e.evt_block_time AS block_time
@@ -177,10 +243,10 @@ WITH pools AS (
             ELSE e.evt_outer_executing_account
           END AS trade_source
         , p.baseMint AS token_bought_mint_address
-        , e.base_amount_out AS token_bought_amount_raw
+        , e.base_amount AS token_bought_amount_raw
         , p.quoteMint AS token_sold_mint_address
-        , e.quote_amount_in AS token_sold_amount_raw
-        , CAST((e.lp_fee_basis_points + e.protocol_fee_basis_points) AS DOUBLE) / 10000.0 AS fee_tier
+        , e.quote_amount AS token_sold_amount_raw
+        , e.fee_tier
         , e.pool AS pool_id
         , e.user AS trader_id
         , e.evt_tx_id AS tx_id
@@ -189,7 +255,7 @@ WITH pools AS (
         , e.evt_tx_index AS tx_index
         , pa.pool_base_token_account AS token_bought_vault
         , pa.pool_quote_token_account AS token_sold_vault
-    FROM {{ source('pumpdotfun_solana', 'pump_amm_evt_buyevent') }} e
+    FROM events e
     INNER JOIN pool_accounts pa
         ON pa.pool = e.pool
     LEFT JOIN {{ source('pumpdotfun_solana', 'pump_amm_call_buy') }} c
@@ -197,10 +263,11 @@ WITH pools AS (
         AND c.call_tx_id = e.evt_tx_id
         AND c.call_outer_instruction_index = e.evt_outer_instruction_index
         AND c.account_pool = e.pool
-        AND c.base_amount_out = e.base_amount_out
+        AND c.base_amount_out = e.base_amount
         AND c.call_block_date >= DATE '2025-11-01'
     LEFT JOIN pools p ON p.pool = e.pool
-    WHERE c.call_tx_id IS NULL
+    WHERE e.is_buy = 1
+        AND c.call_tx_id IS NULL
         AND e.evt_block_time >= TIMESTAMP '2025-11-01'
         AND COALESCE(p.is_valid_pool, false)
 )
@@ -222,10 +289,10 @@ WITH pools AS (
             ELSE e.evt_outer_executing_account
           END AS trade_source
         , p.quoteMint AS token_bought_mint_address
-        , e.user_quote_amount_out AS token_bought_amount_raw
+        , e.quote_amount AS token_bought_amount_raw
         , p.baseMint AS token_sold_mint_address
-        , e.base_amount_in AS token_sold_amount_raw
-        , CAST((e.lp_fee_basis_points + e.protocol_fee_basis_points) AS DOUBLE) / 10000.0 AS fee_tier
+        , e.base_amount AS token_sold_amount_raw
+        , e.fee_tier
         , e.pool AS pool_id
         , e.user AS trader_id
         , e.evt_tx_id AS tx_id
@@ -234,7 +301,7 @@ WITH pools AS (
         , e.evt_tx_index AS tx_index
         , pa.pool_quote_token_account AS token_bought_vault
         , pa.pool_base_token_account AS token_sold_vault
-    FROM {{ source('pumpdotfun_solana', 'pump_amm_evt_sellevent') }} e
+    FROM events e
     INNER JOIN pool_accounts pa
         ON pa.pool = e.pool
     LEFT JOIN {{ source('pumpdotfun_solana', 'pump_amm_call_sell') }} c
@@ -242,10 +309,11 @@ WITH pools AS (
         AND c.call_tx_id = e.evt_tx_id
         AND c.call_outer_instruction_index = e.evt_outer_instruction_index
         AND c.account_pool = e.pool
-        AND c.base_amount_in = e.base_amount_in
+        AND c.base_amount_in = e.base_amount
         AND c.call_block_date >= DATE '2025-11-01'
     LEFT JOIN pools p ON p.pool = e.pool
-    WHERE c.call_tx_id IS NULL
+    WHERE e.is_buy = 0
+        AND c.call_tx_id IS NULL
         AND e.evt_block_time >= TIMESTAMP '2025-11-01'
         AND COALESCE(p.is_valid_pool, false)
 )
