@@ -14,5 +14,6 @@
     curve_compatible_trades(
         blockchain = 'bnb'
         , pools_model = ref('curve_bnb_pools')
+        , wrapped_native_address = '0xbb4cdb9cbd36b01bd1cbaebf2de08d9173bc095c'
     )
 }}

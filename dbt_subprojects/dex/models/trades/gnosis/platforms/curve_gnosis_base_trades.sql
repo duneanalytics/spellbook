@@ -14,5 +14,6 @@
     curve_compatible_trades(
         blockchain = 'gnosis'
         , pools_model = ref('curve_gnosis_pools')
+        , wrapped_native_address = '0xe91d153e0b41518a2ce8dd3d7944fa863463a97d'
     )
 }}

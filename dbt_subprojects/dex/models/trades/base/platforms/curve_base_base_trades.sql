@@ -14,5 +14,6 @@
     curve_compatible_trades(
         blockchain = 'base'
         , pools_model = ref('curve_base_pools')
+        , wrapped_native_address = '0x4200000000000000000000000000000000000006'
     )
 }}

@@ -173,6 +173,7 @@ where rn = 1
 {% macro curve_compatible_trades(
     blockchain = null
     , pools_model = null
+    , wrapped_native_address = null
     , project = 'curve'
     , version = '1'
     )
@@ -207,31 +208,49 @@ with exchanges as (
         {% endif -%}
 )
 
+, mapped as (
+    select
+        e.*
+        -- native coins are listed as 0xeeee...; map them to the wrapped native token so they price
+        , if(b.token = 0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee, {{ wrapped_native_address }}, b.token) as token_bought_address
+        , if(s.token = 0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee, {{ wrapped_native_address }}, s.token) as token_sold_address
+    from exchanges e
+    join {{ pools_model }} s
+        on s.pool = e.pool
+        and s.coin_type = e.coin_type
+        and s.coin_index = e.sold_id
+    join {{ pools_model }} b
+        on b.pool = e.pool
+        and b.coin_type = e.coin_type
+        and b.coin_index = e.bought_id
+)
+
 select
     '{{ blockchain }}' as blockchain
     , '{{ project }}' as project
     , '{{ version }}' as version
-    , cast(date_trunc('month', e.block_time) as date) as block_month
-    , cast(date_trunc('day', e.block_time) as date) as block_date
-    , e.block_time
-    , e.block_number
-    , e.token_bought_amount_raw
-    , e.token_sold_amount_raw
-    , b.token as token_bought_address
-    , s.token as token_sold_address
-    , e.taker
+    , cast(date_trunc('month', m.block_time) as date) as block_month
+    , cast(date_trunc('day', m.block_time) as date) as block_date
+    , m.block_time
+    , m.block_number
+    , m.token_bought_amount_raw
+    -- TokenExchangeUnderlying on a metapool that buys coin 0 with a base pool coin reports the
+    -- sold amount in base pool LP units (18 decimals), as in curve_ethereum_base_trades
+    , case
+        when m.coin_type = 'underlying' and m.bought_id = 0 and m.sold_id > 0 and erc20_sold.decimals between 0 and 18
+            then m.token_sold_amount_raw / cast(power(10, 18 - erc20_sold.decimals) as uint256)
+        else m.token_sold_amount_raw
+    end as token_sold_amount_raw
+    , m.token_bought_address
+    , m.token_sold_address
+    , m.taker
     , cast(null as varbinary) as maker
-    , e.pool as project_contract_address
-    , e.tx_hash
-    , e.evt_index
-from exchanges e
-join {{ pools_model }} s
-    on s.pool = e.pool
-    and s.coin_type = e.coin_type
-    and s.coin_index = e.sold_id
-join {{ pools_model }} b
-    on b.pool = e.pool
-    and b.coin_type = e.coin_type
-    and b.coin_index = e.bought_id
+    , m.pool as project_contract_address
+    , m.tx_hash
+    , m.evt_index
+from mapped m
+left join {{ source('tokens', 'erc20') }} erc20_sold
+    on erc20_sold.blockchain = '{{ blockchain }}'
+    and erc20_sold.contract_address = m.token_sold_address
 
 {% endmacro %}
