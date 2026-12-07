@@ -11,6 +11,8 @@
         order input of a batch before the first Fill, so inputs are matched to fills by rank per swapper.
       - token_sold (by the taker): the order outputs, filler -> swapper plus the fee leg in the same
         token, transferred after the previous Fill of the transaction and before this Fill.
+
+    ci_start_date bounds the scans in CI only (target 'ci'). Keep it before the oldest seed row.
 #}
 
 {% macro textile_fx_compatible_trades(
@@ -18,6 +20,7 @@
     , reactor_address = null
     , vault_executor_address = null
     , start_date = null
+    , ci_start_date = '2026-10-01'
     , project = 'textile'
     , version = '1'
     )
@@ -41,6 +44,9 @@ with fills as (
     where contract_address = {{ reactor_address }}
         and topic0 = 0x78ad7ec0e9f89e74012afa58738b6b661c024cb0fd185ee2f616c0a28924bd66 -- Fill
         and block_date >= date '{{ start_date }}'
+        {% if target.name == 'ci' -%}
+        and block_date >= date '{{ ci_start_date }}'
+        {% endif -%}
         {% if is_incremental() -%}
         and {{ incremental_predicate('block_time') }}
         {% endif -%}
@@ -61,6 +67,9 @@ with fills as (
         and ft.tx_hash = t.evt_tx_hash
     where t.evt_block_date >= date '{{ start_date }}'
         and t.value > uint256 '0'
+        {% if target.name == 'ci' -%}
+        and t.evt_block_date >= date '{{ ci_start_date }}'
+        {% endif -%}
         {% if is_incremental() -%}
         and {{ incremental_predicate('t.evt_block_time') }}
         {% endif -%}

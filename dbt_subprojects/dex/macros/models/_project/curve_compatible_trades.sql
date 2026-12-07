@@ -14,6 +14,8 @@
     curve_compatible_trades reads the four TokenExchange topics from raw logs for every
     pool in the registry. All four share the same first four data words:
     sold_id, tokens_sold, bought_id, tokens_bought. Amounts are emitted in token units.
+
+    ci_start_date bounds the raw log scan in CI only (target 'ci'). Keep it before the oldest seed row.
 #}
 
 {% macro curve_compatible_pools(
@@ -174,6 +176,7 @@ where rn = 1
     blockchain = null
     , pools_model = null
     , wrapped_native_address = null
+    , ci_start_date = '2026-10-01'
     , project = 'curve'
     , version = '1'
     )
@@ -203,6 +206,9 @@ with exchanges as (
             , 0xd013ca23e77a65003c2c659c5442c00c805371b7fc1ebd4c206c41d1536bd90b -- TokenExchangeUnderlying
         )
         and l.contract_address in (select pool from {{ pools_model }})
+        {% if target.name == 'ci' -%}
+        and l.block_date >= date '{{ ci_start_date }}'
+        {% endif -%}
         {% if is_incremental() -%}
         and {{ incremental_predicate('l.block_time') }}
         {% endif -%}
