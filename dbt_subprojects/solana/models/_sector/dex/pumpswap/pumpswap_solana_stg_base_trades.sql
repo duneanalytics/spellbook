@@ -1,7 +1,7 @@
 {{
   config(
     schema = 'pumpswap_solana'
-    , alias = 'base_trades_backfill'
+    , alias = 'stg_base_trades'
     , tags = ['microbatch']
     , partition_by = ['block_month']
     , materialized = 'incremental'
@@ -16,12 +16,13 @@
   )
 }}
 
+-- Every PumpSwap swap onchain, with no quote-mint filter. pumpswap_solana.base_trades applies the
+-- quote-mint allowlist on top of this table, so the allowlist can change without a rebuild.
 WITH pools AS (
     SELECT
           pool
         , baseMint
         , quoteMint
-        , is_valid_pool
     FROM {{ ref('pumpswap_solana_pools') }}
 )
 
@@ -214,7 +215,7 @@ WITH pools AS (
         , CASE WHEN sp.is_buy = 1 THEN sp.account_pool_base_token_account ELSE sp.account_pool_quote_token_account END AS token_bought_vault
         , CASE WHEN sp.is_buy = 1 THEN sp.account_pool_quote_token_account ELSE sp.account_pool_base_token_account END AS token_sold_vault
     FROM swaps_with_transfers sp
-    LEFT JOIN pools p ON p.pool = sp.pool
+    INNER JOIN pools p ON p.pool = sp.pool
     LEFT JOIN event_by_swap ev
         ON ev.evt_block_date = sp.block_date
         AND ev.evt_tx_id = sp.tx_id
@@ -223,7 +224,6 @@ WITH pools AS (
         AND ev.is_buy = sp.is_buy
         AND ev.base_amount = sp.base_token_amount
     WHERE sp.rn = 1
-      AND COALESCE(p.is_valid_pool, false)
 )
 
 -- buy_exact_quote_in has no decoded call table; take buys from BuyEvent that have no decoded buy call
@@ -265,11 +265,10 @@ WITH pools AS (
         AND c.account_pool = e.pool
         AND c.base_amount_out = e.base_amount
         AND c.call_block_date >= DATE '2025-11-01'
-    LEFT JOIN pools p ON p.pool = e.pool
+    INNER JOIN pools p ON p.pool = e.pool
     WHERE e.is_buy = 1
         AND c.call_tx_id IS NULL
         AND e.evt_block_time >= TIMESTAMP '2025-11-01'
-        AND COALESCE(p.is_valid_pool, false)
 )
 
 -- sell_v2 has no decoded call table; take sells from SellEvent that have no decoded sell call
@@ -311,11 +310,10 @@ WITH pools AS (
         AND c.account_pool = e.pool
         AND c.base_amount_in = e.base_amount
         AND c.call_block_date >= DATE '2025-11-01'
-    LEFT JOIN pools p ON p.pool = e.pool
+    INNER JOIN pools p ON p.pool = e.pool
     WHERE e.is_buy = 0
         AND c.call_tx_id IS NULL
         AND e.evt_block_time >= TIMESTAMP '2025-11-01'
-        AND COALESCE(p.is_valid_pool, false)
 )
 
 , trades AS (
