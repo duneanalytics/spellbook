@@ -1,7 +1,7 @@
 {{ config(
     schema = 'thorchain_silver',
     alias = 'block_pool_depths',
-    tags = ['thorchain', 'pool_depths', 'silver']
+    tags = ['prod_exclude', 'thorchain', 'pool_depths', 'silver']
 ) }}
 
 with base as (

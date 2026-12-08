@@ -4,7 +4,6 @@ models:
   - name: pumpswap_solana_stg_decoded_swaps
     meta:
       blockchain: solana
-      contributors: [ krishhh ]
     config:
       tags: [ 'solana','dex','pumpswap' ]
       event_time: block_time
@@ -15,14 +14,14 @@ models:
           arguments:
             combination_of_columns: [ 'block_month', 'block_date', 'surrogate_key' ]
 
-  - name: pumpswap_solana_base_trades_backfill
+  - name: pumpswap_solana_stg_base_trades
     meta:
       blockchain: solana
-      contributors: [ krishhh ]
     config:
       tags: [ 'solana','dex','microbatch' ]
     description: >
-      pumpswap dex trades on Solana - microbatch backfill
+      Every PumpSwap swap on Solana, with no quote-mint filter (microbatch).
+      pumpswap_solana_base_trades applies the quote-mint allowlist on top of it.
     data_tests:
       - check_columns_solana_dex_trades
       - dbt_utils.unique_combination_of_columns:
@@ -32,11 +31,11 @@ models:
   - name: pumpswap_solana_base_trades
     meta:
       blockchain: solana
-      contributors: [ krishhh ]
     config:
       tags: [ 'solana','dex','pumpswap' ]
     description: >
-      PumpSwap base trades on Solana (view over backfill model)
+      PumpSwap base trades on Solana: pumpswap_solana_stg_base_trades limited to pools quoted in
+      the allowlisted quote mints (SOL, mSOL, USDC, USDT, PUMP, BONK), which drops wash-trade pools.
     data_tests:
       - check_columns_solana_dex_trades
       - dbt_utils.unique_combination_of_columns:
@@ -115,7 +114,6 @@ models:
   - name: pumpswap_solana_trades
     meta:
       blockchain: solana
-      contributors: [ krishhh ]
     config:
       tags: [ 'solana','dex','pumpswap' ]
     description: >
@@ -159,7 +157,6 @@ models:
   - name: pumpswap_solana_pools
     meta:
       blockchain: solana
-      contributors: [ krishhh ]
     config:
       tags: ['solana','dex', 'pumpswap']
     description: "Pumpswap pools on Solana with a quote-mint validity flag"
@@ -174,7 +171,6 @@ models:
   - name: pumpswap_version_1_base_trades
     meta:
       blockchain: solana
-      contributors: [ krishgka ]
     config:
       tags: [ 'solana','dex' ]
     description: >

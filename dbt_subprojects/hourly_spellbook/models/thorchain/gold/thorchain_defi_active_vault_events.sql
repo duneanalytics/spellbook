@@ -4,13 +4,14 @@
     materialized = 'incremental',
     file_format = 'delta',
     incremental_strategy = 'merge',
+    merge_skip_unchanged = true,
+    merge_exclude_columns = ['_inserted_timestamp', 'inserted_timestamp', '_audit_run_id'],
     unique_key = ['block_month', 'fact_active_vault_events_id'],
     partition_by = ['block_month'],
-    tags = ['thorchain', 'defi', 'active_vault_events', 'fact'],
+    tags = ['prod_exclude', 'thorchain', 'defi', 'active_vault_events', 'fact'],
     post_hook='{{ expose_spells(\'["thorchain"]\',
                                   "project",
-                                  "thorchain",
-                                  \'["jeff-dude"]\') }}'
+                                  "thorchain") }}'
 ) }}
 
 -- Deduplication and gold layer combined (no silver layer needed)

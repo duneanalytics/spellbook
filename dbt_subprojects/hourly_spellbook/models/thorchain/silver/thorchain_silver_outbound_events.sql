@@ -4,10 +4,11 @@
     materialized = 'incremental',
     file_format = 'delta',
     incremental_strategy = 'merge',
+    merge_skip_unchanged = false,
     unique_key = ['block_month', 'event_id', 'blockchain', 'from_address', 'to_address', 'asset', 'memo', 'in_tx', 'block_timestamp'],
     partition_by = ['block_month'],
     incremental_predicates = [incremental_predicate('DBT_INTERNAL_DEST.block_time')],
-    tags = ['thorchain', 'outbound_events', 'silver']
+    tags = ['prod_exclude', 'thorchain', 'outbound_events', 'silver']
 ) }}
 
 WITH deduplicated AS (

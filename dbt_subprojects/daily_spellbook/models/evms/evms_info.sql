@@ -103,4 +103,5 @@ FROM (
         , (4663, 'robinhood', 'Robinhood Chain', 'Layer 2', 'Optimistic Rollup', 'ETH', NULL, NULL, timestamp '2026-04-30 16:52:11', 'Arbitrum Orbit', 'Ethereum Blobs', 'Ethereum', true, 'Arbitrum Orbit')
         , (25, 'cronos', 'Cronos', 'Layer 1', NULL, 'CRO', 0x5c7f8a570d578ed84e63fdfa7b1ee72deae1ae23, 'https://cronoscan.com/', timestamp '2021-11-08 00:00', NULL, NULL, NULL, true, NULL)
         , (5042, 'arc', 'Arc', 'Layer 1', NULL, 'USDC', NULL, 'https://explorer.arc.io/', timestamp '2026-05-12 00:00:00', NULL, NULL, NULL, true, NULL)
+        , (99901, 'elysium', 'Elysium', 'Layer 2', 'Optimistic Rollup', 'HYPE', 0xba876237b0f021a6c6d852d6c26e107997cc5e81, 'https://elysium.kinetiq.xyz/explorer/', timestamp '2026-10-19 12:00', 'Arbitrum Orbit', 'AnyTrust', 'HyperEVM', true, 'Arbitrum Orbit')
 ) AS temp_table (chain_id, blockchain, name, chain_type, rollup_type, native_token_symbol, wrapped_native_token_address, explorer_link, first_block_time, codebase, data_availability, settlement, is_on_dune, ecosystem)
