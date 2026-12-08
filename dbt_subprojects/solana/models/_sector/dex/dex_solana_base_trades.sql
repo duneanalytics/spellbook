@@ -48,6 +48,8 @@
       , ref('scorch_solana_base_trades')
       , ref('jupiterz_solana_base_trades')
       , ref('jupiter_lend_solana_base_trades')
+      , ref('escapehub_solana_base_trades')
+      , ref('escapeswap_solana_base_trades')
       ]
 %}
 
