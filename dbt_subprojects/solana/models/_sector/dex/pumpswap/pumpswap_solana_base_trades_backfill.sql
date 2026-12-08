@@ -8,7 +8,7 @@
     , file_format = 'delta'
     , incremental_strategy = 'microbatch'
     , event_time = 'block_time'
-    , begin = '2025-02-20'
+    , begin = '2026-11-28'
     , batch_size = var('pumpswap_batch_size', 'day')
     , lookback = 1
     , unique_key = ['block_month', 'surrogate_key']
@@ -180,7 +180,8 @@ WITH pools AS (
         , e.base_amount_out AS token_bought_amount_raw
         , p.quoteMint AS token_sold_mint_address
         , e.quote_amount_in AS token_sold_amount_raw
-        , CAST((e.lp_fee_basis_points + e.protocol_fee_basis_points) AS DOUBLE) / 10000.0 AS fee_tier
+        -- the coin creator fee is charged on top of the lp and protocol fees (0 to 95 bps per trade)
+        , CAST((e.lp_fee_basis_points + e.protocol_fee_basis_points + COALESCE(e.coin_creator_fee_basis_points, 0)) AS DOUBLE) / 10000.0 AS fee_tier
         , e.pool AS pool_id
         , e.user AS trader_id
         , e.evt_tx_id AS tx_id
