@@ -263,7 +263,7 @@ WITH pools AS (
         AND c.call_tx_id = e.evt_tx_id
         AND c.call_outer_instruction_index = e.evt_outer_instruction_index
         AND c.account_pool = e.pool
-        AND c.base_amount_out = e.base_amount
+        AND COALESCE(c.base_amount_out, bytearray_to_uint256(bytearray_reverse(bytearray_substring(c.call_data, 9, 8)))) = e.base_amount
         AND c.call_block_date >= DATE '2025-11-01'
     INNER JOIN pools p ON p.pool = e.pool
     WHERE e.is_buy = 1
