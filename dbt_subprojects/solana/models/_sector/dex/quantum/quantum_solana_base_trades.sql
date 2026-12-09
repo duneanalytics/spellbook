@@ -1,6 +1,7 @@
 {{
   config(
     schema = 'quantum_solana'
+    , tags = ['prod_exclude']
     , alias = 'base_trades'
     , partition_by = ['block_month']
     , materialized = 'incremental'
