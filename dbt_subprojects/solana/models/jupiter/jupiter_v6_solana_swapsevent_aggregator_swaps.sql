@@ -1,3 +1,4 @@
+{# joins are written largest-left; cost-based reordering of this many joins exceeds the trino planner timeout #}
 {{
   config(
     schema = 'jupiter_v6_solana'
@@ -8,7 +9,10 @@
     , incremental_strategy = 'merge'
     , incremental_predicates = [incremental_predicate('DBT_INTERNAL_DEST.block_date')]
     , unique_key = ['block_month', 'tx_id', 'outer_instruction_index', 'inner_instruction_index']
-    , pre_hook = '{{ enforce_join_distribution("PARTITIONED") }}'
+    , pre_hook = [
+        "{{ enforce_join_distribution('PARTITIONED') }}"
+        , "{{ set_trino_session_property(true, 'join_reordering_strategy', 'NONE') }}"
+      ]
   )
 }}
 
