@@ -1,0 +1,56 @@
+version: 2
+
+sources:
+  - name: curvefi_polygon
+    description: "Decoded Curve pool and factory tables on polygon"
+    tables:
+      - name: 2cadpool_call_coins
+        quoting:
+          identifier: true
+      - name: 2eur_eurtjeur_call_coins
+        quoting:
+          identifier: true
+      - name: 2eur_parjeur_call_coins
+        quoting:
+          identifier: true
+      - name: 2jpy_2_call_coins
+        quoting:
+          identifier: true
+      - name: 2jpy_f_call_coins
+        quoting:
+          identifier: true
+      - name: 2ngn_call_coins
+        quoting:
+          identifier: true
+      - name: 2nzd_call_coins
+        quoting:
+          identifier: true
+      - name: 2php_call_coins
+        quoting:
+          identifier: true
+      - name: 2sgd_call_coins
+        quoting:
+          identifier: true
+      - name: 4eurpool_call_coins
+        quoting:
+          identifier: true
+      - name: ageurjeur_call_coins
+      - name: curvestableswapng_call_coins
+      - name: eure_f_call_coins
+      - name: eurejeur_call_coins
+      - name: jjpy_jpyc_call_coins
+      - name: mai_3crv_call_coins
+      - name: parjeur_call_coins
+      - name: ren_call_coins
+      - name: stableswap_call_coins
+      - name: stmatic_wmatic_call_coins
+      - name: twocrypto_call_coins
+      - name: atricrypto_call_coins
+      - name: atricrypto2_call_coins
+      - name: atricrypto3_call_coins
+      - name: vyper_contract_call_coins
+      - name: stableswapfactory_call_deploy_plain_pool
+      - name: stableswapfactory_call_deploy_metapool
+      - name: curvetwocryptofactory_evt_twocryptopooldeployed
+      - name: curvel2tricryptofactory_evt_tricryptopooldeployed
+      - name: stableswapfactory_evt_tricryptopooldeployed

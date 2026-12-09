@@ -67,6 +67,7 @@
     , ref('zeroex_arbitrum_base_trades')
     , ref('zeroex_settler_arbitrum_base_trades')
     , ref('metric_arbitrum_base_trades')
+    , ref('curve_arbitrum_base_trades')
 ] %}
 
 {{ dex_base_trades_macro(

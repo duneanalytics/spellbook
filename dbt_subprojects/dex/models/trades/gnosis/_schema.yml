@@ -212,3 +212,21 @@ models:
               - blockchain
               - token_address
               - block_date
+
+  - name: curve_gnosis_base_trades
+    meta:
+      blockchain: gnosis
+      sector: dex
+      project: curve
+    config:
+      tags: ['gnosis', 'dex', 'trades', 'curve']
+    description: "Curve gnosis base trades: TokenExchange and TokenExchangeUnderlying logs from every pool in curve_gnosis_pools"
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - tx_hash
+              - evt_index
+      - check_dex_base_trades_seed:
+          arguments:
+            seed_file: ref('curve_gnosis_base_trades_seed')

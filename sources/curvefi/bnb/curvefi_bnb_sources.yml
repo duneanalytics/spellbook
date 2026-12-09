@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: curvefi_bnb
+    description: "Decoded Curve pool and factory tables on bnb"
+    tables:
+      - name: curvestableswapng_call_coins
+      - name: curvetwocryptooptimized_call_coins
+      - name: curvestableswapfactoryng_call_deploy_plain_pool
+      - name: curvestableswapfactoryng_call_deploy_metapool
+      - name: curvetwocryptofactory_evt_twocryptopooldeployed
