@@ -1,6 +1,7 @@
 {{
   config(
     schema = 'quantum_solana'
+    , tags = ['prod_exclude']
     , alias = 'trades'
     , materialized = 'view'
     , post_hook = '{{ hide_spells() }}'
