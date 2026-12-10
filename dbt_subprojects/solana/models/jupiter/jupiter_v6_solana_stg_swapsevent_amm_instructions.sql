@@ -12,7 +12,7 @@
   )
 }}
 
-{% set project_start_date = '2025-09-17' %}
+{% set project_start_date = '2026-12-08' %} {# TEMP ci window, revert to 2025-09-17 before merge #}
 {% set route_tables = [
     'jupiter_call_exact_out_route_v2'
     , 'jupiter_call_route_v2'
