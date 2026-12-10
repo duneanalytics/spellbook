@@ -22,104 +22,6 @@ WITH amms AS (
     SELECT * FROM {{ ref('jupiter_solana_amms') }}
 )
 
-, route_calls AS (
-    SELECT
-          call_block_date
-        , call_block_slot
-        , call_tx_index
-        , call_outer_instruction_index
-        , COALESCE(call_inner_instruction_index, 0) AS call_inner_instruction_index
-    FROM {{ source('jupiter_v6_solana', 'jupiter_call_exact_out_route_v2') }}
-    WHERE
-        {% if is_incremental() %}
-        {{ incremental_predicate('call_block_date') }}
-        {% else %}
-        call_block_date >= DATE '{{ project_start_date }}'
-        {% endif %}
-
-    UNION ALL
-
-    SELECT
-          call_block_date
-        , call_block_slot
-        , call_tx_index
-        , call_outer_instruction_index
-        , COALESCE(call_inner_instruction_index, 0) AS call_inner_instruction_index
-    FROM {{ source('jupiter_v6_solana', 'jupiter_call_route_v2') }}
-    WHERE
-        {% if is_incremental() %}
-        {{ incremental_predicate('call_block_date') }}
-        {% else %}
-        call_block_date >= DATE '{{ project_start_date }}'
-        {% endif %}
-
-    UNION ALL
-
-    SELECT
-          call_block_date
-        , call_block_slot
-        , call_tx_index
-        , call_outer_instruction_index
-        , COALESCE(call_inner_instruction_index, 0) AS call_inner_instruction_index
-    FROM {{ source('jupiter_v6_solana', 'jupiter_call_shared_accounts_exact_out_route_v2') }}
-    WHERE
-        {% if is_incremental() %}
-        {{ incremental_predicate('call_block_date') }}
-        {% else %}
-        call_block_date >= DATE '{{ project_start_date }}'
-        {% endif %}
-
-    UNION ALL
-
-    SELECT
-          call_block_date
-        , call_block_slot
-        , call_tx_index
-        , call_outer_instruction_index
-        , COALESCE(call_inner_instruction_index, 0) AS call_inner_instruction_index
-    FROM {{ source('jupiter_v6_solana', 'jupiter_call_shared_accounts_route_v2') }}
-    WHERE
-        {% if is_incremental() %}
-        {{ incremental_predicate('call_block_date') }}
-        {% else %}
-        call_block_date >= DATE '{{ project_start_date }}'
-        {% endif %}
-)
-
-, amm_list AS (
-    SELECT
-        amm
-    FROM {{ source('jupiter_v6_solana', 'jupiter_evt_swapevent') }}
-    GROUP BY
-        amm
-)
-
-, amm_instructions AS (
-    SELECT DISTINCT
-          a.block_date
-        , a.block_slot
-        , a.tx_index
-        , a.tx_id
-        , a.executing_account AS amm
-        , a.outer_instruction_index
-        , a.inner_instruction_index
-    FROM {{ source('solana', 'instruction_calls') }} a
-    INNER JOIN route_calls b
-        ON  a.block_date = b.call_block_date
-        AND a.block_slot = b.call_block_slot
-        AND a.tx_index = b.call_tx_index
-        AND a.outer_instruction_index = b.call_outer_instruction_index
-        AND a.inner_instruction_index > b.call_inner_instruction_index
-    INNER JOIN amm_list AS amm
-        ON a.executing_account = amm.amm
-    WHERE cardinality(a.account_arguments) >= 5
-      {% if is_incremental() %}
-      AND {{ incremental_predicate('a.block_date') }}
-      {% else %}
-      AND a.block_date >= DATE '{{ project_start_date }}'
-      {% endif %}
-)
-
 , amms_involved AS (
     SELECT
           a.block_date
@@ -132,7 +34,13 @@ WITH amms AS (
             PARTITION BY a.block_date, a.tx_id, a.outer_instruction_index
             ORDER BY a.inner_instruction_index ASC
           ) AS rnk
-    FROM amm_instructions a
+    FROM {{ ref('jupiter_v6_solana_stg_swapsevent_amm_instructions') }} a
+    WHERE
+        {% if is_incremental() -%}
+        {{ incremental_predicate('a.block_date') }}
+        {% else -%}
+        a.block_date >= DATE '{{ project_start_date }}'
+        {% endif -%}
 )
 
 , swap_amounts AS (
