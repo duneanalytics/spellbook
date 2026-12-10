@@ -104,11 +104,7 @@ FROM (
         , price_usd
         , amount_usd
         , _updated_at
-    {% if chain == 'tron' -%}
-    FROM {{ ref('tokens_tron_transfers') }}
-    {% else -%}
     FROM {{ source('tokens_' ~ chain, 'transfers') }}
-    {% endif -%}
     {% if not loop.last %}
     UNION ALL
     {% endif %}
