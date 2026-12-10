@@ -181,7 +181,7 @@ models:
       project: curvefi
     config:
       tags: ['fantom', 'dex', 'trades', 'curvefi']
-    description: "Curvefi fantom base trades"
+    description: "Curve fantom base trades: TokenExchange and TokenExchangeUnderlying logs from every pool in curve_fantom_pools"
     data_tests:
       - dbt_utils.unique_combination_of_columns:
           arguments:

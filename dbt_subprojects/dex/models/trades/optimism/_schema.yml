@@ -423,7 +423,7 @@ models:
       project: curve
     config:
       tags: ['optimism', 'dex', 'trades', 'curve']
-    description: "Curve optimism base trades"
+    description: "Curve optimism base trades: TokenExchange and TokenExchangeUnderlying logs from every pool in curve_optimism_pools"
     data_tests:
       - dbt_utils.unique_combination_of_columns:
           arguments:
