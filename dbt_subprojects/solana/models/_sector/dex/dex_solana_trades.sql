@@ -1,6 +1,7 @@
 {#- Backfill: same vars as dex_solana_base_trades; see that model. -#}
-{% set bf_start = var('dex_solana_backfill_start', none) %}
-{% set bf_end = var('dex_solana_backfill_end', none) %}
+{# TEMP: 7-day CI window. Revert before merge. #}
+{% set bf_start = var('dex_solana_backfill_start', (run_started_at.date() - modules.datetime.timedelta(days=7)).isoformat() if target.name == 'ci' else none) %}
+{% set bf_end = var('dex_solana_backfill_end', (run_started_at.date() + modules.datetime.timedelta(days=1)).isoformat() if target.name == 'ci' else none) %}
 {% set bf_projects = var('dex_solana_backfill_projects', []) %}
 {% if (bf_start is none) != (bf_end is none) %}
   {{ exceptions.raise_compiler_error('Set both dex_solana_backfill_start and dex_solana_backfill_end, or neither') }}
