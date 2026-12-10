@@ -1,0 +1,20 @@
+version: 2
+
+seeds:
+  - name: escapeswap_solana_base_trades_seed
+    description: >
+      EscapeSwap swaps: a swap_base_input buy and sell, and a swap_base_output buy. Amounts and
+      mints are from each swap's EscapeSwapSwapEvent and match the trader's balance change.
+    config:
+      column_types:
+        block_month: date
+        tx_id: varchar
+        outer_instruction_index: integer
+        inner_instruction_index: integer
+        tx_index: integer
+        token_sold_mint_address: varchar
+        token_bought_mint_address: varchar
+        token_sold_amount_raw: uint256
+        token_bought_amount_raw: uint256
+        project_program_id: varchar
+        trader_id: varchar
