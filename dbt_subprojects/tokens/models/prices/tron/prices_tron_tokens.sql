@@ -34,4 +34,5 @@ FROM
     , ('sun-sun', 'SUN', 'TSSMHYeV2uE9qYH95DqyoCuNCzEL1NvU3S', 18)
     , ('usdd-usdd', 'USDD', 'TPYmHEhy5n8TCEfYGqW2rPxsghSfzghPDn', 18)
     , ('busd-binance-usd', 'BUSDOLD', 'TMz2SWatiAtZVVcH2ebpsbVtYwUPT9EdjH', 18)
+    , ('u-united-stables', 'U', 'TFNirp6PbqYE1ZTtWuCMUKJWLNZkoCoeFJ', 18)
 ) as temp (token_id, symbol, contract_address, decimals)
