@@ -16,7 +16,7 @@
   )
 }}
 
-{% set project_start_date = '2026-12-08' %} {# TEMP ci window, revert to 2025-09-17 before merge #}
+{% set project_start_date = '2025-09-17' %}
 
 WITH amms AS (
     SELECT * FROM {{ ref('jupiter_solana_amms') }}
