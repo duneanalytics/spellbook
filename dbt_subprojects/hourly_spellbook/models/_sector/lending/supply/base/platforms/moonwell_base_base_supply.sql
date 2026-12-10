@@ -19,6 +19,11 @@
     {'contract': 'mWETH'},
     {'contract': 'mwstETH'},
     {'contract': 'mrETH'},
+    {'contract': 'mAERO'},
+    {'contract': 'mAMO'},
+    {'contract': 'mcbBTC'},
+    {'contract': 'MErc20Delegate'},
+    {'contract': 'MErc20Delegator'},
   ]
 %}
 
