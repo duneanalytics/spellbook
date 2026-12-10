@@ -24,14 +24,17 @@ with userop as (
         WHERE {{ incremental_predicate('evt_block_time') }}
     {% endif %}
 )
+-- one beneficiary per tx: a bundle tx can hold several handleOps calls with different
+-- beneficiaries, and the tx_hash join would fan out each userop and break the MERGE
 , handleops as (
-    select distinct call_tx_hash as tx_hash,
-           beneficiary
+    select call_tx_hash as tx_hash,
+           max(beneficiary) as beneficiary
     from {{ handleops_call_model }}
     where call_success = true
     {% if is_incremental() %}
         and {{ incremental_predicate('call_block_time') }}
     {% endif %}
+    group by 1
 )
 
 select
