@@ -1,3 +1,11 @@
+{#- Backfill: same vars as dex_solana_base_trades; see that model. -#}
+{% set bf_start = var('dex_solana_backfill_start', none) %}
+{% set bf_end = var('dex_solana_backfill_end', none) %}
+{% set bf_projects = var('dex_solana_backfill_projects', []) %}
+{% if (bf_start is none) != (bf_end is none) %}
+  {{ exceptions.raise_compiler_error('Set both dex_solana_backfill_start and dex_solana_backfill_end, or neither') }}
+{% endif %}
+
 {{
   config(
         schema = 'dex_solana',
@@ -6,7 +14,10 @@
         file_format = 'delta',
         incremental_strategy = 'merge',
         partition_by = ['block_month'],
-        incremental_predicates = [incremental_predicate('DBT_INTERNAL_DEST.block_time')],
+        incremental_predicates = [
+          "DBT_INTERNAL_DEST.block_time >= timestamp '" ~ bf_start ~ "' AND DBT_INTERNAL_DEST.block_time < timestamp '" ~ bf_end ~ "'"
+          if bf_start else incremental_predicate('DBT_INTERNAL_DEST.block_time')
+        ],
         unique_key = ['tx_id', 'outer_instruction_index', 'inner_instruction_index', 'tx_index','block_month'],
         merge_skip_unchanged = true,
         post_hook='{{ expose_spells(\'["solana"]\',
@@ -19,7 +30,12 @@ with base_trades as (
         *
     FROM
         {{ ref('dex_solana_base_trades')}}    
-    {% if is_incremental() -%}
+    {% if bf_start -%}
+        WHERE block_time >= timestamp '{{ bf_start }}' AND block_time < timestamp '{{ bf_end }}'
+        {% if bf_projects -%}
+        AND project IN ('{{ bf_projects | join("', '") }}')
+        {% endif -%}
+    {% elif is_incremental() -%}
         WHERE {{incremental_predicate('block_time')}}
     {% endif -%}
 )
@@ -94,7 +110,9 @@ LEFT JOIN
     ON p_bought.blockchain = 'solana'
     AND date_trunc('minute', bt.block_time) = p_bought.minute
     AND bt.token_bought_mint_address = toBase58(p_bought.contract_address)
-    {% if is_incremental() %}
+    {% if bf_start %}
+    AND p_bought.minute >= timestamp '{{ bf_start }}' AND p_bought.minute < timestamp '{{ bf_end }}'
+    {% elif is_incremental() %}
     AND {{incremental_predicate('p_bought.minute')}}
     {% endif %}
 LEFT JOIN 
@@ -102,7 +120,9 @@ LEFT JOIN
     ON p_sold.blockchain = 'solana'
     AND date_trunc('minute', bt.block_time) = p_sold.minute
     AND bt.token_sold_mint_address = toBase58(p_sold.contract_address)
-    {% if is_incremental() %}
+    {% if bf_start %}
+    AND p_sold.minute >= timestamp '{{ bf_start }}' AND p_sold.minute < timestamp '{{ bf_end }}'
+    {% elif is_incremental() %}
     AND {{incremental_predicate('p_sold.minute')}}
     {% endif %}
 -- if bought token is trusted, prefer that price, else default to sold token then bought token.

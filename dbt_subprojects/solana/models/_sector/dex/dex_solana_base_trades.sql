@@ -1,3 +1,13 @@
+{#- Backfill: pass dex_solana_backfill_start and _end (half-open, 'YYYY-MM-DD') to read and merge only that
+    range, and optionally dex_solana_backfill_projects to read only those projects. dex_solana_trades reads the
+    same vars, so select both models in one run. Without the vars, the normal incremental lookback applies. -#}
+{% set bf_start = var('dex_solana_backfill_start', none) %}
+{% set bf_end = var('dex_solana_backfill_end', none) %}
+{% set bf_projects = var('dex_solana_backfill_projects', []) %}
+{% if (bf_start is none) != (bf_end is none) %}
+  {{ exceptions.raise_compiler_error('Set both dex_solana_backfill_start and dex_solana_backfill_end, or neither') }}
+{% endif %}
+
 {{
   config(
         schema = 'dex_solana',
@@ -6,7 +16,10 @@
         file_format = 'delta',
         incremental_strategy = 'merge',
         partition_by = ['block_month'],
-        incremental_predicates = [incremental_predicate('DBT_INTERNAL_DEST.block_time')],
+        incremental_predicates = [
+          "DBT_INTERNAL_DEST.block_time >= timestamp '" ~ bf_start ~ "' AND DBT_INTERNAL_DEST.block_time < timestamp '" ~ bf_end ~ "'"
+          if bf_start else incremental_predicate('DBT_INTERNAL_DEST.block_time')
+        ],
         unique_key = ['tx_id', 'outer_instruction_index', 'inner_instruction_index', 'tx_index','block_month']
   )
 }}
@@ -48,6 +61,8 @@
       , ref('scorch_solana_base_trades')
       , ref('jupiterz_solana_base_trades')
       , ref('jupiter_lend_solana_base_trades')
+      , ref('quantum_solana_base_trades')
+      , ref('deriverse_solana_base_trades')
       ]
 %}
 
@@ -92,7 +107,12 @@ FROM
       {{ dex }}
 WHERE
       1=1
-      {% if is_incremental() -%}
+      {% if bf_start -%}
+      AND block_time >= timestamp '{{ bf_start }}' AND block_time < timestamp '{{ bf_end }}'
+      {% if bf_projects -%}
+      AND project IN ('{{ bf_projects | join("', '") }}')
+      {% endif -%}
+      {% elif is_incremental() -%}
       AND {{incremental_predicate('block_time')}}
       {% endif -%}
 {% if not loop.last -%}
