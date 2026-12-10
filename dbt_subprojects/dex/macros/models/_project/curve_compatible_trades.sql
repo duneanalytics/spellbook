@@ -13,10 +13,11 @@
     pool shows up as soon as it trades. Contracts whose swaps never match a transfer get no
     registry rows and no trades, which plays the part of Echo's coins() gate.
 
-    version is 'cryptoswap' or 'stableswap', as in Echo. Echo calls gamma(); SQL can't, so a pool
-    counts as cryptoswap once it emits one of the liquidity or fee events that only cryptoswap
-    pools emit (their signatures differ from the stableswap ones). Checked against Echo's label on
-    every pool that traded on ethereum, optimism, bnb, polygon, base and arbitrum, 16-22 Nov 2026.
+    version is 'cryptoswap' or 'stableswap', as in Echo. Echo calls gamma(), which reverts on
+    stableswap pools; here a pool is cryptoswap when its runtime code (or its proxy implementation's)
+    contains the gamma() selector, the same bytecode check Echo runs before the call. This matched
+    Echo's label on every pool that traded on 10 chains, 16-22 Nov 2026, and does not depend on the
+    incremental window.
 
     exclude_pools takes SQL returning one column of pool addresses for contracts that emit the
     same events but already have their own dex.trades model (PancakeSwap StableSwap, Ellipsis, Lista).
@@ -65,56 +66,29 @@
     )
 %}
 
-{#- Trino does not materialize CTEs, so every CTE below is referenced once: logs, transfers
-    and traces are each scanned a single time. -#}
+{#- Trino does not materialize CTEs, so each CTE below is referenced once and logs, ERC-20
+    transfers and traces are each scanned a single time. -#}
 
-with pool_logs as (
-    -- exchange events and cryptoswap-only events in one scan; is_crypto flags the pool's version
+with exchanges as (
     select
         l.block_time
         , l.block_date
         , l.block_number
         , l.tx_hash
         , l.contract_address as pool
-        , l.topic0
-        , l.data
-        , bool_or(l.topic0 in (
-            0x6059a38198b1dc42b3791087d1ff0fbd72b3179553c25f678cd246f52ffaaf59 -- ClaimAdminFee(address,uint256)
-            , 0x3bbd5f2f4711532d6e9ee88dfdf2f1468e9a4c3ae5e14d2e1a67bf4242d008d0 -- ClaimAdminFee(address,uint256[2])
-            , 0x540ab385f9b5d450a27404172caade516b3ba3f4be88239ac56a2ad1de2a1f5a -- AddLiquidity(address,uint256[2],uint256,uint256)
-            , 0x7196cbf63df1f2ec20638e683ebe51d18260be510592ee1e2efe3f3cfd4c33e9 -- AddLiquidity(address,uint256[2],uint256,uint256,uint256)
-            , 0x0e1f3c59f25a027e14a3f55c68245d22089c42b1dcd09f123a11d4af3c0d6f72 -- AddLiquidity(address,address,uint256[2],uint256,uint256,uint256)
-            , 0x96b486485420b963edd3fdec0b0195730035600feb7de6f544383d7950fa97ee -- AddLiquidity(address,uint256[3],uint256,uint256)
-            , 0xe1b60455bd9e33720b547f60e4e0cfbf1252d0f2ee0147d53029945f39fe3c1a -- AddLiquidity(address,uint256[3],uint256,uint256,uint256)
-            , 0xdd3c0336a16f1b64f172b7bb0dad5b2b3c7c76f91e8c4aafd6aae60dce800153 -- RemoveLiquidity(address,uint256[2],uint256)
-            , 0xd6cc314a0b1e3b2579f8e64248e82434072e8271290eef8ad0886709304195f5 -- RemoveLiquidity(address,uint256[3],uint256)
-            , 0xe200e24d4a4c7cd367dd9befe394dc8a14e6d58c88ff5e2f512d65a9e0aa9c5c -- RemoveLiquidityOne(address,uint256,uint256,uint256,uint256,uint256)
-            , 0x22f9ea3e7d7b113cb423896d2e121f96a66c17814ac7f63d69096769fa3e2a55 -- RemoveLiquidityImbalance(address,uint256,uint256[2],uint256,uint256)
-            , 0xc05458c16b884817a70d3d18223db5fe4adb4cb541a5573bef0daae7a6f20542 -- Donation(address,uint256[2])
-            , 0x78e81206388ab3ee5e73c68b87da16f8cc8968c831d517adec68a516c75d09b0 -- cryptoswap-only, signature not in Dune's ABI table
-            , 0xd8c40ef62d8608ade62e6c2363caa4cc6909f666deb8c973df9113c41e32950f -- cryptoswap-only, signature not in Dune's ABI table
-        )) over (partition by l.contract_address) as is_crypto
+        , if(l.topic0 = 0xd013ca23e77a65003c2c659c5442c00c805371b7fc1ebd4c206c41d1536bd90b, 'underlying', 'coin') as coin_type
+        , try_cast(bytearray_to_uint256(bytearray_substring(l.data, 1, 32)) as bigint) as sold_id
+        , bytearray_to_uint256(bytearray_substring(l.data, 33, 32)) as sold_amount
+        , try_cast(bytearray_to_uint256(bytearray_substring(l.data, 65, 32)) as bigint) as bought_id
+        , bytearray_to_uint256(bytearray_substring(l.data, 97, 32)) as bought_amount
     from {{ source(blockchain, 'logs') }} l
     where l.topic0 in (
             0x8b3e96f2b889fa771c53c981b40daf005f63f637f1869f707052d15a3dd97140 -- TokenExchange (int128 ids)
             , 0xb2e76ae99761dc136e598d4a629bb347eccb9532a5f8bbd72e18467c3c34cc98 -- TokenExchange (uint256 ids)
             , 0x143f1f8e861fbdeddd5b46e844b7d3ac7b86a122f36e8c463859ee6811b1f29c -- TokenExchange (twocrypto-ng / tricrypto-ng)
             , 0xd013ca23e77a65003c2c659c5442c00c805371b7fc1ebd4c206c41d1536bd90b -- TokenExchangeUnderlying
-            , 0x6059a38198b1dc42b3791087d1ff0fbd72b3179553c25f678cd246f52ffaaf59 -- ClaimAdminFee(address,uint256)
-            , 0x3bbd5f2f4711532d6e9ee88dfdf2f1468e9a4c3ae5e14d2e1a67bf4242d008d0 -- ClaimAdminFee(address,uint256[2])
-            , 0x540ab385f9b5d450a27404172caade516b3ba3f4be88239ac56a2ad1de2a1f5a -- AddLiquidity(address,uint256[2],uint256,uint256)
-            , 0x7196cbf63df1f2ec20638e683ebe51d18260be510592ee1e2efe3f3cfd4c33e9 -- AddLiquidity(address,uint256[2],uint256,uint256,uint256)
-            , 0x0e1f3c59f25a027e14a3f55c68245d22089c42b1dcd09f123a11d4af3c0d6f72 -- AddLiquidity(address,address,uint256[2],uint256,uint256,uint256)
-            , 0x96b486485420b963edd3fdec0b0195730035600feb7de6f544383d7950fa97ee -- AddLiquidity(address,uint256[3],uint256,uint256)
-            , 0xe1b60455bd9e33720b547f60e4e0cfbf1252d0f2ee0147d53029945f39fe3c1a -- AddLiquidity(address,uint256[3],uint256,uint256,uint256)
-            , 0xdd3c0336a16f1b64f172b7bb0dad5b2b3c7c76f91e8c4aafd6aae60dce800153 -- RemoveLiquidity(address,uint256[2],uint256)
-            , 0xd6cc314a0b1e3b2579f8e64248e82434072e8271290eef8ad0886709304195f5 -- RemoveLiquidity(address,uint256[3],uint256)
-            , 0xe200e24d4a4c7cd367dd9befe394dc8a14e6d58c88ff5e2f512d65a9e0aa9c5c -- RemoveLiquidityOne(address,uint256,uint256,uint256,uint256,uint256)
-            , 0x22f9ea3e7d7b113cb423896d2e121f96a66c17814ac7f63d69096769fa3e2a55 -- RemoveLiquidityImbalance(address,uint256,uint256[2],uint256,uint256)
-            , 0xc05458c16b884817a70d3d18223db5fe4adb4cb541a5573bef0daae7a6f20542 -- Donation(address,uint256[2])
-            , 0x78e81206388ab3ee5e73c68b87da16f8cc8968c831d517adec68a516c75d09b0 -- cryptoswap-only, signature not in Dune's ABI table
-            , 0xd8c40ef62d8608ade62e6c2363caa4cc6909f666deb8c973df9113c41e32950f -- cryptoswap-only, signature not in Dune's ABI table
         )
+        and bytearray_length(l.data) >= 128
         {% if exclude_pools is not none -%}
         and l.contract_address not in ({{ exclude_pools }})
         {% endif -%}
@@ -126,35 +100,11 @@ with pool_logs as (
         {% endif -%}
 )
 
-, exchanges as (
-    select
-        block_time
-        , block_date
-        , block_number
-        , tx_hash
-        , pool
-        , is_crypto
-        , if(topic0 = 0xd013ca23e77a65003c2c659c5442c00c805371b7fc1ebd4c206c41d1536bd90b, 'underlying', 'coin') as coin_type
-        , try_cast(bytearray_to_uint256(bytearray_substring(data, 1, 32)) as bigint) as sold_id
-        , bytearray_to_uint256(bytearray_substring(data, 33, 32)) as sold_amount
-        , try_cast(bytearray_to_uint256(bytearray_substring(data, 65, 32)) as bigint) as bought_id
-        , bytearray_to_uint256(bytearray_substring(data, 97, 32)) as bought_amount
-    from pool_logs
-    where topic0 in (
-            0x8b3e96f2b889fa771c53c981b40daf005f63f637f1869f707052d15a3dd97140
-            , 0xb2e76ae99761dc136e598d4a629bb347eccb9532a5f8bbd72e18467c3c34cc98
-            , 0x143f1f8e861fbdeddd5b46e844b7d3ac7b86a122f36e8c463859ee6811b1f29c
-            , 0xd013ca23e77a65003c2c659c5442c00c805371b7fc1ebd4c206c41d1536bd90b
-        )
-        and bytearray_length(data) >= 128
-)
-
 , legs as (
     -- one row per leg: the sold coin moves into the pool, the bought coin moves out
     select
         e.pool
         , e.coin_type
-        , e.is_crypto
         , e.block_time
         , e.block_date
         , e.block_number
@@ -204,7 +154,7 @@ with pool_logs as (
 -- amount in the same transaction. ERC-20 legs get 2 wei of slack for rebasing tokens such as
 -- stETH, whose transfers round down; native legs must match exactly.
 , votes as (
-    select l.pool, l.coin_type, l.coin_index, t.token, l.is_crypto, l.block_time
+    select l.pool, l.coin_type, l.coin_index, t.token, l.block_time
     from legs l
     join transfers t
         on t.block_date = l.block_date
@@ -221,7 +171,6 @@ with pool_logs as (
         , coin_type
         , coin_index
         , token
-        , bool_or(is_crypto) as is_crypto
         , count(*) as votes
         , min(block_time) as first_seen_time
     from votes
@@ -230,25 +179,14 @@ with pool_logs as (
     group by 1, 2, 3, 4
 )
 
-{% if is_incremental() -%}
-, existing_pools as (
-    select pool, max(version) as version
-    from {{ this }}
-    group by 1
-)
-{% endif -%}
-
 select
     t.pool
     , t.coin_type
     , t.coin_index
     , t.token
-    {% if is_incremental() -%}
-    -- a pool keeps the version it was first registered with
-    , coalesce(ep.version, if(t.is_crypto, 'cryptoswap', 'stableswap')) as version
-    {% else -%}
-    , if(t.is_crypto, 'cryptoswap', 'stableswap') as version
-    {% endif -%}
+    -- Echo calls gamma(): it reverts on stableswap pools. Here the pool's runtime code (or its
+    -- implementation's, for EIP-1167 and Vyper forwarder proxies) must contain the gamma() selector.
+    , if(bytearray_position(coalesce(impl.code, pc.code), 0xb1373929) > 0, 'cryptoswap', 'stableswap') as version
     , t.first_seen_time
 from (
     -- ties come from forwarding tokens, where an old address forwards to a new contract and both
@@ -264,9 +202,13 @@ from (
     left join {{ source(blockchain, 'creation_traces') }} ct
         on ct.address = ta.token
 ) t
+left join {{ source(blockchain, 'creation_traces') }} pc
+    on pc.address = t.pool
+left join {{ source(blockchain, 'creation_traces') }} impl
+    on bytearray_length(pc.code) <= 64
+    and bytearray_position(pc.code, 0x363d3d373d3d3d363d73) > 0
+    and impl.address = bytearray_substring(pc.code, bytearray_position(pc.code, 0x363d3d373d3d3d363d73) + 10, 20)
 {% if is_incremental() -%}
-left join existing_pools ep
-    on ep.pool = t.pool
 -- coins are fixed at deploy, so keep the first resolution of each index
 left join {{ this }} existing
     on existing.pool = t.pool

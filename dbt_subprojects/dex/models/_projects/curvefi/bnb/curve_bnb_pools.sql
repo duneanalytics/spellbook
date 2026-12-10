@@ -15,11 +15,8 @@
 {% set exclude_pools %}
     select swapContract from {{ source('pancakeswap_v2_bnb', 'PancakeStableSwapFactory_evt_NewStableSwapPair') }}
     union all
-    select pool from {{ ref('ellipsis_finance_bnb_pool_tokens') }}
-    union all
-    -- Ellipsis factory pools, most of which are missing from ellipsis_finance_bnb_pool_tokens
-    select address from {{ source('bnb', 'creation_traces') }}
-    where "from" in (0xf65bed27e96a367c61e0e06c54e14b16b84a5870, 0xabc00210a691ce0f3d7d0602d7d84aea4d91cdfd)
+    -- only pools the Ellipsis model emits trades for; its pool table lists more than it covers
+    select distinct project_contract_address from {{ ref('ellipsis_finance_bnb_base_trades') }}
     union all
     select pool_address from {{ ref('lista_smartswap_bnb_view_pools') }}
 {% endset %}
