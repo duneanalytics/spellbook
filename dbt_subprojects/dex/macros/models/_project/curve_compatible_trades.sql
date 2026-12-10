@@ -179,16 +179,11 @@ with exchanges as (
     group by 1, 2, 3, 4
 )
 
-select
-    t.pool
-    , t.coin_type
-    , t.coin_index
-    , t.token
-    -- Echo calls gamma(): it reverts on stableswap pools. Here the pool's runtime code (or its
-    -- implementation's, for EIP-1167 and Vyper forwarder proxies) must contain the gamma() selector.
-    , if(bytearray_position(coalesce(impl.code, pc.code), 0xb1373929) > 0, 'cryptoswap', 'stableswap') as version
-    , t.first_seen_time
-from (
+-- creation_traces is large and carries bytecode, so it always sits on the probe (left) side of a
+-- RIGHT JOIN: Trino builds the hash table from the few hundred registry rows and prunes the
+-- creation_traces scan with a dynamic filter. As the build side of a LEFT JOIN it would hash
+-- the whole table and spill.
+, ranked as (
     -- ties come from forwarding tokens, where an old address forwards to a new contract and both
     -- emit Transfer (Monerium EURe on gnosis). Pools register the old address, so prefer the older
     -- contract. The native coin has no creation trace and sorts last.
@@ -198,27 +193,46 @@ from (
             partition by ta.pool, ta.coin_type, ta.coin_index
             order by ta.votes desc, ct.block_number asc nulls last, ta.token
         ) as rn
-    from tallies ta
-    left join {{ source(blockchain, 'creation_traces') }} ct
+    from {{ source(blockchain, 'creation_traces') }} ct
+    right join tallies ta
         on ct.address = ta.token
-) t
-left join {{ source(blockchain, 'creation_traces') }} pc
-    on pc.address = t.pool
-left join {{ source(blockchain, 'creation_traces') }} impl
-    on bytearray_length(pc.code) <= 64
-    and bytearray_position(pc.code, 0x363d3d373d3d3d363d73) > 0
-    and impl.address = bytearray_substring(pc.code, bytearray_position(pc.code, 0x363d3d373d3d3d363d73) + 10, 20)
+)
+
+, with_pool_code as (
+    select
+        r.*
+        , pc.code as pool_code
+        -- EIP-1167 and Vyper forwarder proxies embed their implementation's address
+        , if(
+            bytearray_length(pc.code) <= 64 and bytearray_position(pc.code, 0x363d3d373d3d3d363d73) > 0
+            , bytearray_substring(pc.code, bytearray_position(pc.code, 0x363d3d373d3d3d363d73) + 10, 20)
+        ) as implementation
+    from {{ source(blockchain, 'creation_traces') }} pc
+    right join ranked r
+        on pc.address = r.pool
+    where r.rn = 1
+)
+
+select
+    t.pool
+    , t.coin_type
+    , t.coin_index
+    , t.token
+    -- Echo calls gamma(), which reverts on stableswap pools. Here the pool's runtime code (or its
+    -- proxy implementation's) must contain the gamma() selector.
+    , if(bytearray_position(coalesce(impl.code, t.pool_code), 0xb1373929) > 0, 'cryptoswap', 'stableswap') as version
+    , t.first_seen_time
+from {{ source(blockchain, 'creation_traces') }} impl
+right join with_pool_code t
+    on impl.address = t.implementation
 {% if is_incremental() -%}
 -- coins are fixed at deploy, so keep the first resolution of each index
 left join {{ this }} existing
     on existing.pool = t.pool
     and existing.coin_type = t.coin_type
     and existing.coin_index = t.coin_index
-where t.rn = 1
-    and existing.pool is null
-{% else -%}
-where t.rn = 1
-{% endif -%}
+where existing.pool is null
+{% endif %}
 
 {% endmacro %}
 
