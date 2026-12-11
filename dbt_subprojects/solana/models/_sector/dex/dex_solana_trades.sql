@@ -15,7 +15,8 @@
         incremental_strategy = 'merge',
         partition_by = ['block_month'],
         incremental_predicates = [
-          "DBT_INTERNAL_DEST.block_time >= timestamp '" ~ bf_start ~ "' AND DBT_INTERNAL_DEST.block_time < timestamp '" ~ bf_end ~ "'"
+          "DBT_INTERNAL_DEST.block_month >= date_trunc('month', date '" ~ bf_start ~ "') AND DBT_INTERNAL_DEST.block_month < date '" ~ bf_end ~ "'"
+          ~ " AND DBT_INTERNAL_DEST.block_time >= timestamp '" ~ bf_start ~ "' AND DBT_INTERNAL_DEST.block_time < timestamp '" ~ bf_end ~ "'"
           if bf_start else incremental_predicate('DBT_INTERNAL_DEST.block_time')
         ],
         unique_key = ['tx_id', 'outer_instruction_index', 'inner_instruction_index', 'tx_index','block_month'],
