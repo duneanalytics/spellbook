@@ -1,9 +1,8 @@
 {#- Backfill: pass dex_solana_backfill_start and _end (half-open, 'YYYY-MM-DD') to read and merge only that
     range, and optionally dex_solana_backfill_projects to read only those projects. dex_solana_trades reads the
     same vars, so select both models in one run. Without the vars, the normal incremental lookback applies. -#}
-{# TEMP: 7-day CI window. Revert before merge. #}
-{% set bf_start = var('dex_solana_backfill_start', (run_started_at.date() - modules.datetime.timedelta(days=7)).isoformat() if target.name == 'ci' else none) %}
-{% set bf_end = var('dex_solana_backfill_end', (run_started_at.date() + modules.datetime.timedelta(days=1)).isoformat() if target.name == 'ci' else none) %}
+{% set bf_start = var('dex_solana_backfill_start', none) %}
+{% set bf_end = var('dex_solana_backfill_end', none) %}
 {% set bf_projects = var('dex_solana_backfill_projects', []) %}
 {% if (bf_start is none) != (bf_end is none) %}
   {{ exceptions.raise_compiler_error('Set both dex_solana_backfill_start and dex_solana_backfill_end, or neither') }}
