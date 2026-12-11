@@ -35,4 +35,7 @@ FROM
     , ('usdd-usdd', 'USDD', 'TPYmHEhy5n8TCEfYGqW2rPxsghSfzghPDn', 18)
     , ('busd-binance-usd', 'BUSDOLD', 'TMz2SWatiAtZVVcH2ebpsbVtYwUPT9EdjH', 18)
     , ('u-united-stables', 'U', 'TFNirp6PbqYE1ZTtWuCMUKJWLNZkoCoeFJ', 18)
+    , ('win-winklink', 'WIN', 'TLa2f6VPqDgRE67v1736s7bJ8Ray5wYjU7', 6)
+    , ('btc-bitcoin', 'BTC', 'TN3W4H6rK2ce4vX9YnFQHwKENnHjoxb3m9', 8)
+    , ('eth-ethereum', 'ETH', 'THb4CqiFdwNHsWsQCs4JhzwjMWys4aqCbF', 18)
 ) as temp (token_id, symbol, contract_address, decimals)
