@@ -13,12 +13,15 @@ sources:
       - name: cUSDCv3_evt_SupplyCollateral
       - name: cUSDbCv3Comet_evt_SupplyCollateral
       - name: cWETHv3_evt_SupplyCollateral
+      - name: cAEROv3_evt_SupplyCollateral
       - name: cUSDCv3_evt_WithdrawCollateral
       - name: cUSDbCv3Comet_evt_WithdrawCollateral
       - name: cWETHv3_evt_WithdrawCollateral
+      - name: cAEROv3_evt_WithdrawCollateral
       - name: cUSDCv3_evt_AbsorbCollateral
       - name: cUSDbCv3Comet_evt_AbsorbCollateral
       - name: cWETHv3_evt_AbsorbCollateral
+      - name: cAEROv3_evt_AbsorbCollateral
 
   - name: seamlessprotocol_base
     tables:
@@ -42,6 +45,16 @@ sources:
       - name: mwstETH_evt_Redeem
       - name: mrETH_evt_Mint
       - name: mrETH_evt_Redeem
+      - name: mAERO_evt_Mint
+      - name: mAERO_evt_Redeem
+      - name: mAMO_evt_Mint
+      - name: mAMO_evt_Redeem
+      - name: mcbBTC_evt_Mint
+      - name: mcbBTC_evt_Redeem
+      - name: MErc20Delegate_evt_Mint
+      - name: MErc20Delegate_evt_Redeem
+      - name: MErc20Delegator_evt_Mint
+      - name: MErc20Delegator_evt_Redeem
 
   - name: sonne_finance_base
     tables:
