@@ -1007,3 +1007,21 @@ models:
       - check_dex_base_trades_seed:
           arguments:
             seed_file: ref('textile_ethereum_base_trades_seed')
+
+  - name: communityv3_ethereum_base_trades
+    meta:
+      blockchain: ethereum
+      sector: dex
+      project: communityv3
+    config:
+      tags: ["ethereum", "dex", "trades", "communityv3", "uniswap", "v3"]
+    description: "CommunityV3 ethereum base trades"
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - tx_hash
+              - evt_index
+      - check_dex_base_trades_seed:
+          arguments:
+            seed_file: ref('communityv3_ethereum_base_trades_seed')
