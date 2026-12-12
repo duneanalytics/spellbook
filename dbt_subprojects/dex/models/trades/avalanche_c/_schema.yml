@@ -386,7 +386,7 @@ models:
       project: curvefi
     config:
       tags: ['avalanche_c', 'dex', 'trades', 'curvefi']
-    description: "Curvefi avalanche_c base trades"
+    description: "Curve avalanche_c base trades: TokenExchange and TokenExchangeUnderlying logs from every pool in curve_avalanche_c_pools"
     data_tests:
       - dbt_utils.unique_combination_of_columns:
           arguments:
