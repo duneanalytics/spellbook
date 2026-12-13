@@ -37,9 +37,8 @@ We need to split the onboarding process into multiple PRs because of the way we 
         -   All `token_id` values must exist and be active on the [CoinPaprika API](https://api.coinpaprika.com/v1/coins). CI runs `scripts/check_tokens.py` which validates every token ID against this API — missing or inactive IDs will fail the build.
         -   Create a corresponding `_schema.yml` file in the same `dbt_subprojects/tokens/models/prices/<blockchain>/` directory.
         -   Add the new `prices_<blockchain>_tokens` model to the union in [`prices_tokens.sql`](./dbt_subprojects/tokens/models/prices/prices_tokens.sql).
-        -   After this PR is merged we have to add the new chain to the `prices_trusted_tokens` pipeline on the sqlmesh project so our price feeds are updated.
+        -   After this PR merges, add trusted token addresses for the new chain to the [trusted-token model in curated-data](https://github.com/duneanalytics/curated-data/blob/main/models/prices/prices_v2/prices_v2_trusted_tokens.sql).
     -   **Why:** Establishes price feeds for the native token and key ERC20s. We rely on CoinPaprika for feeds, so coverage might be limited initially.
-    -   *Future State Note:* The dependency on CoinPaprika for *all* tokens is being reduced, but the `prices_trusted_tokens` pipeline will likely remain.
 
 3.  **Configure ERC20 Metadata (`tokens` project):**
 
