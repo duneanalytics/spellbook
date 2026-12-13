@@ -6957,3 +6957,59 @@ seeds:
         token_bought_amount_raw: uint256
         token_sold_amount_raw: uint256
         block_date: timestamp
+  - name: floor_base_base_trades_seed
+    config:
+      column_types:
+        blockchain: varchar
+        project: varchar
+        version: varchar
+        block_date: date
+        tx_hash: varbinary
+        evt_index: bigint
+        token_bought_address: varbinary
+        token_sold_address: varbinary
+        block_number: bigint
+        token_bought_amount_raw: uint256
+        token_sold_amount_raw: uint256
+  - name: floor_bnb_base_trades_seed
+    config:
+      column_types:
+        blockchain: varchar
+        project: varchar
+        version: varchar
+        block_date: date
+        tx_hash: varbinary
+        evt_index: bigint
+        token_bought_address: varbinary
+        token_sold_address: varbinary
+        block_number: bigint
+        token_bought_amount_raw: uint256
+        token_sold_amount_raw: uint256
+  - name: floor_arc_base_trades_seed
+    config:
+      column_types:
+        blockchain: varchar
+        project: varchar
+        version: varchar
+        block_date: date
+        tx_hash: varbinary
+        evt_index: bigint
+        token_bought_address: varbinary
+        token_sold_address: varbinary
+        block_number: bigint
+        token_bought_amount_raw: uint256
+        token_sold_amount_raw: uint256
+  - name: floor_robinhood_base_trades_seed
+    config:
+      column_types:
+        blockchain: varchar
+        project: varchar
+        version: varchar
+        block_date: date
+        tx_hash: varbinary
+        evt_index: bigint
+        token_bought_address: varbinary
+        token_sold_address: varbinary
+        block_number: bigint
+        token_bought_amount_raw: uint256
+        token_sold_amount_raw: uint256

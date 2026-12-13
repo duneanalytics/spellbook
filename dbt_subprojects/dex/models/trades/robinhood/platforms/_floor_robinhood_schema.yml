@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: floor_robinhood_base_trades
+    description: "FLOOR trades on Robinhood Chain: one row per Trade event of the FloorAmm contract."
+    meta:
+      blockchain: robinhood
+      sector: dex
+      project: floor
+    config:
+      tags: ["robinhood", "dex", "trades", "floor"]
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [tx_hash, evt_index]
+      - check_seed:
+          arguments:
+            seed_file: ref('floor_robinhood_base_trades_seed')
+            match_columns: [tx_hash, evt_index]
+            check_columns: [block_number, token_bought_address, token_sold_address, token_bought_amount_raw, token_sold_amount_raw]
+    columns:
+      - name: tx_hash
+        description: "Transaction hash of the trade."
+        data_tests:
+          - not_null
+      - name: evt_index
+        description: "Log index of the Trade event in its block."
+        data_tests:
+          - not_null
