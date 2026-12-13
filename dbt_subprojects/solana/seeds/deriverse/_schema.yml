@@ -1,0 +1,16 @@
+version: 2
+
+seeds:
+  - name: deriverse_solana_base_trades_seed
+    description: Opposite swap directions with sold and bought legs verified from SPL transfers.
+    config:
+      column_types:
+        block_month: date
+        block_date: date
+        surrogate_key: decimal(38,0)
+        tx_id: varchar
+        project_program_id: varchar
+        token_sold_mint_address: varchar
+        token_bought_mint_address: varchar
+        token_sold_amount_raw: uint256
+        token_bought_amount_raw: uint256

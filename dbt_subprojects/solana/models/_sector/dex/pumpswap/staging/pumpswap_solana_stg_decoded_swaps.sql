@@ -30,7 +30,9 @@ WITH swaps AS (
         , account_pool_base_token_account
         , account_pool_quote_token_account
         , account_protocol_fee_recipient_token_account
-        , base_amount_out AS base_amount
+        -- Since 2026-08 the decoded buy call leaves base_amount_out null when the instruction uses the older 24-byte layout;
+        -- the amount is still the u64 after the 8-byte discriminator
+        , COALESCE(base_amount_out, bytearray_to_uint256(bytearray_reverse(bytearray_substring(call_data, 9, 8)))) AS base_amount
         , 1 AS is_buy
     FROM {{ source('pumpdotfun_solana', 'pump_amm_call_buy') }}
     WHERE 1=1

@@ -146,6 +146,71 @@ models:
         solana aggregator swaps for jup v6
     columns: *aggregator_swaps_columns
 
+  - name: jupiter_v6_solana_stg_swapevent_amms
+    data_tests:
+    - dbt_utils.unique_combination_of_columns:
+        arguments:
+          combination_of_columns:
+            - amm
+    meta:
+      blockchain: solana
+    config:
+      tags: ['solana','jupiter','swaps']
+    description: >
+        every amm program id seen in jup v6 SwapEvent, used to recognise amm instructions in swapsevent_aggregator_swaps
+    columns:
+      - name: amm
+        description: program id of amm routed through
+        data_tests:
+          - not_null
+
+  - name: jupiter_v6_solana_stg_swapsevent_amm_instructions
+    data_tests:
+    - dbt_utils.unique_combination_of_columns:
+        arguments:
+          combination_of_columns:
+            - block_month
+            - block_date
+            - block_slot
+            - tx_index
+            - outer_instruction_index
+            - inner_instruction_index
+    meta:
+      blockchain: solana
+    config:
+      tags: ['solana','jupiter','swaps']
+    description: >
+        amm instructions executed inside jup v6 route calls, staged for swapsevent_aggregator_swaps
+    columns:
+      - name: block_month
+        description: block month of the transaction
+        data_tests:
+          - not_null
+      - name: block_date
+        description: block date of the transaction
+        data_tests:
+          - not_null
+      - name: block_slot
+        description: slot number of the transaction
+        data_tests:
+          - not_null
+      - name: tx_index
+        description: index of the transaction in the block
+        data_tests:
+          - not_null
+      - name: tx_id
+        description: id of the transaction
+      - name: amm
+        description: program id of amm routed through
+      - name: outer_instruction_index
+        description: outer instruction index of the amm instruction
+        data_tests:
+          - not_null
+      - name: inner_instruction_index
+        description: inner instruction index of the amm instruction
+        data_tests:
+          - not_null
+
   - name: jupiter_v6_solana_swapsevent_aggregator_swaps
     data_tests:
     - dbt_utils.unique_combination_of_columns:

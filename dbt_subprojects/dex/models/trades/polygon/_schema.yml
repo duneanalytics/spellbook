@@ -561,3 +561,39 @@ models:
       - name: evt_index
         data_tests:
           - not_null
+
+  - name: curve_polygon_base_trades
+    meta:
+      blockchain: polygon
+      sector: dex
+      project: curve
+    config:
+      tags: ['polygon', 'dex', 'trades', 'curve']
+    description: "Curve polygon base trades: TokenExchange and TokenExchangeUnderlying logs from every pool in curve_polygon_pools"
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - tx_hash
+              - evt_index
+      - check_dex_base_trades_seed:
+          arguments:
+            seed_file: ref('curve_polygon_base_trades_seed')
+
+  - name: textile_polygon_base_trades
+    meta:
+      blockchain: polygon
+      sector: dex
+      project: textile
+    config:
+      tags: ['polygon', 'dex', 'trades', 'textile']
+    description: "Textile FX polygon base trades: RFQ fills on the Textile LimitOrderReactor, legs taken from ERC-20 transfers in the same transaction"
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - tx_hash
+              - evt_index
+      - check_dex_base_trades_seed:
+          arguments:
+            seed_file: ref('textile_polygon_base_trades_seed')
