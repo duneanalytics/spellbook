@@ -117,8 +117,6 @@ WHERE
       {% endif -%}
       {% elif is_incremental() -%}
       AND {{incremental_predicate('block_time')}}
-      {% elif target.name == 'ci' -%}
-      AND block_time >= NOW() - INTERVAL '7' DAY -- TEMP: 7-day CI window, revert before merge
       {% endif -%}
 {% if not loop.last -%}
 UNION ALL
