@@ -16,10 +16,6 @@
               'dune.vacuum': '{"enabled":true}'
             } -%}
     {%- endif -%}
-    {%- set deprecated_at = model.config.get('deprecated_at', none) -%}
-    {%- if deprecated_at -%}
-      {%- do properties.update({'dune.data_explorer.deprecated_at': deprecated_at}) -%}
-    {%- endif -%}
     {%- do apply_filtering_columns(properties) -%}
     {%- do apply_unique_key_columns(properties) -%}
     {%- if model.config.materialized == "view" -%}
