@@ -63,7 +63,7 @@ We need to split the onboarding process into multiple PRs because of the way we 
 
 ### PR 2: Core Transfer and Fee Models
 
-**Goal:** Implement the fundamental [`tokens.transfers`](./dbt_subprojects/tokens/models/transfers_and_balances/tokens_transfers.sql) and [`gas.fees`](./dbt_subprojects/hourly_spellbook/models/_sector/gas/fees/gas_fees.sql) models for the new blockchain.
+**Goal:** Implement the fundamental [`tokens.transfers`](https://github.com/duneanalytics/curated-data/blob/main/macros/token_transfers/token_transfers_union.sql) (built in curated-data) and [`gas.fees`](./dbt_subprojects/hourly_spellbook/models/_sector/gas/fees/gas_fees.sql) models for the new blockchain.
 
 **Prerequisites:** PR 1 must be merged and deployed for the CI tests to successfully run.
 
@@ -95,7 +95,7 @@ We need to split the onboarding process into multiple PRs because of the way we 
             -   `tokens_<blockchain>_transfers_from_traces_base_wrapper_deposits.sql` — using the [`transfers_from_traces_base_wrapper_deposits_macro`](/dbt_subprojects/tokens/macros/transfers_from_traces/transfers_from_traces_base_wrapper_deposits_macro.sql).
         -   Create a `_schema.yml` file in the same directory defining all 7 models with tests and column descriptions.
         -   Add the new chain to the relevant union models:
-            -   [`tokens_transfers.sql`](/dbt_subprojects/tokens/models/transfers_and_balances/tokens_transfers.sql)
+            -   the chain list in curated-data's [`token_transfers_union.sql`](https://github.com/duneanalytics/curated-data/blob/main/macros/token_transfers/token_transfers_union.sql), which builds `tokens.transfers`
             -   [`tokens_net_transfers_daily.sql`](/dbt_subprojects/tokens/models/transfers_and_balances/tokens_net_transfers_daily.sql)
             -   [`tokens_net_transfers_daily_asset.sql`](/dbt_subprojects/tokens/models/transfers_and_balances/tokens_net_transfers_daily_asset.sql)
         -   Add the new chain to [`transfers_from_traces_exposed_blockchains_macro.sql`](/dbt_subprojects/tokens/macros/transfers_from_traces/transfers_from_traces_exposed_blockchains_macro.sql).
