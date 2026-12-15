@@ -15,7 +15,7 @@ models:
         oncall: true
     config:
       event_time: block_time
-      tags: ['tokens','transfers','evm']
+      tags: ['tokens','transfers','evm', 'prod_exclude']
     description: >
       Transfers of all kinds of fungible tokens across all EVM-compatible networks on Dune. This model contains
       EVM-only data. On Tron, price_usd and amount_usd are only set for trc20 transfers: native and trc10
@@ -123,7 +123,7 @@ models:
         oncall: true
     config:
       event_time: block_time
-      tags: ['tokens','transfers', 'evm']
+      tags: ['tokens','transfers', 'evm', 'prod_exclude']
     description: >
       Fungible token transfers across all EVM-compatible networks only. This model contains the same data as tokens.transfers
       but is located in the tokens_evm schema to explicitly indicate it contains EVM-only data.
@@ -155,7 +155,7 @@ models:
       sector: tokens
       short_description: "Per-blockchain, per-month metadata showing when tokens.transfers was last updated."
     config:
-      tags: ['tokens','transfers','metadata']
+      tags: ['tokens','transfers','metadata', 'prod_exclude']
     description: >
       Metadata table tracking the last update timestamp for each blockchain and block_month partition
       in tokens.transfers. Used for monitoring data freshness and shared via Databricks.
