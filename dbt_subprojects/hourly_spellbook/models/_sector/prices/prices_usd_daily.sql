@@ -7,20 +7,38 @@
         )
 }}
 
-select * from (
-select
-    cast(date_trunc('day', minute) as date) as day,
-    blockchain,
-    contract_address,
-    decimals,
-    symbol,
-    avg(price) as price,
-    min_by(price,minute) as price_open,
-    max(price) as price_high,
-    min(price) as price_low,
-    max_by(price,minute) as price_close
-from {{ source('prices', 'usd') }}
-group by 1,2,3,4,5
+-- prices.usd is coinpaprika_raw inner joined to tokens_old on token_id. One token_id fans out to
+-- many tokens, so aggregate per token_id and day first, then join the much smaller result.
+-- The outer aggregation stays general in case several token_ids share one output group.
+with token_day as (
+    select
+        token_id
+        , cast(date_trunc('day', minute) as date) as day
+        , sum(price) as price_sum
+        , count(price) as price_count
+        , min_by(price, minute) as price_open
+        , min(minute) as minute_open
+        , max(price) as price_high
+        , min(price) as price_low
+        , max_by(price, minute) as price_close
+        , max(minute) as minute_close
+    from {{ source('prices', 'coinpaprika_raw') }}
+    where cast(date_trunc('day', minute) as date) < cast(date_trunc('day', now()) as date) -- exclude ongoing day
+    group by 1, 2
 )
-where day < cast(date_trunc('day',now()) as date) -- exclude ongoing day
 
+select
+    p.day
+    , t.blockchain
+    , t.contract_address
+    , t.decimals
+    , t.symbol
+    , sum(p.price_sum) / sum(p.price_count) as price
+    , min_by(p.price_open, p.minute_open) as price_open
+    , max(p.price_high) as price_high
+    , min(p.price_low) as price_low
+    , max_by(p.price_close, p.minute_close) as price_close
+from token_day as p
+inner join {{ source('prices', 'tokens_old') }} as t
+    on p.token_id = t.token_id
+group by 1, 2, 3, 4, 5
