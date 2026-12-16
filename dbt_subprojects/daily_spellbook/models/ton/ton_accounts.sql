@@ -92,7 +92,8 @@ TON_STATES AS (
   FROM {{ source('ton', 'transactions') }} T
   WHERE account_state_code_hash_after IS NOT NULL
   GROUP BY 1
-  HAVING COUNT(DISTINCT account_state_code_hash_after) = 1
+  -- Nulls are filtered above, so min = max is the same test as one distinct code hash, without a distinct aggregation
+  HAVING MIN(account_state_code_hash_after) = MAX(account_state_code_hash_after)
 ), JETTON_RELATED_CODE_HASHES AS (
   SELECT code_hash,
   ARRAY_DISTINCT(ARRAY_AGG(I.interface)) as interfaces
