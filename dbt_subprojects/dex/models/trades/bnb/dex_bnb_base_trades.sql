@@ -54,6 +54,7 @@
     , ref('metric_bnb_base_trades')
     , ref('curve_bnb_base_trades')
     , ref('textile_bnb_base_trades')
+    , ref('floor_bnb_base_trades')
 ] %}
 
 {{ dex_base_trades_macro(
