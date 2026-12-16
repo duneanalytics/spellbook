@@ -25,6 +25,32 @@ nft_trades_no_wash as
     AND nft.number_of_items = UINT256 '1'
     AND nft.amount_original IS NOT NULL ),
 
+--- (contract, token_id) pairs the zero address buys. Mints are sold by the zero address, so a mint's
+--- seller row lands in a zero-address (wallet, contract, token_id) window partition, and only buy rows
+--- produce output. A zero-address mint seller row can therefore only matter in a partition where the
+--- zero address also buys, so mint seller rows are kept only for these pairs. This drops ~53M of the
+--- ~215M rows the window sorts. The set skips the wash-trade filter, so it is a superset of the zero
+--- address's buys, which keeps every row that can matter.
+zero_address_buys as (
+    select nft_contract_address as zero_buy_contract, token_id as zero_buy_token_id
+    from {{ref('nft_trades')}}
+    where blockchain = 'ethereum'
+      AND buyer = 0x0000000000000000000000000000000000000000
+      AND currency_symbol IN ('ETH', 'WETH')
+      AND buyer != seller
+      AND number_of_items = UINT256 '1'
+      AND amount_original IS NOT NULL
+    UNION
+    select nft_contract_address, token_id
+    from {{ref('nft_mints')}}
+    where blockchain = 'ethereum'
+      AND buyer = 0x0000000000000000000000000000000000000000
+      AND currency_symbol IN ('ETH', 'WETH')
+      AND buyer != seller
+      AND number_of_items = UINT256 '1'
+      AND amount_original IS NOT NULL
+),
+
 --- adding in mints because a mint can be interpreted as a buy for $0 or gas fees
 nft_trades_no_wash_w_mints as (
 select aggregator_address       as aggregator_address,
@@ -52,7 +78,8 @@ select aggregator_address       as aggregator_address,
        tx_from                  as tx_from,
        tx_hash                  as tx_hash,
        tx_to                    as tx_to,
-       version                  as version
+       version                  as version,
+       true                     as keep_seller_row
 from nft_trades_no_wash
 
 UNION ALL
@@ -82,8 +109,15 @@ select aggregator_address       as aggregator_address,
        tx_from                  as tx_from,
        tx_hash                  as tx_hash,
        tx_to                    as tx_to,
-       version                  as version
+       version                  as version,
+       seller != 0x0000000000000000000000000000000000000000
+           OR nft_contract_address IS NULL
+           OR token_id IS NULL
+           OR zab.zero_buy_contract IS NOT NULL as keep_seller_row
 from {{ref('nft_mints')}}
+left join zero_address_buys zab
+    on zab.zero_buy_contract = nft_contract_address
+    AND zab.zero_buy_token_id = token_id
 where blockchain = 'ethereum'
   AND currency_symbol IN ('ETH', 'WETH')
   AND buyer != seller
@@ -110,6 +144,7 @@ buys_and_sells_nft_trades_no_wash_w_mints as
     FROM
         nft_trades_no_wash_w_mints src
     CROSS JOIN unnest(array[src.seller, src.buyer], array['sell', 'buy']) as side(wallet, trade_type)
+    WHERE side.trade_type = 'buy' OR src.keep_seller_row
 ),
 ----- FLOOR PRICES -------
 ----- FIRST SOURCE: Reservoir - includes offchain sources
