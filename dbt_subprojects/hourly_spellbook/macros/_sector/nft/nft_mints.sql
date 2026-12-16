@@ -158,7 +158,16 @@ FROM
             ON bm.contract_address=nft_mints.contract_address
         {%- endif -%}
         {% if is_incremental() %}
+        {% if blockchain == 'optimism' %}
+        -- A batch can mint thousands of items. Only one match per transaction is needed to exclude it.
+        LEFT JOIN (
+            SELECT DISTINCT block_time, tx_hash
+            FROM {{ this }}
+            WHERE {{ incremental_predicate('block_time') }}
+        ) anti_txs
+        {% else %}
         LEFT JOIN {{this}} anti_txs
+        {% endif %}
             ON anti_txs.block_time=nft_mints.block_time
             AND anti_txs.tx_hash=nft_mints.tx_hash
         WHERE anti_txs.tx_hash IS NULL
