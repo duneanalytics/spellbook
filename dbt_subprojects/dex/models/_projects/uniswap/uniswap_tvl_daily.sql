@@ -100,7 +100,10 @@ days as (
     -- bound the calendar to the forward-fill window: the join below only matches days >= the earliest
     -- anchor (block_date), so earlier days can never join. Without this, ~6.4k days of full history get
     -- cross-joined against every anchor row, exploding into a nested-loop scan (the model's top cost).
-    where timestamp >= (select min(block_date) from daily_events_final)
+    -- Every anchor is >= the incremental start minus one day (events are >= the start; the carried-forward
+    -- row is min_daily - 1 with min_daily >= the start), so this static bound drops only days no anchor
+    -- can reach, without re-running daily_events_final and its two self-scans just to take a min().
+    where {{ incremental_predicate("timestamp + interval '1' day") }}
 ),
 
 tvl_daily as (
@@ -154,6 +157,24 @@ prices_day as (
     where volume is not null 
     and volume > 500000 -- greater than $500k day volume 
     and {{ incremental_predicate('timestamp') }}
+),
+
+-- minute price with the >$500k-volume daily price as fallback, resolved once per token-day so each
+-- output row probes one lookup per token instead of two. Same rows and values as left-joining prices
+-- and prices_day separately: prices is unique per key, and a full join keeps every prices_day match.
+prices_fallback as (
+    select
+        coalesce(p.block_date, pd.block_date) as block_date
+        , coalesce(p.blockchain, pd.blockchain) as blockchain
+        , coalesce(p.contract_address, pd.contract_address) as contract_address
+        , coalesce(p.price, pd.price) as price
+    from 
+    prices p 
+    full outer join 
+    prices_day pd 
+        on p.contract_address = pd.contract_address 
+        and p.block_date = pd.block_date 
+        and p.blockchain = pd.blockchain 
 )
 
     select 
@@ -171,30 +192,20 @@ prices_day as (
         , token1_balance_raw 
         , token0_balance
         , token1_balance
-        , token0_balance * coalesce(pa.price, pd_a.price) as token0_balance_usd
-        , token1_balance * coalesce(pb.price, pd_b.price) as token1_balance_usd
+        , token0_balance * pa.price as token0_balance_usd
+        , token1_balance * pb.price as token1_balance_usd
     from 
     tvl_daily tl 
     left join 
-    prices pa 
+    prices_fallback pa 
         on tl.token0 = pa.contract_address 
         and tl.block_date = pa.block_date 
         and tl.blockchain = pa.blockchain 
     left join 
-    prices pb
+    prices_fallback pb
         on tl.token1 = pb.contract_address 
         and tl.block_date = pb.block_date 
         and tl.blockchain = pb.blockchain
-    left join 
-    prices_day pd_a
-        on tl.token0 = pd_a.contract_address 
-        and tl.block_date = pd_a.block_date 
-        and tl.blockchain = pd_a.blockchain 
-    left join 
-    prices_day pd_b
-        on tl.token1 = pd_b.contract_address 
-        and tl.block_date = pd_b.block_date 
-        and tl.blockchain = pd_b.blockchain 
     where check_filter = 'include'  
 
 {% else %}
