@@ -272,4 +272,5 @@ FROM (VALUES
     , ('agra', 'Agra', 'Direct', 'agra_gg')
     , ('metric', 'Metric', 'Direct', 'metricxyz')
     , ('textile', 'Textile FX', 'Direct', cast(null as varchar))
+    , ('communityv3', 'CommunityV3', 'Direct', cast(null as varchar))
 ) AS temp_table (project, name, marketplace_type, x_username)
