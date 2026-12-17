@@ -23,7 +23,10 @@ with
         FROM {{ source('solana','instruction_calls') }}
         WHERE executing_account = '6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P'
             AND executing_account_prefix = '6E'
-            AND bytearray_substring(data,1,8) = 0x181ec828051c0777 --Create https://solscan.io/tx/2Vfq4gS9nq2jvpmZSxVXJ3uHGeheENXetwUus6KnhBzFu23Brqbt5EoNiTLds6jr72yZYGJ9YbMDG1BYKMRe3hSQ
+            AND bytearray_substring(data,1,8) IN (
+                0x181ec828051c0777 --Create https://solscan.io/tx/2Vfq4gS9nq2jvpmZSxVXJ3uHGeheENXetwUus6KnhBzFu23Brqbt5EoNiTLds6jr72yZYGJ9YbMDG1BYKMRe3hSQ
+                , 0xd6904cec5f8b31b4 --create_v2, same positions for mint / bonding_curve / associated_bonding_curve
+            )
             and tx_success = true
         {% if is_incremental() %}
         AND {{incremental_predicate('block_time')}}
@@ -43,6 +46,11 @@ with
             , bytearray_to_int256(bytearray_reverse(bytearray_substring(data,1+16+32+8+8+1+32,8))) as trade_timestamp
             , bytearray_to_uint256(bytearray_reverse(bytearray_substring(data,1+16+32+8+8+1+32+8,8))) as sol_reserves
             , bytearray_to_uint256(bytearray_reverse(bytearray_substring(data,1+16+32+8+8+1+32+8+8,8))) as token_reserves
+            , bytearray_length(data) as data_len
+            -- ix_name (borsh string) starts after the fixed-size fields; older events end before it
+            , case when bytearray_length(data) >= 270
+                then bytearray_to_bigint(bytearray_reverse(bytearray_substring(data,267,4)))
+                end as ix_name_len
             , data
             , tx_id
             , tx_index
@@ -69,6 +77,38 @@ with
         --sell https://solscan.io/tx/4thHCu9SX166TP2cnjgwJ7mDSSMn5MBe8xLsTYzRLJmE7jPgwQatXh4ehh3At4xvVcgUefFzzsYVBaVwYyS1bA6v
     )
 
+    -- Curves can be quoted in an SPL token instead of SOL (e.g. buy_exact_quote_in). The TradeEvent then has
+    -- sol_amount = 0 and carries the real quote in quote_mint / quote_amount, which sit after two variable-length
+    -- fields (ix_name, shareholders). SOL-quoted trades have quote_mint = default pubkey, and events emitted
+    -- before these fields existed are shorter, so both keep the WSOL / sol_amount path.
+    , swaps_shareholders as (
+        SELECT
+            sp.*
+            , case when sp.data_len >= 304 + sp.ix_name_len + 3
+                then bytearray_to_bigint(bytearray_reverse(bytearray_substring(sp.data,304 + sp.ix_name_len,4)))
+                end as shareholders_count
+        FROM swaps sp
+    )
+
+    , swaps_quote as (
+        SELECT
+            sq.*
+            , case when sq.data_len >= sq.quote_offset + 39
+                    and bytearray_substring(sq.data,sq.quote_offset,32) != 0x0000000000000000000000000000000000000000000000000000000000000000
+                then to_base58(bytearray_substring(sq.data,sq.quote_offset,32))
+                end as custom_quote_mint
+            , case when sq.data_len >= sq.quote_offset + 39
+                    and bytearray_substring(sq.data,sq.quote_offset,32) != 0x0000000000000000000000000000000000000000000000000000000000000000
+                then bytearray_to_uint256(bytearray_reverse(bytearray_substring(sq.data,sq.quote_offset + 32,8)))
+                end as custom_quote_amount
+        FROM (
+            SELECT
+                ss.*
+                , 308 + ss.ix_name_len + 34 * ss.shareholders_count as quote_offset
+            FROM swaps_shareholders ss
+        ) sq
+    )
+
     , trades_base as (
         SELECT
             sp.block_time
@@ -80,17 +120,17 @@ with
                 end as trade_source
             --bought
             , case when is_buy = 1 then sp.token_mint_address
-                else 'So11111111111111111111111111111111111111112'
+                else coalesce(sp.custom_quote_mint, 'So11111111111111111111111111111111111111112')
                 end as token_bought_mint_address
             , case when is_buy = 1 then token_amount
-                else sol_amount
+                else coalesce(sp.custom_quote_amount, sol_amount)
                 end as token_bought_amount_raw
             --sold
             , case when is_buy = 0 then sp.token_mint_address
-                else 'So11111111111111111111111111111111111111112'
+                else coalesce(sp.custom_quote_mint, 'So11111111111111111111111111111111111111112')
                 end as token_sold_mint_address
             , case when is_buy = 0 then token_amount
-                else sol_amount
+                else coalesce(sp.custom_quote_amount, sol_amount)
                 end as token_sold_amount_raw
             , cast(bc.bonding_curve as varchar) as pool_id
             , '6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P' as project_main_id
@@ -105,13 +145,14 @@ with
             , sp.inner_instruction_index
             , sp.tx_index
             , sp.block_slot
-            , cast(case when is_buy = 1 then bc.bonding_curve --sol is just held on the curve account
+            -- sol is just held on the curve account; an SPL quote sits in the curve's quote ATA, which the event does not carry
+            , cast(case when is_buy = 1 then (case when sp.custom_quote_mint is null then bc.bonding_curve end)
                 else bonding_curve_vault
                 end as varchar) as token_bought_vault
-            , cast(case when is_buy = 0 then bc.bonding_curve --sol is just held on the curve account
+            , cast(case when is_buy = 0 then (case when sp.custom_quote_mint is null then bc.bonding_curve end)
                 else bonding_curve_vault
                 end as varchar) as token_sold_vault
-        FROM swaps sp
+        FROM swaps_quote sp
         LEFT JOIN {{ source('tokens_solana','fungible') }} tk ON tk.token_mint_address = sp.token_mint_address
         LEFT JOIN {{ source('tokens_solana','fungible') }} tk_sol ON tk_sol.token_mint_address = 'So11111111111111111111111111111111111111112'
         LEFT JOIN bonding_curves bc ON bc.token_mint_address = sp.token_mint_address
