@@ -255,11 +255,6 @@ WHERE {{ incremental_predicate('block_time') }}
 
 `blockchains` and `contributors` MUST be valid JSON strings (arrays). The macro validates with `tojson(fromjson(...))` and raises a compiler error if invalid. Only runs in prod target.
 
-To deprecate a model, add `deprecated_at` to its config:
-```sql
-{{ config(..., deprecated_at = '2025-06-01') }}
-```
-
 ---
 
 ## Macro Quick Reference
