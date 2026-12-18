@@ -259,3 +259,21 @@ models:
       - name: evt_index
         data_tests:
           - not_null
+
+  - name: curve_hyperevm_base_trades
+    meta:
+      blockchain: hyperevm
+      sector: dex
+      project: curve
+    config:
+      tags: ['hyperevm', 'dex', 'trades', 'curve']
+    description: "Curve hyperevm base trades: TokenExchange and TokenExchangeUnderlying logs from every pool in curve_hyperevm_pools"
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - tx_hash
+              - evt_index
+      - check_dex_base_trades_seed:
+          arguments:
+            seed_file: ref('curve_hyperevm_base_trades_seed')

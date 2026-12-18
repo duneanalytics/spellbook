@@ -577,3 +577,21 @@ models:
       - name: evt_index
         data_tests:
           - not_null
+
+  - name: curve_robinhood_base_trades
+    meta:
+      blockchain: robinhood
+      sector: dex
+      project: curve
+    config:
+      tags: ['robinhood', 'dex', 'trades', 'curve']
+    description: "Curve robinhood base trades: TokenExchange and TokenExchangeUnderlying logs from every pool in curve_robinhood_pools"
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - tx_hash
+              - evt_index
+      - check_dex_base_trades_seed:
+          arguments:
+            seed_file: ref('curve_robinhood_base_trades_seed')

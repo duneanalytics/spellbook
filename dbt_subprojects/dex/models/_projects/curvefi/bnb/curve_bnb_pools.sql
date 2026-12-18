@@ -9,27 +9,21 @@
     )
 }}
 
-{# Coin registry for Curve pools on bnb: one row per (pool, coin_type, coin index).
-   Feeds curve_bnb_base_trades, which reads TokenExchange logs and maps
-   sold_id / bought_id to token addresses through this table. #}
+{# Coin registry for Curve pools on bnb: one row per (pool, coin_type, coin index), resolved from
+   the ERC-20 and native transfers in each swap. See curve_compatible_trades for the method. #}
 
-{% set coins_calls = [
-    (source('curvefi_bnb', 'curvestableswapng_call_coins'), 'arg0'),
-    (source('curvefi_bnb', 'curvetwocryptooptimized_call_coins'), 'arg0')
-] %}
-{% set deploy_calls = [
-    source('curvefi_bnb', 'curvestableswapfactoryng_call_deploy_plain_pool')
-] %}
-{% set metapool_calls = [
-    source('curvefi_bnb', 'curvestableswapfactoryng_call_deploy_metapool')
-] %}
-{% set deploy_events = [
-    source('curvefi_bnb', 'curvetwocryptofactory_evt_twocryptopooldeployed')
-] %}
+{% set exclude_pools %}
+    select swapContract from {{ source('pancakeswap_v2_bnb', 'PancakeStableSwapFactory_evt_NewStableSwapPair') }}
+    union all
+    -- only pools the Ellipsis model emits trades for; its pool table lists more than it covers
+    select distinct project_contract_address from {{ ref('ellipsis_finance_bnb_base_trades') }}
+    union all
+    select pool_address from {{ ref('lista_smartswap_bnb_view_pools') }}
+{% endset %}
 
-{{ curve_compatible_pools(
-    coins_calls = coins_calls
-    , deploy_calls = deploy_calls
-    , metapool_calls = metapool_calls
-    , deploy_events = deploy_events
-) }}
+{{
+    curve_compatible_pools(
+        blockchain = 'bnb'
+        , exclude_pools = exclude_pools
+    )
+}}

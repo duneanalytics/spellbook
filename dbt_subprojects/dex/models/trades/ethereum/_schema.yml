@@ -660,7 +660,7 @@ models:
       project: curve
     config:
       tags: ["ethereum", "dex", "trades", "curve"]
-    description: "Curve ethereum base trades"
+    description: "Curve ethereum base trades: TokenExchange and TokenExchangeUnderlying logs from every pool in curve_ethereum_pools"
     data_tests:
       - dbt_utils.unique_combination_of_columns:
           arguments:
@@ -670,14 +670,6 @@ models:
       - check_dex_base_trades_seed:
           arguments:
             seed_file: ref('curvefi_ethereum_base_trades_seed')
-            filter:
-              version:
-                - Factory V1 Meta
-                - Factory V1 Plain
-                - Factory V1 Stableswap Plain
-                - Factory V2
-                - Factory V2 updated
-                - Regular
 
   - name: solidly_v3_ethereum_base_trades
     meta:

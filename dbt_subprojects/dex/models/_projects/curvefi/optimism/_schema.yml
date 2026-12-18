@@ -4,37 +4,34 @@ models:
   - name: curve_optimism_pools
     meta:
       blockchain: optimism
+      sector: dex
       project: curve
     config:
-      tags: ['optimism','curve','dex']
-    description: >
-        A table containing all known pools of curve on optimism (i.e. metapool, basicpool). Additional types should be monitored to ensure they're accurately shown.
+      tags: ['optimism', 'dex', 'curve', 'pools']
+    description: "Coin index registry for Curve pools on optimism, resolved from the ERC-20 and native transfers in each swap"
+    columns:
+      - name: pool
+        description: "Curve pool address"
+        data_tests:
+          - not_null
+      - name: coin_type
+        description: "'coin' for TokenExchange ids, 'underlying' for TokenExchangeUnderlying ids on metapools"
+        data_tests:
+          - not_null
+      - name: coin_index
+        description: "Zero-based index of the coin in the pool, as used by sold_id and bought_id"
+        data_tests:
+          - not_null
+      - name: token
+        description: "Token address at that index; 0xeeee... for the native coin"
+      - name: version
+        description: "'cryptoswap' when the pool emits cryptoswap-only liquidity or fee events, else 'stableswap'"
+      - name: first_seen_time
+        description: "Block time of the first swap that resolved the token"
     data_tests:
       - dbt_utils.unique_combination_of_columns:
           arguments:
             combination_of_columns:
-                - version
-                - tokenid
-                - token
-                - pool
-    columns:
-      - &version
-        name: version
-        description: "Versions of the pool: Basic Pool, Meta Pool, etc"
-        data_tests:
-          - not_null
-      - &tokenid
-        name: tokenid
-        description: "ID of the token in the pool"
-        data_tests:
-          - not_null
-      - &token
-        name: token
-        description: "Token Address"
-        data_tests:
-          - not_null
-      - &pool
-        name: pool
-        description: "Pool contract address"
-        data_tests:
-          - not_null
+              - pool
+              - coin_type
+              - coin_index
