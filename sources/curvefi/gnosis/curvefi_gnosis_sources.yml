@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: curvefi_gnosis
+    description: "Decoded Curve pool and factory tables on gnosis"
+    tables:
+      - name: curvetwocryptooptimized_call_coins
+      - name: sgno_gno_pool_swap_call_coins
+      - name: x3pool_swap_call_coins
+      - name: vyper_contract_call_coins
+      - name: curvetwocryptofactory_evt_twocryptopooldeployed
+      - name: curvel2tricryptofactory_evt_tricryptopooldeployed

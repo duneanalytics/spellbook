@@ -101,7 +101,7 @@ raw transactions/logs/traces (delta_prod)
 - `prices_usd_daily.sql` — OHLC aggregation to daily, excludes the current day
 - `prices_usd_hourly.sql` — same, hourly granularity
 - `prices_usd_latest.sql` — VIEW, full outer join of 2-day-new + historical-latest
-- FX rates: generated in the sqlmesh sub-project from a daily FX API pull at 1am UTC.
+- FX rates: the [DLT FX pipeline](https://github.com/duneanalytics/data-ingestion/blob/main/dlt/dune_pipelines/fx.py) ingests the rates, and [curated-data publishes `prices.fx_exchange_rates`](https://github.com/duneanalytics/curated-data/blob/main/models/prices/fx/prices_fx_exchange_rates.sql).
 
 ## Failure-to-debug map
 

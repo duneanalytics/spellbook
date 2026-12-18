@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: curve_polygon_pools
+    meta:
+      blockchain: polygon
+      sector: dex
+      project: curve
+    config:
+      tags: ['polygon', 'dex', 'curve', 'pools']
+    description: "Coin index registry for Curve pools on polygon, built from decoded coins() calls and factory deployments"
+    columns:
+      - name: pool
+        description: "Curve pool address"
+      - name: coin_type
+        description: "'coin' for TokenExchange ids, 'underlying' for TokenExchangeUnderlying ids on factory metapools"
+      - name: coin_index
+        description: "Zero-based index of the coin in the pool, as used by TokenExchange sold_id and bought_id"
+      - name: token
+        description: "Token address at that index"
+      - name: first_seen_time
+        description: "Block time of the call or event the mapping was taken from"
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - pool
+              - coin_type
+              - coin_index
