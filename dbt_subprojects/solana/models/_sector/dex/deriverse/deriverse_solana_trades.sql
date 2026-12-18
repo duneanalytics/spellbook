@@ -1,7 +1,6 @@
 {{
   config(
     schema = 'deriverse_solana'
-    , tags = ['prod_exclude']
     , alias = 'trades'
     , materialized = 'view'
     , post_hook = '{{ hide_spells() }}'
