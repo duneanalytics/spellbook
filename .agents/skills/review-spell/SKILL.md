@@ -75,7 +75,7 @@ Use this skill when reviewing a Spellbook spell contribution (new model or modif
 
 ## 8. Prod Key Compatibility (Modified Models)
 
-PR CI builds only the modified models, not the incremental tables downstream of them, so a green run never exercises the merge into existing prod data. When a modified model changes the value of a column that a downstream `unique_key` uses (in `dex`: `blockchain`, `project`, `version`, `tx_hash`, `evt_index`), the next prod run inserts a second copy of each trade in its lookback window instead of updating it, and models that merge on `tx_hash, evt_index` fail with `MERGE_TARGET_ROW_MULTIPLE_MATCHES`. This happened on #10206, where BNB Curve `version` changed from `'1'` to `'stableswap'`/`'cryptoswap'`.
+PR CI builds only the modified models, not the incremental tables downstream of them, so a green run never exercises the merge into existing prod data. When a modified model changes the value of a column that a downstream `unique_key` uses (in `dex`: `blockchain`, `project`, `version`, `tx_hash`, `evt_index`), the next prod run inserts a second copy of each trade in its lookback window instead of updating it, and models that merge on `tx_hash, evt_index` fail with `MERGE_TARGET_ROW_MULTIPLE_MATCHES`. For example, renaming a platform's `version` from `'1'` to `'stableswap'` duplicates every trade in the lookback window.
 
 - [ ] Diff every literal or expression feeding `project` or `version` (and any other downstream key column). A renamed label is a key change even when no config changed.
 - [ ] Check the CI output against prod. For each modified platform model, run this against the PR's CI table and the chain's prod base table; any count above 0 means duplicates after merge:
