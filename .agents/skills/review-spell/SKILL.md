@@ -1,6 +1,6 @@
 ---
 name: review-spell
-description: Review Spellbook spell contributions for config blocks, schema YAML, SQL style, Jinja, performance, seeds, architecture, and compile/test readiness.
+description: Review Spellbook spell contributions for config blocks, schema YAML, SQL style, Jinja, performance, seeds, architecture, prod key compatibility of modified models, and compile/test readiness.
 ---
 
 # Review Spell PR
@@ -73,7 +73,36 @@ Use this skill when reviewing a Spellbook spell contribution (new model or modif
 - [ ] One model per protocol, per version, per blockchain
 - [ ] Metadata enrichment saved for downstream (base spells contain raw data only)
 
-## 8. Compile & Test
+## 8. Prod Key Compatibility (Modified Models)
+
+PR CI builds only the modified models, not the incremental tables downstream of them, so a green run never exercises the merge into existing prod data. When a modified model changes the value of a column that a downstream `unique_key` uses (in `dex`: `blockchain`, `project`, `version`, `tx_hash`, `evt_index`), the next prod run inserts a second copy of each trade in its lookback window instead of updating it, and models that merge on `tx_hash, evt_index` fail with `MERGE_TARGET_ROW_MULTIPLE_MATCHES`. This happened on #10206, where BNB Curve `version` changed from `'1'` to `'stableswap'`/`'cryptoswap'`.
+
+- [ ] Diff every literal or expression feeding `project` or `version` (and any other downstream key column). A renamed label is a key change even when no config changed.
+- [ ] Check the CI output against prod. For each modified platform model, run this against the PR's CI table and the chain's prod base table; any count above 0 means duplicates after merge:
+
+```sql
+select
+	n.project as new_project
+	, p.project as prod_project
+	, n.version as new_version
+	, p.version as prod_version
+	, count(*) as trades
+from dune.dune_spellbook_ci__tmp_pr<PR>_<run_id>_<attempt>.<platform_model> as n
+inner join dex_<chain>.base_trades as p
+	on p.blockchain = n.blockchain
+	and p.block_month = n.block_month
+	and p.tx_hash = n.tx_hash
+	and p.evt_index = n.evt_index
+where
+	p.block_date >= current_date - interval '7' day
+	and n.block_date >= current_date - interval '7' day
+	and (p.project <> n.project or p.version <> n.version)
+group by 1, 2, 3, 4
+```
+
+- [ ] If keys change, block the merge until the PR states a deploy plan with an owner: delete the old-key rows from the chain base table and everything downstream of it (`dex_<chain>.trades`, `dex.trades`, aggregator and multihop models), then backfill history older than the incremental lookback, in chunks for long histories. Without it, history keeps the old keys and only the lookback window gets the new ones.
+
+## 9. Compile & Test
 
 Run `dbt compile` in the relevant sub-project to verify:
 - [ ] No compilation errors
