@@ -24,15 +24,13 @@ SELECT
     , s.recipient AS buyer
     , 'Buy' AS trade_category
     , 'secondary' AS trade_type
-    , CAST(JSON_EXTRACT_SCALAR(element_at(s.consideration,1), '$.amount') as uint256)+cast(JSON_EXTRACT_SCALAR(element_at(s.consideration,2), '$.amount') AS uint256) AS price_raw
+    , reduce(filter(s.consideration, x -> CAST(JSON_EXTRACT_SCALAR(x, '$.itemType') AS integer) IN (0, 1)), uint256 '0', (acc, x) -> acc + CAST(JSON_EXTRACT_SCALAR(x, '$.amount') AS uint256), acc -> acc) AS price_raw
     , from_hex(JSON_EXTRACT_SCALAR(element_at(s.consideration,1), '$.token')) AS currency_contract
     , s.contract_address AS project_contract_address
     , s.evt_tx_hash AS tx_hash
     , uint256 '0' AS platform_fee_amount_raw -- Hardcoded 0% platform fee
-    , LEAST(CAST(JSON_EXTRACT_SCALAR(element_at(s.consideration,1), '$.amount') AS uint256), CAST(JSON_EXTRACT_SCALAR(element_at(s.consideration,2), '$.amount') AS uint256)) AS royalty_fee_amount_raw
-    , CASE WHEN from_hex(JSON_EXTRACT_SCALAR(element_at(s.consideration,1), '$.recipient'))!=s.recipient THEN from_hex(JSON_EXTRACT_SCALAR(element_at(s.consideration,1), '$.recipient'))
-        ELSE from_hex(JSON_EXTRACT_SCALAR(element_at(s.consideration,2), '$.recipient'))
-        END AS royalty_fee_address
+    , reduce(filter(s.consideration, x -> CAST(JSON_EXTRACT_SCALAR(x, '$.itemType') AS integer) IN (0, 1) AND from_hex(JSON_EXTRACT_SCALAR(x, '$.recipient')) != s.offerer), uint256 '0', (acc, x) -> acc + CAST(JSON_EXTRACT_SCALAR(x, '$.amount') AS uint256), acc -> acc) AS royalty_fee_amount_raw
+    , from_hex(JSON_EXTRACT_SCALAR(element_at(filter(s.consideration, x -> CAST(JSON_EXTRACT_SCALAR(x, '$.itemType') AS integer) IN (0, 1) AND from_hex(JSON_EXTRACT_SCALAR(x, '$.recipient')) != s.offerer), 1), '$.recipient')) AS royalty_fee_address
     , cast(NULL as varbinary) as platform_fee_address
     , s.evt_index as sub_tx_trade_id
 FROM {{ source('seaport_ethereum','Seaport_evt_OrderFulfilled') }} s
