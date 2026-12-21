@@ -9,7 +9,7 @@
 select 
         name
         ,display_name
-        ,chain_id
+        ,cast(chain_id as integer) as chain_id
         ,protocol
         ,token_address
         ,token_symbol
