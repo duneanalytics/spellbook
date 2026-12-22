@@ -89,7 +89,7 @@ models:
       sector: labels
       project: cex
     config:
-      tags: ['labels', 'fantom', 'cex']
+      tags: ['labels', 'fantom', 'cex', 'static']
     description: "Known centralised exchange addresses on Fantom chain"
     columns:
       - *blockchain

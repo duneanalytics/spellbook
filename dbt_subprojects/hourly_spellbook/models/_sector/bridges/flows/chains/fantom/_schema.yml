@@ -1,0 +1,10 @@
+version: 2
+
+models:
+  - name: bridges_fantom_deposits
+    config:
+      tags: ['static']
+
+  - name: bridges_fantom_withdrawals
+    config:
+      tags: ['static']

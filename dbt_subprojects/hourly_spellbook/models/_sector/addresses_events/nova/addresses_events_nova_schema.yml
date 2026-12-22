@@ -7,7 +7,7 @@ models:
       sector: addresses_events
       project: addresses
     config:
-      tags: ['table', 'funded', 'addresses_events', 'nova']
+      tags: ['table', 'funded', 'addresses_events', 'nova', 'static']
     description: "Table showing who first funded each Linea address in ETH"
     data_tests:
       - check_seed:
@@ -55,7 +55,7 @@ models:
       sector: addresses_events
       project: addresses
     config:
-      tags: ['table', 'activity', 'addresses_events', 'nova']
+      tags: ['table', 'activity', 'addresses_events', 'nova', 'static']
     description: "Table showing first activity of each nova Mainnet address"
     data_tests:
       - check_seed:
@@ -95,7 +95,7 @@ models:
       sector: addresses_events
       project: addresses
     config:
-      tags: ['table', 'received', 'addresses_events', 'nova']
+      tags: ['table', 'received', 'addresses_events', 'nova', 'static']
     description: "Table showing which token was first received for each nova address"
     columns:
       - name: blockchain

@@ -237,7 +237,7 @@ models:
       blockchain: fantom
       project: beethoven_x
     config:
-      tags: ['fantom', 'bpt', 'supply', 'changes']
+      tags: ['fantom', 'bpt', 'supply', 'changes', 'static']
     description: >
       Token Balance Changes on Beethoven X Pools, grouped by day.
     data_tests:
@@ -311,7 +311,7 @@ models:
       blockchain: fantom
       project: beethoven_x
     config:
-      tags: ['fantom', 'bpt', 'supply', 'changes']
+      tags: ['fantom', 'bpt', 'supply', 'changes', 'static']
     description: >
       Balancer Pool Token (BPT) supply change events on Beethoven X, grouped by day
     data_tests:
@@ -335,7 +335,7 @@ models:
     meta:
       blockchain: fantom
     config:
-      tags: ['fantom', 'jelly_swap', 'pool', 'stats', 'volume', 'tvl', 'fee']
+      tags: ['fantom', 'jelly_swap', 'pool', 'stats', 'volume', 'tvl', 'fee', 'static']
     description: >
       This spell aggregates data from the trades, liquidity and protocol fees spells, by day and pool, while also displaying some basic information about the pool
     data_tests:

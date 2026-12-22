@@ -187,3 +187,11 @@ models:
       - name: block_month
       - name: transfer_id
       - name: unique_key
+
+  - name: oneinch_fantom_ar_executions
+    config:
+      tags: ['static']
+
+  - name: oneinch_fantom_lo_executions
+    config:
+      tags: ['static']

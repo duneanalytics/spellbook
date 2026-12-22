@@ -96,7 +96,7 @@ models:
     meta:
       sector: metrics
     config:
-      tags: ['metrics', 'fees', 'gas', 'daily']
+      tags: ['metrics', 'fees', 'gas', 'daily', 'static']
     description: "Sum of total fees spent per day"
     data_tests:
       - dbt_utils.unique_combination_of_columns:
@@ -247,3 +247,15 @@ models:
             combination_of_columns:
               - blockchain
               - block_date
+
+  - name: metrics_nova_gas_fees_daily
+    config:
+      tags: ['static']
+
+  - name: metrics_shape_gas_fees_daily
+    config:
+      tags: ['static']
+
+  - name: metrics_sophon_gas_fees_daily
+    config:
+      tags: ['static']

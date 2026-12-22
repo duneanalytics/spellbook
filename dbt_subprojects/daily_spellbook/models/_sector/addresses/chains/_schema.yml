@@ -1483,7 +1483,7 @@ models:
       blockchain: fantom
       sector: addresses
     config:
-      tags: ['staging', 'address']
+      tags: ['staging', 'address', 'static']
     description: "Union of received + sent daily. Feeds stg_transfers."
 
   - name: addresses_fantom_stg_transfers
@@ -1491,7 +1491,7 @@ models:
       blockchain: fantom
       sector: addresses
     config:
-      tags: ['staging', 'address']
+      tags: ['staging', 'address', 'static']
     description: "Aggregate of stg_transfers_daily. Feeds stg_info."
 
   - name: addresses_fantom_stg_info_is_contract
@@ -1507,7 +1507,7 @@ models:
       blockchain: fantom
       sector: addresses
     config:
-      tags: ['table', 'address', 'info']
+      tags: ['table', 'address', 'info', 'static']
     description: "High level information about every address on Fantom"
     data_tests:
       - dbt_utils.unique_combination_of_columns:

@@ -1,0 +1,10 @@
+version: 2
+
+models:
+  - name: oneinch_fantom_project_orders
+    config:
+      tags: ['static']
+
+  - name: oneinch_fantom_project_swaps_second_side
+    config:
+      tags: ['static']

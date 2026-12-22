@@ -1,0 +1,10 @@
+version: 2
+
+models:
+  - name: bridges_nova_deposits
+    config:
+      tags: ['static']
+
+  - name: bridges_nova_withdrawals
+    config:
+      tags: ['static']

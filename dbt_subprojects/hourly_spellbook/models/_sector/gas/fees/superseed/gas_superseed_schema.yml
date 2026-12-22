@@ -6,7 +6,7 @@ models:
       blockchain: superseed
       sector: gas
     config:
-      tags: ['superseed', 'gas', 'fees']
+      tags: ['superseed', 'gas', 'fees', 'static']
     description: >
         Gas Fees on superseed
     data_tests:

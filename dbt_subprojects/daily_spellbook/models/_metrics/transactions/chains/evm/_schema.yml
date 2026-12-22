@@ -96,7 +96,7 @@ models:
     meta:
       sector: metrics
     config:
-      tags: ['metrics', 'transactions', 'daily']
+      tags: ['metrics', 'transactions', 'daily', 'static']
     description: "Sum of total tx's per day"
     data_tests:
       - dbt_utils.unique_combination_of_columns:
@@ -260,3 +260,15 @@ models:
             combination_of_columns:
               - blockchain
               - block_date
+
+  - name: metrics_nova_transactions_daily
+    config:
+      tags: ['static']
+
+  - name: metrics_shape_transactions_daily
+    config:
+      tags: ['static']
+
+  - name: metrics_sophon_transactions_daily
+    config:
+      tags: ['static']

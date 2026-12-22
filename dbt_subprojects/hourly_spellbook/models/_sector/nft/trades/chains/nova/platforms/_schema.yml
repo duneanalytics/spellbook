@@ -7,7 +7,7 @@ models:
      sector: nft
      project: king_of_destiny
    config:
-     tags: [ 'nova', 'nft', 'trades', 'king_of_destiny' ]
+     tags: [ 'nova', 'nft', 'trades', 'king_of_destiny', 'static' ]
    description: "king_of_destiny base trades"
    data_tests:
      - check_columns_nft_base_trades
@@ -37,7 +37,7 @@ models:
      blockchain: nova
      project: opensea
    config:
-     tags: [ 'opensea','base_trades','seaport' ]
+     tags: [ 'opensea','base_trades','seaport', 'static' ]
    description: >
      Opensea base trades from seaport (v4)
    data_tests:

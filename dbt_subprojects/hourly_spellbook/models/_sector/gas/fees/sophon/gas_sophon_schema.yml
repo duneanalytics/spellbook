@@ -6,7 +6,7 @@ models:
       blockchain: sophon
       sector: gas
     config:
-      tags: ['sophon', 'gas', 'fees']
+      tags: ['sophon', 'gas', 'fees', 'static']
     description: >
         Gas Fees on Ethereum
     data_tests:
