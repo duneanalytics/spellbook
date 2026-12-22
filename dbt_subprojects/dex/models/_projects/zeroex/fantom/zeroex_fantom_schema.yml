@@ -98,7 +98,7 @@ models:
       blockchain: fantom
       project: zeroex
     config:
-      tags: ['fantom','0x','dex_aggregator','dex','aggregator']
+      tags: ['fantom','0x','dex_aggregator','dex','aggregator', 'static']
     description: >
         0x API erc20 swaps raw fills (deduped) on fantom
     data_tests:

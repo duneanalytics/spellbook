@@ -42,7 +42,7 @@ models:
       blockchain: fantom
       sector: nft
     config:
-      tags: [ 'tokens', 'fantom', 'nft', 'erc721' ]
+      tags: [ 'tokens', 'fantom', 'nft', 'erc721', 'static' ]
     description: >
       Selection of NFT token addresses.
     columns:

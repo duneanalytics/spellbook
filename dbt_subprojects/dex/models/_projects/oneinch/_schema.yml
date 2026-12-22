@@ -954,7 +954,7 @@ models:
       blockchain: ['fantom']
       sector: oneinch
     config:
-      tags: ['oneinch', 'lo']
+      tags: ['oneinch', 'lo', 'static']
     description: >
         1inch limit order protocol fills on fantom that a resolver settled on an
         underlying DEX in the same tx (the venue's own row co-occurs in

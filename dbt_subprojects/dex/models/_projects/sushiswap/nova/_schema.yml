@@ -7,7 +7,7 @@ models:
       sector: dex
       project: sushiswap
     config:
-      tags: [ 'nova','sushiswap','trades','dex','aggregator' ]
+      tags: [ 'nova','sushiswap','trades','dex','aggregator', 'static' ]
     description: Sushiswap Route Aggregator contract on nova - formatted for dex.trades
     data_tests:
       - dbt_utils.unique_combination_of_columns:

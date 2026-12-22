@@ -6,7 +6,7 @@ models:
       blockchain: nova
       sector: gas
     config:
-      tags: ['nova', 'gas', 'fees']
+      tags: ['nova', 'gas', 'fees', 'static']
     description: >
         Gas Fees on Arbitrum Nova (AnyTrust)
         

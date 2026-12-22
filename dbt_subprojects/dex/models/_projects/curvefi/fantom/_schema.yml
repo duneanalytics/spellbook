@@ -7,7 +7,7 @@ models:
       sector: dex
       project: curve
     config:
-      tags: ['fantom', 'dex', 'curve', 'pools']
+      tags: ['fantom', 'dex', 'curve', 'pools', 'static']
     description: "Coin index registry for Curve pools on fantom, resolved from the ERC-20 and native transfers in each swap"
     columns:
       - name: pool

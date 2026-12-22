@@ -80,7 +80,7 @@ models:
       sector: labels
       project: bridges
     config:
-      tags: ['labels', 'fantom', 'bridges']
+      tags: ['labels', 'fantom', 'bridges', 'static']
     description: "Known bridges addresses on Fantom"
     columns:
       - *blockchain

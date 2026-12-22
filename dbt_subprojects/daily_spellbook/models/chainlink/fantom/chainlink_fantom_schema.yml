@@ -52,7 +52,7 @@ models:
       blockchain: fantom
       project: chainlink
     config:
-      tags: ["fantom", "chainlink", "oracle"]
+      tags: ["fantom", "chainlink", "oracle", 'static']
     description: >
       Table pulling price updates for known Chainlink oracle addresses, truncated to hourly average price for easier joining with other on-chain tables.
     data_tests:
@@ -217,7 +217,7 @@ models:
       blockchain: fantom
       sector: chainlink
     config:
-      tags: ["chainlink", "ocr", "gas", "daily", "fantom"]
+      tags: ["chainlink", "ocr", "gas", "daily", "fantom", 'static']
     description: >
       Chainlink OCR Gas Daily
     data_tests:
@@ -261,7 +261,7 @@ models:
       blockchain: fantom
       sector: chainlink
     config:
-      tags: ["chainlink", "ocr", "request", "daily", "fantom"]
+      tags: ["chainlink", "ocr", "request", "daily", "fantom", 'static']
     description: >
       Chainlink OCR Request Daily
     data_tests:
@@ -371,7 +371,7 @@ models:
       blockchain: fantom
       sector: chainlink
     config:
-      tags: ["chainlink", "ocr", "reward", "daily", "fantom"]
+      tags: ["chainlink", "ocr", "reward", "daily", "fantom", 'static']
     description: >
       Chainlink OCR Reward Daily
     data_tests:
@@ -395,7 +395,7 @@ models:
       blockchain: fantom
       sector: chainlink
     config:
-      tags: ["chainlink", "fm", "gas", "daily", "fantom"]
+      tags: ["chainlink", "fm", "gas", "daily", "fantom", 'static']
     description: >
       Chainlink FM Gas Daily
     data_tests:
@@ -480,7 +480,7 @@ models:
       blockchain: fantom
       sector: chainlink
     config:
-      tags: ["chainlink", "fm", "request", "daily", "fantom"]
+      tags: ["chainlink", "fm", "request", "daily", "fantom", 'static']
     description: >
       Chainlink FM Request Daily
     data_tests:
@@ -531,7 +531,7 @@ models:
       blockchain: fantom
       sector: chainlink
     config:
-      tags: ["chainlink", "fm", "reward", "daily", "fantom"]
+      tags: ["chainlink", "fm", "reward", "daily", "fantom", 'static']
     description: >
       Chainlink FM Reward Daily
     data_tests:
@@ -621,7 +621,7 @@ models:
       sector: oracle
       project: chainlink
     config:
-      tags: ["chainlink", "automation", "gas", "daily", "fantom"]
+      tags: ["chainlink", "automation", "gas", "daily", "fantom", 'static']
     description: >
       Chainlink Automation Gas Daily
     data_tests:
@@ -685,7 +685,7 @@ models:
       sector: oracle
       project: chainlink
     config:
-      tags: ["chainlink", "automation", "request", "daily", "fantom"]
+      tags: ["chainlink", "automation", "request", "daily", "fantom", 'static']
     description: >
       Chainlink Automation Request Daily
     data_tests:
@@ -738,7 +738,7 @@ models:
       sector: oracle
       project: chainlink
     config:
-      tags: ["chainlink", "automation", "reward", "daily", "fantom"]
+      tags: ["chainlink", "automation", "reward", "daily", "fantom", 'static']
     description: >
       Chainlink Automation Reward Daily
     data_tests:
@@ -781,7 +781,7 @@ models:
       sector: oracle
       project: chainlink
     config:
-      tags: ["chainlink", "automation", "performed", "daily", "fantom"]
+      tags: ["chainlink", "automation", "performed", "daily", "fantom", 'static']
     description: >
       Chainlink Automation Performed Daily
     data_tests:
@@ -830,7 +830,7 @@ models:
       blockchain: "fantom"
       project: chainlink
     config:
-      tags: ["chainlink", "vrf", "gas", "daily", "fantom"]
+      tags: ["chainlink", "vrf", "gas", "daily", "fantom", 'static']
     description: >
       Chainlink VRF Gas Daily
     data_tests:
@@ -956,7 +956,7 @@ models:
       blockchain: "fantom"
       project: chainlink
     config:
-      tags: ["chainlink", "vrf", "request", "daily", "fantom"]
+      tags: ["chainlink", "vrf", "request", "daily", "fantom", 'static']
     description: >
       Chainlink VRF Request Daily
     data_tests:
@@ -1006,7 +1006,7 @@ models:
       blockchain: "fantom"
       project: chainlink
     config:
-      tags: ["chainlink", "vrf", "reward", "daily", "fantom"]
+      tags: ["chainlink", "vrf", "reward", "daily", "fantom", 'static']
     description: >
       Chainlink VRF Reward Daily
     data_tests:

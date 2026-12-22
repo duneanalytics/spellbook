@@ -6,7 +6,7 @@ models:
       blockchain: nova
       sector: cex
     config:
-      tags: ['cex','addresses', 'deposits', 'withdrawals', 'nova']
+      tags: ['cex','addresses', 'deposits', 'withdrawals', 'nova', 'static']
     description: "All CEX-tied addresses identified on Nova"
     data_tests:
       - dbt_utils.unique_combination_of_columns:

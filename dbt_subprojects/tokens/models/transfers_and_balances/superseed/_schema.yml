@@ -6,7 +6,7 @@ models:
       blockchain: superseed
       sector: tokens
     config:
-      tags: ['tokens', 'net_transfers', 'daily']
+      tags: ['tokens', 'net_transfers', 'daily', 'static']
     description: "Total transfer amount per day"
     data_tests:
       - dbt_utils.unique_combination_of_columns:
@@ -20,7 +20,7 @@ models:
       blockchain: superseed
       sector: tokens
     config:
-      tags: ['tokens', 'net_transfers']
+      tags: ['tokens', 'net_transfers', 'static']
     description: "Total transfer amount per day per asset"
     data_tests:
       - dbt_utils.unique_combination_of_columns:
@@ -29,4 +29,15 @@ models:
               - blockchain
               - block_date
               - contract_address
- 
+
+  - name: tokens_superseed_transfers_from_traces
+    config:
+      tags: ['static']
+
+  - name: tokens_superseed_transfers_from_traces_base
+    config:
+      tags: ['static']
+
+  - name: tokens_superseed_transfers_from_traces_base_wrapper_deposits
+    config:
+      tags: ['static']
