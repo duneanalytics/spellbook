@@ -5,9 +5,8 @@ models:
     meta:
       blockchain: nova
       sector: gas
-      contributors: 0xRob, hosuke
     config:
-      tags: ['nova', 'gas', 'fees']
+      tags: ['nova', 'gas', 'fees', 'static']
     description: >
         Gas Fees on Arbitrum Nova (AnyTrust)
         

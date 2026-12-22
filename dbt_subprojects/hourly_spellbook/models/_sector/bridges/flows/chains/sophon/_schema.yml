@@ -1,0 +1,6 @@
+version: 2
+
+models:
+  - name: bridges_sophon_deposits
+    config:
+      tags: ['static']

@@ -5,8 +5,7 @@
         
         post_hook='{{ expose_spells(\'["abstract", "apechain", "arbitrum", "avalanche_c", "base", "bnb", "celo", "ethereum", "linea", "optimism", "polygon", "ronin", "scroll", "zksync"]\',
                                     "sector",
-                                    "nft",
-                                    \'["hildobby", "0xr3x"]\') }}')
+                                    "nft") }}')
 }}
 
 {% set nft_wash_models = [

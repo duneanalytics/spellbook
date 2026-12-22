@@ -6,6 +6,10 @@ sources:
     tables:
       - name: usd_0003
         description: "raw, versioned USD prices table"
+      - name: coinpaprika_raw
+        description: "Minute USD prices keyed by token_id. Price side of the prices.usd view."
+      - name: tokens_old
+        description: "Maps token_id to blockchain, contract_address, symbol and decimals. Token side of the prices.usd view."
       - name: fx_exchange_rates
         description: "Daily FX exchange rates between currency pairs"
       - name: usd

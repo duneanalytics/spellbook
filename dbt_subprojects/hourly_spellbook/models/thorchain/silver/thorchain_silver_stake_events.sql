@@ -2,7 +2,7 @@
     schema = 'thorchain_silver',
     alias = 'stake_events',
     materialized = 'view',
-    tags = ['thorchain', 'stake_events', 'silver']
+    tags = ['prod_exclude', 'thorchain', 'stake_events', 'silver']
 ) }}
 
 with base as (

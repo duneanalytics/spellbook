@@ -7,7 +7,7 @@
     unique_key = ['block_month', 'event_id'],
     partition_by = ['block_month'],
     incremental_predicates = [incremental_predicate('DBT_INTERNAL_DEST.block_time')],
-    tags = ['thorchain', 'fees']
+    tags = ['prod_exclude', 'thorchain', 'fees']
 ) }}
 
 with base as (

@@ -7,7 +7,7 @@
     unique_key = ['day', '_unique_key'],
     partition_by = ['day'],
     incremental_predicates = [incremental_predicate('DBT_INTERNAL_DEST.day')],
-    tags = ['thorchain', 'daily_pool_stats', 'silver']
+    tags = ['prod_exclude', 'thorchain', 'daily_pool_stats', 'silver']
 ) }}
 
 WITH daily_rune_price AS (

@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: gas_elysium_fees
+    meta:
+      blockchain: elysium
+      sector: gas
+    config:
+      tags: ['elysium', 'gas', 'fees']
+    description: >
+        Gas Fees on Elysium (Arbitrum Orbit, settles to HyperEVM, HYPE as gas).
+
+        Elysium runs ArbOS 61 with priority-fee (tip) collection enabled, so each transaction pays
+        effective_gas_price * gas_used. tx_fee_breakdown splits that into base_fee and l1_fee (the
+        parent-chain poster fee, gas_used_for_l1) at the block base fee, plus priority_fee for the tip.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - block_month
+              - tx_hash
+      - check_seed:
+          arguments:
+            seed_file: ref('evm_gas_fees')
+            filter:
+              blockchain: elysium
+            match_columns:
+              - blockchain
+              - tx_hash
+            check_columns:
+              - tx_fee_raw
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "tx_fee_raw = reduce(map_values(tx_fee_breakdown_raw),uint256 '0',(s, x) -> s + x,s -> s)"
+          config:
+            where: "block_time > now() - interval '7' day"
+    columns:
+      - name: block_month
+        data_tests:
+          - not_null
+      - name: tx_hash
+        data_tests:
+          - not_null

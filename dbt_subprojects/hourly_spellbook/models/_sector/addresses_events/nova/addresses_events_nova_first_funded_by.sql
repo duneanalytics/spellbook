@@ -3,9 +3,10 @@
 {{ config(
     schema = 'addresses_events_' + blockchain
     , alias = 'first_funded_by'
-    , materialized = 'table'
-    , tags = ['static']
+    , materialized = 'incremental'
     , file_format = 'delta'
+    , incremental_strategy = 'append'
+    , unique_key = ['address']
     )
 }}
 

@@ -8,11 +8,10 @@
     merge_exclude_columns = ['_inserted_timestamp', 'inserted_timestamp'],
     unique_key = ['day', 'fact_stake_events_id'],
     partition_by = ['day'],
-    tags = ['thorchain', 'defi', 'stake_events', 'fact', 'staking'],
+    tags = ['prod_exclude', 'thorchain', 'defi', 'stake_events', 'fact', 'staking'],
     post_hook='{{ expose_spells(\'["thorchain"]\',
                                   "project",
-                                  "thorchain",
-                                  \'["jeff-dude"]\') }}'
+                                  "thorchain") }}'
 ) }}
 
 WITH base AS (

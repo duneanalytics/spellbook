@@ -1,9 +1,10 @@
 {{ config(
     schema = 'addresses_events_nova'
     , alias = 'first_activity'
-    , materialized = 'table'
-    , tags = ['static']
+    , materialized = 'incremental'
     , file_format = 'delta'
+    , incremental_strategy = 'append'
+    , unique_key = ['address']
     )
 }}
 

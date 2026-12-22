@@ -1,0 +1,6 @@
+version: 2
+
+models:
+  - name: nft_nova_wash_trades
+    config:
+      tags: ['static']

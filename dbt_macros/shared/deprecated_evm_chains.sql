@@ -4,7 +4,7 @@
     the raw, base, ABI and decoding jobs are off. Source of truth is the
     Ingestion Data Eng Tracker in Notion.
 
-    Their per-chain models stay as frozen `table` + `tag:static` models.
+    Their per-chain models stay as frozen `tag:static` models (tagged in yml).
     Cross-chain models filter them out of their chain lists:
       {% set chains = some_chain_list() | reject('in', deprecated_evm_chains()) | list %}
     Label stores and input registries that per-chain models read keep them.

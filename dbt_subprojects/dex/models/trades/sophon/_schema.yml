@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: dex_sophon_trades
+    config:
+      tags: ['static']
     data_tests:
       - check_columns_dex_trades
       - dbt_utils.unique_combination_of_columns:
@@ -18,15 +20,16 @@ models:
             max_value: 1000000000 # $1b is an arbitrary number, intended to flag outlier amounts early
 
   - name: dex_sophon_base_trades
+    config:
+      tags: ['static']
 
   - name: syncswap_v2_sophon_base_trades
     meta:
       blockchain: sophon
       sector: dex
       project: syncswap
-      contributors: lgingerich
     config:
-      tags: [ 'sophon', 'dex', 'trades', 'syncswap' ]
+      tags: [ 'sophon', 'dex', 'trades', 'syncswap', 'static' ]
     description: "SyncSwap V2 sophon base trades"
     data_tests:
       - dbt_utils.unique_combination_of_columns:
@@ -40,6 +43,8 @@ models:
             filter:
               version: 2
   - name: dex_sophon_token_volumes_daily
+    config:
+      tags: ['static']
     data_tests:
       - dbt_utils.unique_combination_of_columns:
           arguments:

@@ -30,7 +30,33 @@ on:
         default: ''
 
 jobs:
+  # Reads the prod manifest from S3 with the CI role. It runs no PR code, so the OIDC token and
+  # AWS credentials stay out of the dbt job, which compiles untrusted dbt code from forks.
+  fetch-manifest:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    steps:
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@e7f100cf4c008499ea8adda475de1042d6975c7b # v6
+        with:
+          role-to-assume: ${{ secrets.SPELLBOOK_CI_IAM_ROLE }}
+          aws-region: eu-west-1
+
+      - name: Get latest manifest
+        run: aws s3 cp "s3://manifest-spellbook-dunesql/${{ inputs.project }}/manifest.json" manifest.json
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        with:
+          name: prod-manifest-${{ inputs.project }}
+          path: manifest.json
+          retention-days: 1
+          overwrite: true
+
   dbt-test:
+    needs: fetch-manifest
+    # Run even when the manifest fetch failed, so the final step reports the failure to the PR
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -109,12 +135,14 @@ jobs:
           CI_ID="${{ inputs.pr_number != '' && format('pr{0}', inputs.pr_number) || 'manual' }}"
           echo "DBT_CI_SCHEMA=dune_spellbook_ci__tmp_${CI_ID}_${{ github.run_id }}_${{ github.run_attempt }}" >> $GITHUB_ENV
           echo "PROFILE=--profiles-dir $HOME/.dbt --profile dunesql --target ci" >> $GITHUB_ENV
-          echo "S3_LOCATION=s3://manifest-spellbook-dunesql/${{inputs.project}}" >> $GITHUB_ENV
           PROJECT_DIR=dbt_subprojects/${{ inputs.project }}
           echo "PROJECT_DIR=$PROJECT_DIR" >> $GITHUB_ENV
 
       - name: Get latest manifest
-        run: "aws s3 cp $S3_LOCATION/manifest.json $PROJECT_DIR/manifest.json --no-sign-request --region=eu-west-1"
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: prod-manifest-${{ inputs.project }}
+          path: dbt_subprojects/${{ inputs.project }}
 
       - name: dbt dependencies
         working-directory: ${{env.PROJECT_DIR}}

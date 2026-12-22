@@ -7,7 +7,7 @@
     unique_key = ['day', '_unique_key'],
     partition_by = ['day'],
     incremental_predicates = [incremental_predicate('DBT_INTERNAL_DEST.block_timestamp')],
-    tags = ['thorchain', 'swaps', 'curated']
+    tags = ['prod_exclude', 'thorchain', 'swaps', 'curated']
 ) }}
 
 WITH swaps AS (

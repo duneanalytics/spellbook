@@ -1,5 +1,8 @@
 {% macro nft_mints(blockchain, base_contracts, base_traces, erc20_transfer, base_transactions, eth_currency_contract ) %}
 
+{# CI builds all five chains together. Seed its empty targets from the same window as the incremental run. #}
+{% set filter_recent = is_incremental() or target.name == 'ci' %}
+
 WITH namespaces AS (
     SELECT
         address
@@ -15,7 +18,7 @@ WITH namespaces AS (
     FROM {{ ref('nft_transfers') }}
     WHERE
         blockchain = '{{blockchain}}'
-        {% if is_incremental() %}
+        {% if filter_recent %}
         AND {{incremental_predicate('block_time')}}
         {% endif %}
     GROUP BY tx_hash
@@ -118,32 +121,32 @@ FROM
             AND (et.call_type NOT IN ('delegatecall', 'callcode', 'staticcall') OR et.call_type IS NULL)
             AND et.success
             AND CAST(et.value as DOUBLE) > 0
-            {% if is_incremental() %}
+            {% if filter_recent %}
             AND {{incremental_predicate('et.block_time')}}
             {% endif %}
         LEFT JOIN {{ source('prices','usd') }} pu_eth
             ON pu_eth.blockchain IS NULL
             AND pu_eth.minute=date_trunc('minute', et.block_time)
             AND pu_eth.symbol = 'ETH'
-            {% if is_incremental() %}
+            {% if filter_recent %}
             AND {{incremental_predicate('pu_eth.minute')}}
             {% endif %}
         LEFT JOIN {{ erc20_transfer }} erc20s ON erc20s.evt_block_time=nft_mints.block_time
             AND erc20s."from"=nft_mints.to
             AND erc20s.evt_tx_hash = nft_mints.tx_hash
             AND (et.value IS NULL OR CAST(et.value as double) = 0)
-            {% if is_incremental() %}
+            {% if filter_recent %}
             AND {{incremental_predicate('erc20s.evt_block_time')}}
             {% endif %}
         LEFT JOIN {{ source('prices','usd') }} pu_erc20s ON pu_erc20s.blockchain='{{blockchain}}'
             AND pu_erc20s.minute=date_trunc('minute', erc20s.evt_block_time)
             AND erc20s.contract_address=pu_erc20s.contract_address
-            {% if is_incremental() %}
+            {% if filter_recent %}
             AND {{incremental_predicate('pu_erc20s.minute')}}
             {% endif %}
         LEFT JOIN {{ base_transactions }} etxs ON etxs.block_time=nft_mints.block_time
             AND etxs.hash=nft_mints.tx_hash
-            {% if is_incremental() %}
+            {% if filter_recent %}
             AND {{incremental_predicate('etxs.block_time')}}
             {% endif %}
         LEFT JOIN {{ ref('nft_aggregators') }} agg
@@ -158,7 +161,16 @@ FROM
             ON bm.contract_address=nft_mints.contract_address
         {%- endif -%}
         {% if is_incremental() %}
+        {% if blockchain == 'optimism' %}
+        -- A batch can mint thousands of items. Only one match per transaction is needed to exclude it.
+        LEFT JOIN (
+            SELECT DISTINCT block_time, tx_hash
+            FROM {{ this }}
+            WHERE {{ incremental_predicate('block_time') }}
+        ) anti_txs
+        {% else %}
         LEFT JOIN {{this}} anti_txs
+        {% endif %}
             ON anti_txs.block_time=nft_mints.block_time
             AND anti_txs.tx_hash=nft_mints.tx_hash
         WHERE anti_txs.tx_hash IS NULL
@@ -174,7 +186,7 @@ FROM
         -- to exclude bridged L1 NFT collections to L2
         AND bm.contract_address is null
         {%- endif -%}
-        {% if is_incremental() %}
+        {% if filter_recent %}
         AND {{incremental_predicate('nft_mints.block_time')}}
         {% endif %}
         GROUP BY nft_mints.block_time, nft_mints.block_number, nft_mints.token_id, nft_mints.token_standard

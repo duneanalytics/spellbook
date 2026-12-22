@@ -3,9 +3,10 @@
 
     alias='ocr_gas_daily',
     partition_by=['date_month'],
-    materialized='table',
-    tags=['static'],
-    file_format='delta'
+    materialized='incremental',
+    file_format='delta',
+    incremental_strategy='merge',
+    unique_key=['date_start', 'node_address']
     , post_hook='{{ hide_spells() }}'
   )
 }}

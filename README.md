@@ -57,7 +57,7 @@ New to Spellbook or using AI tooling to navigate the repo? Start with these docs
 - **[CI overview](docs/ci_test/ci_test_overview.md)** - How Spellbook PR CI runs and where to find test tables
 - **[FAQ and common issues](docs/general/faq_and_common_issues.md)** - Common contributor and CI problems
 
-AI agents should also read [`AGENTS.md`](AGENTS.md) for shared repository instructions. Task-specific workflows live in [`.claude/skills/`](.claude/skills/) so Claude Code, opencode, and Cursor can use the same skill files.
+AI agents should also read [`AGENTS.md`](AGENTS.md) for shared repository instructions. Task-specific workflows live in [`.agents/skills/`](.agents/skills/) so Amp, Claude Code, opencode, and Cursor can use the same skill files (`.claude/skills` links to it).
 
 ## Introduction
 
@@ -82,7 +82,7 @@ See [this discussion](https://github.com/duneanalytics/spellbook/discussions/603
 
 A chain is deprecated when its ingestion is turned off: the harvester is disabled and the raw, base, ABI and decoding jobs are off (see the [Ingestion Data Eng Tracker](https://app.notion.com/p/duneanalytics/Ingestion-Data-Eng-Tracker-40ed8bb3254881c5b215d8fafd121455)). `deprecated_evm_chains()` in `dbt_macros/shared/deprecated_evm_chains.sql` is the single list of these chains.
 
-- **Per-chain models** stay as frozen tables: `materialized = 'table'` and `tag:static`, with the incremental config removed. Views stay views.
+- **Per-chain models** stay as frozen tables: add the `static` tag under `config:` in `_schema.yml`, which takes the model out of the cadence. Do not edit the SQL config: that counts as a body change, so CI and the deploy would rebuild the frozen table and everything downstream. Views stay views.
 - **Cross-chain models** filter the list out of every chain list they union or advertise in `expose_spells(blockchains = ...)` and `meta.blockchain`. Do not delete the chain from the shared list itself:
 
   ```jinja

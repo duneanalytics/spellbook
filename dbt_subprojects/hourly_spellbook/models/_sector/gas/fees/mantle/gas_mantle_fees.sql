@@ -28,10 +28,10 @@ WITH native_token_prices as (
         ,txns.to AS tx_to
         ,cast(gas_price as uint256) as gas_price
         ,txns.gas_used as gas_used
-        ,cast(coalesce(l1_fee,0) as uint256) +cast(gas_price as uint256) * cast(txns.gas_used as uint256) as tx_fee_raw
+        ,coalesce(txns.l1_fee_uint256, cast(coalesce(l1_fee,0) as uint256)) +cast(gas_price as uint256) * cast(txns.gas_used as uint256) as tx_fee_raw
         ,map_concat(
             map()
-            ,map(array['l1_fee'], array[cast(coalesce(l1_fee,0) as uint256)])
+            ,map(array['l1_fee'], array[coalesce(txns.l1_fee_uint256, cast(coalesce(l1_fee,0) as uint256))])
             ,case when txns.priority_fee_per_gas is null or txns.priority_fee_per_gas < 0
                 then map(array['base_fee'], array[(cast(gas_price as uint256) * cast(txns.gas_used as uint256))])
                 else map(array['base_fee','priority_fee'],
