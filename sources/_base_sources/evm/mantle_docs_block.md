@@ -31,7 +31,7 @@ The `mantle.transactions` table contains detailed information about transactions
 - Smart contract interaction: data
 - Transaction type and access list
 - Chain identification: chain_id
-- L1 related data: l1_gas_used, l1_gas_price, l1_fee, l1_fee_scalar, l1_block_number, l1_timestamp, l1_tx_origin
+- L1 related data: l1_gas_used, l1_gas_price, l1_fee, l1_fee_uint256, l1_fee_scalar, l1_block_number, l1_timestamp, l1_tx_origin
 
 This table is used for analyzing:
 - Transaction patterns and volume

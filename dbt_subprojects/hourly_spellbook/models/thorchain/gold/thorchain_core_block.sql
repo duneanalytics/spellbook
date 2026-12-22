@@ -9,11 +9,10 @@
     unique_key = ['block_month', 'dim_block_id'],
     partition_by = ['block_month'],
     incremental_predicates = [incremental_predicate('DBT_INTERNAL_DEST.block_time')],
-    tags = ['thorchain', 'core', 'blocks'],
+    tags = ['prod_exclude', 'thorchain', 'core', 'blocks'],
     post_hook='{{ expose_spells(\'["thorchain"]\',
                                   "project",
-                                  "thorchain",
-                                  \'["jeff-dude"]\') }}'
+                                  "thorchain") }}'
 ) }}
 
 WITH base AS (

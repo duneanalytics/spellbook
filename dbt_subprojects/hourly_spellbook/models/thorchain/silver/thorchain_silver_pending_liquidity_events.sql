@@ -7,7 +7,7 @@
     merge_skip_unchanged = false,
     unique_key = ['block_month', 'event_id'],
     partition_by = ['block_month'],
-    tags = ['thorchain', 'liquidity', 'pending']
+    tags = ['prod_exclude', 'thorchain', 'liquidity', 'pending']
 ) }}
 
 with base as (

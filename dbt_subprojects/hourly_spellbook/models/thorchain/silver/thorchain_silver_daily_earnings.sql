@@ -7,7 +7,7 @@
   partition_by = ['day'],
   unique_key = 'day',
   incremental_predicates = [incremental_predicate('DBT_INTERNAL_DEST.day')],
-  tags = ['thorchain', 'daily', 'earnings']
+  tags = ['prod_exclude', 'thorchain', 'daily', 'earnings']
 ) }}
 
 WITH max_daily_block AS (

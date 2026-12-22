@@ -2,9 +2,10 @@
   config(
     schema = 'eas_nova',
     alias = 'attestations',
-    materialized = 'table',
-    tags = ['static'],
+    materialized = 'incremental',
     file_format = 'delta',
+    incremental_strategy = 'merge',
+    unique_key = ['schema_uid', 'attestation_uid']
   )
 }}
 

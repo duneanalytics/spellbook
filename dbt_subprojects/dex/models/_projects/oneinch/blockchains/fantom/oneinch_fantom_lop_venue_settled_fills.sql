@@ -6,9 +6,11 @@
         schema = 'oneinch_' + blockchain.name,
         alias = 'lop_venue_settled_fills',
         partition_by = ['block_month'],
-        materialized = 'table',
-        tags = ['static'],
+        materialized = 'incremental',
         file_format = 'delta',
+        incremental_strategy = 'merge',
+        incremental_predicates = [incremental_predicate('DBT_INTERNAL_DEST.block_time')],
+        unique_key = ['block_month', 'block_date', 'execution_id'],
     )
 -}}
 

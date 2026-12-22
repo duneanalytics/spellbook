@@ -2,9 +2,12 @@
     schema = 'dex_sophon'
     , alias = 'trades'
     , partition_by = ['block_month']
-    , materialized = 'table'
-    , tags = ['static']
+    , materialized = 'incremental'
     , file_format = 'delta'
+    , incremental_strategy = 'merge'
+    , unique_key = ['blockchain', 'project', 'version', 'tx_hash', 'evt_index', 'block_month']
+    , incremental_predicates = [incremental_predicate('DBT_INTERNAL_DEST.block_time')]
+    , merge_skip_unchanged = true
     )
 }}
 

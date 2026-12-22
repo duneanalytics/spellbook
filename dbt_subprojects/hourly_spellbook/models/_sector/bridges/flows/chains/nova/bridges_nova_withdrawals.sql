@@ -3,10 +3,12 @@
 {{ config(
     schema = 'bridges_' + blockchain
     , alias = 'withdrawals'
-    , materialized = 'table'
-    , tags = ['static']
+    , materialized = 'incremental'
     , file_format = 'delta'
     , partition_by = ['block_month']
+    , incremental_strategy='merge'
+    , unique_key = ['tx_hash', 'evt_index', 'bridge_transfer_id']
+    , incremental_predicates = [incremental_predicate('DBT_INTERNAL_DEST.block_time')]
     )
 }}
 

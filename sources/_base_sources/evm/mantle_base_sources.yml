@@ -64,7 +64,9 @@ sources:
           - name: l1_block_number
             description: "For L2s: The block number on the L1 chain (e.g., Ethereum) where this L2 transaction's batch data was included"
           - name: l1_fee
-            description: "For L2s: Estimated or actual fee paid on L1 for data submission related to this L2 transaction"
+            description: "For L2s: Estimated or actual fee paid on L1 for data submission related to this L2 transaction. NULL when the fee exceeds the bigint range; use l1_fee_uint256 for the exact value"
+          - name: l1_fee_uint256
+            description: "Exact L1 fee in MNT wei as uint256. Same value as l1_fee, but never truncated: use it for fees above the bigint range"
           - name: l1_fee_scalar
             description: "For L2s: Scalar value applied to L1 gas price/costs for L2 fee calculation"
           - name: l1_gas_price

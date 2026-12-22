@@ -3,9 +3,10 @@
 
     alias='automation_reward_daily',
     partition_by = ['date_month'],
-    materialized = 'table',
-    tags = ['static'],
+    materialized = 'incremental',
     file_format = 'delta',
+    incremental_strategy = 'merge',
+    unique_key = ['date_start', 'keeper_address']
   )
 }}
 
