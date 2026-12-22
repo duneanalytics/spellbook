@@ -841,3 +841,28 @@ models:
       - check_dex_base_trades_seed:
           arguments:
             seed_file: ref('textile_bnb_base_trades_seed')
+
+  - name: openlimitorder_bnb_base_trades
+    meta:
+      blockchain: bnb
+      sector: dex
+      project: openlimitorder
+    config:
+      tags: ['bnb', 'dex', 'trades', 'openlimitorder']
+    description: "OpenLimitOrder (OLO) bnb base trades: one row per Take event of the OloBook order book, read from raw logs, tokens from the market's MarketListed event"
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - tx_hash
+              - evt_index
+      - check_dex_base_trades_seed:
+          arguments:
+            seed_file: ref('openlimitorder_bnb_base_trades_seed')
+    columns:
+      - name: tx_hash
+        data_tests:
+          - not_null
+      - name: evt_index
+        data_tests:
+          - not_null
