@@ -29,7 +29,7 @@ parsed_boc AS (
     {% if is_incremental() %}
         AND {{ incremental_predicate('M.block_date') }}
     {% endif %}
-    AND bitwise_right_shift(opcode, 24) IN (1, 22) -- supply_success or V9 supply_withdraw_success
+    AND bitwise_right_shift(opcode, 24) IN (1, 22) -- supply_success or supply_withdraw_success
 ), parse_output as (
 select CASE WHEN log_type = 1 THEN {{ ton_from_boc('body_boc', [
     ton_begin_parse(),
@@ -48,8 +48,8 @@ select CASE WHEN log_type = 1 THEN {{ ton_from_boc('body_boc', [
     ton_load_uint(64, 'b_rate')
     ]) }} END as result, * from parsed_boc WHERE log_type = 1
 ), parse_output_supply_withdraw AS (
--- The combined V9 log adds a recipient address. Its first root reference is
--- supply asset data; the second is withdrawal data. Read them independently.
+-- In both deployed 0x16 formats the 12-byte BOC header precedes the root descriptor.
+-- Three refs means an empty cell precedes the supply and withdrawal cells.
 select CASE WHEN log_type = 22 THEN {{ ton_from_boc('body_boc', [
     ton_begin_parse(),
     ton_load_uint(8, 'opcode'),
@@ -57,6 +57,7 @@ select CASE WHEN log_type = 22 THEN {{ ton_from_boc('body_boc', [
     ton_load_address('sender_address'),
     ton_load_address('recipient_address'),
     ton_load_uint(32, '_current_time'),
+    ton_skip_refs('CASE WHEN varbinary_substring(body_boc, 13, 1) = 0x03 THEN 1 ELSE 0 END'),
     ton_load_ref(),
     ton_begin_parse(),
     ton_load_uint(256, 'asset_id'),

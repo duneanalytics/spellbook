@@ -43,7 +43,7 @@ models:
       - name: asset_id
         description: "asset id"
       - name: withdraw_amount_current
-        description: "Withdrawal amount, including the withdrawal leg of V9 combined supply/withdraw logs."
+        description: "Withdrawal amount, including nonzero withdrawal legs of combined supply/withdraw logs."
       - name: user_new_principal
         description: "user new principal value"
       - name: new_total_supply
@@ -94,7 +94,7 @@ models:
       - name: asset_id
         description: "asset id"
       - name: amount_supplied
-        description: "Amount supplied, including nonzero supply legs of V9 combined supply/withdraw logs."
+        description: "Amount supplied, including nonzero supply legs of combined supply/withdraw logs."
       - name: user_new_principal
         description: "user new principal value"
       - name: new_total_supply

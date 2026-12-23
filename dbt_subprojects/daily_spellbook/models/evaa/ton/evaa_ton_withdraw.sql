@@ -14,8 +14,8 @@
  }}
 
 
--- Legacy log::withdraw_success (0x02) and V9 log::supply_withdraw_success (0x16).
--- V9 keeps withdrawal asset data in the second root reference, as V4 does.
+-- Withdrawal is the last reference. Early 0x16 logs have an empty reference before both assets.
+-- https://github.com/evaafi/contracts/blob/393b4c38/contracts/core/master-supply-withdrawal.fc#L718-L747
 -- https://github.com/duneanalytics/spellbook/pull/8824
 -- https://github.com/evaafi/contracts/blob/d5a6bf889f8bbfa8bcc82671c17e65a3b2b360cd/contracts/core/master-withdrawal.fc#L187-L203
 
@@ -58,7 +58,7 @@ select CASE WHEN log_type IN (2, 22) AND NOT is_pre_v4 THEN {{ ton_from_boc('bod
     ton_load_address('sender_address'),
     ton_load_address('recipient_address'),
     ton_load_uint(32, '_current_time'),
-    ton_skip_refs(1),
+    ton_skip_refs('CASE WHEN log_type = 22 AND varbinary_substring(body_boc, 13, 1) = 0x03 THEN 2 ELSE 1 END'),
     ton_load_ref(),
     ton_begin_parse(),
     ton_load_uint(256, 'asset_id'),
