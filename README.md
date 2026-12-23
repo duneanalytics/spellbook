@@ -91,6 +91,7 @@ A chain is deprecated when its ingestion is turned off: the harvester is disable
 
   A model that lists per-chain `ref()`s or chain names inline deletes the deprecated entries, because a `ref()` creates a dependency even when a loop skips it. A model that reads an all-chain source adds `where blockchain not in (...)` built from the same list.
 - **Label stores and input registries** that per-chain models read keep the chain, so the frozen tables can still rebuild.
+- **Incremental models that combine several chains in one row**, such as `addresses_info`, also keep the chain. They recompute whole rows for active keys, so dropping a chain would remove its history from some rows and not from others.
 
 To deprecate a chain, add it to `deprecated_evm_chains()` and freeze its per-chain models.
 
