@@ -55,7 +55,7 @@ WITH native_mints AS
             tx_to,
             evt_index
         FROM {{ native_mint }} as n
-        {% if is_incremental() %}
+        {% if is_incremental() or target.name == 'ci' %}
         WHERE n.block_time >= date_trunc('day', now() - interval '7' Day)
         {% endif %}
         {% if not loop.last %}

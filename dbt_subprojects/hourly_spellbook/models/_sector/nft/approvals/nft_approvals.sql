@@ -45,7 +45,7 @@ FROM (
         , tx_hash
         , evt_index
     FROM {{ nft_model }}
-    {% if is_incremental() %}
+    {% if is_incremental() or target.name == 'ci' %}
     WHERE block_time >= date_trunc('day', now() - interval '7' day)
     {% endif %}
     {% if not loop.last %}

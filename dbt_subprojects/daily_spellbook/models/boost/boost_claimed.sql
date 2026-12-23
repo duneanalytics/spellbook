@@ -25,7 +25,7 @@ with quest_claimed_data as (
     {% for model in boost_claimed_models %}
     select *
     from {{ model }}
-    {% if is_incremental() %}
+    {% if is_incremental() or target.name == 'ci' %}
     where
         {{ incremental_predicate('block_time') }}
     {% endif %}
@@ -58,7 +58,7 @@ quest_claims_enriched as (
     left join {{ ref("boost_deployed") }} b
     on c.boost_address = b.boost_address
     where block_time > date '2023-11-12'
-    {% if is_incremental() %}
+    {% if is_incremental() or target.name == 'ci' %}
     and
         {{ incremental_predicate('block_time') }}
     {% endif %}
@@ -81,7 +81,7 @@ unified_claims as (
         action_network,
         creator_address
     from {{ ref("boost_claimed_legacy") }} 
-    {% if is_incremental() %}
+    {% if is_incremental() or target.name == 'ci' %}
     where
         {{ incremental_predicate('block_time') }}
     {% endif %}
@@ -132,7 +132,7 @@ left join {{ source('prices','usd') }} p
 on date_trunc('hour', block_time) = p.minute
     and p.blockchain = reward_network
     and reward_token_address = p.contract_address
-    {% if is_incremental() %}
+    {% if is_incremental() or target.name == 'ci' %}
     and {{ incremental_predicate('p.minute') }}
     {% endif %}
 order by block_time desc

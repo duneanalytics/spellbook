@@ -59,7 +59,7 @@ SELECT * FROM  (
         tx_to,
         tx_data_marker
     FROM {{ nft_model }}
-    {% if is_incremental() %}
+    {% if is_incremental() or target.name == 'ci' %}
     WHERE {{incremental_predicate('block_time')}}
     {% endif %}
     {% if not loop.last %}
