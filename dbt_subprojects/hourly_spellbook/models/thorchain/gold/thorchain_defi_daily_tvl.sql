@@ -9,11 +9,10 @@
     unique_key = ['day', 'fact_daily_tvl_id'],
     partition_by = ['day'],
     incremental_predicates = [incremental_predicate('DBT_INTERNAL_DEST.day')],
-    tags = ['thorchain', 'defi', 'daily_tvl', 'fact'],
+    tags = ['prod_exclude', 'thorchain', 'defi', 'daily_tvl', 'fact'],
     post_hook='{{ expose_spells(\'["thorchain"]\',
                                   "project",
-                                  "thorchain",
-                                  \'["jeff-dude"]\') }}'
+                                  "thorchain") }}'
 ) }}
 
 WITH base AS (

@@ -21,6 +21,7 @@
     , ref('swapr_gnosis_base_trades')
     , ref('uniswap_v3_gnosis_base_trades')
     , ref('swapr_v3_gnosis_base_trades')
+    , ref('curve_gnosis_base_trades')
 ] %}
 
 {{ dex_base_trades_macro(

@@ -24,22 +24,21 @@ WITH native_token_prices as (
         ,txns.block_number
         ,txns.hash AS tx_hash
         ,txns."index" AS tx_index
-        ,txns."from" AS tx_from
+        ,coalesce(txns.payer, txns."from") AS tx_from
         ,txns.to AS tx_to
         ,cast(gas_price as uint256) as gas_price
         ,txns.gas_used as gas_used
         ,cast(coalesce(l1_fee,0) as uint256) +cast(gas_price as uint256) * cast(txns.gas_used as uint256) as tx_fee_raw
-        ,map_concat(
-            map()
-            ,map(array['l1_fee'], array[cast(coalesce(l1_fee,0) as uint256)])
-            ,case when txns.priority_fee_per_gas is null or txns.priority_fee_per_gas < 0
-                then map(array['base_fee'], array[(cast(gas_price as uint256) * cast(txns.gas_used as uint256))])
-                else map(array['base_fee','priority_fee'],
-                         array[(cast(base_fee_per_gas as uint256) * cast(txns.gas_used as uint256))
-                                ,(cast(priority_fee_per_gas as uint256) * cast(txns.gas_used as uint256))]
-                         )
-                end
-        ) as tx_fee_breakdown_raw
+        -- fee breakdown parts, null-filled once; the final select builds each breakdown map from them
+        ,(txns.priority_fee_per_gas is null or txns.priority_fee_per_gas < 0) as is_legacy_fee
+        ,cast(coalesce(l1_fee,0) as uint256) as l1_fee_raw
+        ,coalesce(case when txns.priority_fee_per_gas is null or txns.priority_fee_per_gas < 0
+                then cast(gas_price as uint256) * cast(txns.gas_used as uint256)
+                else cast(base_fee_per_gas as uint256) * cast(txns.gas_used as uint256)
+                end, 0) as base_fee_raw
+        ,case when not (txns.priority_fee_per_gas is null or txns.priority_fee_per_gas < 0)
+                then coalesce(cast(priority_fee_per_gas as uint256) * cast(txns.gas_used as uint256), 0)
+                end as priority_fee_raw
         ,blocks.miner AS block_proposer
         ,txns.max_fee_per_gas
         ,txns.priority_fee_per_gas
@@ -93,12 +92,19 @@ SELECT
     ,coalesce(b.tx_fee_raw, 0) as tx_fee_raw
     ,coalesce(b.tx_fee_raw, 0) / pow(10,p.decimals) as tx_fee
     ,coalesce(b.tx_fee_raw, 0) / pow(10,p.decimals) * p.price as tx_fee_usd
-    ,transform_values(b.tx_fee_breakdown_raw,
-            (k,v) -> coalesce(v,0)) as tx_fee_breakdown_raw
-    ,transform_values(b.tx_fee_breakdown_raw,
-            (k,v) -> coalesce(v, 0) / pow(10,p.decimals) ) as tx_fee_breakdown
-    ,transform_values(b.tx_fee_breakdown_raw,
-            (k,v) -> coalesce(v, 0) / pow(10,p.decimals) * p.price) as tx_fee_breakdown_usd
+    -- key order matches the previous map_concat output: base_fee, priority_fee, l1_fee
+    ,case when b.is_legacy_fee
+        then map(array['base_fee','l1_fee'], array[b.base_fee_raw, b.l1_fee_raw])
+        else map(array['base_fee','priority_fee','l1_fee'], array[b.base_fee_raw, b.priority_fee_raw, b.l1_fee_raw])
+        end as tx_fee_breakdown_raw
+    ,case when b.is_legacy_fee
+        then map(array['base_fee','l1_fee'], array[b.base_fee_raw / pow(10,p.decimals), b.l1_fee_raw / pow(10,p.decimals)])
+        else map(array['base_fee','priority_fee','l1_fee'], array[b.base_fee_raw / pow(10,p.decimals), b.priority_fee_raw / pow(10,p.decimals), b.l1_fee_raw / pow(10,p.decimals)])
+        end as tx_fee_breakdown
+    ,case when b.is_legacy_fee
+        then map(array['base_fee','l1_fee'], array[b.base_fee_raw / pow(10,p.decimals) * p.price, b.l1_fee_raw / pow(10,p.decimals) * p.price])
+        else map(array['base_fee','priority_fee','l1_fee'], array[b.base_fee_raw / pow(10,p.decimals) * p.price, b.priority_fee_raw / pow(10,p.decimals) * p.price, b.l1_fee_raw / pow(10,p.decimals) * p.price])
+        end as tx_fee_breakdown_usd
     ,p.contract_address as tx_fee_currency
     ,b.block_proposer
     ,b.max_fee_per_gas

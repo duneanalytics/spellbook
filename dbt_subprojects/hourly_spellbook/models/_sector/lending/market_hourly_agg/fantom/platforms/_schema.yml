@@ -5,7 +5,6 @@ models:
     meta:
       blockchain: fantom
       sector: lending
-      contributors: tomfutago
     config:
       tags: ['lending', 'market', 'fantom']
     description: "Hourly aggregated lending market on Fantom"
@@ -69,9 +68,8 @@ models:
     meta:
       blockchain: fantom
       sector: lending
-      contributors: tomfutago
     config:
-      tags: ['lending', 'market', 'fantom']
+      tags: ['lending', 'market', 'fantom', 'static']
     description: "Hourly aggregated Aave v3 market on Fantom"
     data_tests:
       - dbt_utils.unique_combination_of_columns:

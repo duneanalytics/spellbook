@@ -4,7 +4,7 @@
     materialized = 'table',
     file_format = 'delta',
     partition_by = ['day'],
-    tags = ['thorchain', 'total_value_locked', 'silver']
+    tags = ['prod_exclude', 'thorchain', 'total_value_locked', 'silver']
 ) }}
 
 WITH bond_type_day AS (

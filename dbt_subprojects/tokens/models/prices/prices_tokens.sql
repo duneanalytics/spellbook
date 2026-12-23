@@ -27,6 +27,7 @@
     ,ref('prices_corn_tokens')
     ,ref('prices_cronos_tokens')
     ,ref('prices_degen_tokens')
+    ,ref('prices_elysium_tokens')
     ,ref('prices_ethereum_tokens')
     ,ref('prices_fantom_tokens')
     ,ref('prices_flare_tokens')

@@ -7,7 +7,7 @@
     unique_key = ['day', '_unique_key'],
     partition_by = ['day'],
     incremental_predicates = [incremental_predicate('DBT_INTERNAL_DEST.day')],
-    tags = ['thorchain', 'transfers', 'silver']
+    tags = ['prod_exclude', 'thorchain', 'transfers', 'silver']
 ) }}
 
 WITH block_prices AS (

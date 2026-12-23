@@ -5,9 +5,8 @@ models:
     meta:
       blockchain: sophon
       sector: gas
-      contributors: 0xRob, soispoke
     config:
-      tags: ['sophon', 'gas', 'fees']
+      tags: ['sophon', 'gas', 'fees', 'static']
     description: >
         Gas Fees on Ethereum
     data_tests:

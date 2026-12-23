@@ -6,9 +6,8 @@ models:
      blockchain: nova
      sector: nft
      project: king_of_destiny
-     contributors: ['0xRob' ]
    config:
-     tags: [ 'nova', 'nft', 'trades', 'king_of_destiny' ]
+     tags: [ 'nova', 'nft', 'trades', 'king_of_destiny', 'static' ]
    description: "king_of_destiny base trades"
    data_tests:
      - check_columns_nft_base_trades
@@ -20,7 +19,6 @@ models:
    meta:
      blockchain: nova
      project: opensea
-     contributors: sohwak, 0xRob
    config:
      tags: [ 'opensea','base_trades','seaport' ]
    description: >
@@ -38,9 +36,8 @@ models:
    meta:
      blockchain: nova
      project: opensea
-     contributors: sohwak, 0xRob
    config:
-     tags: [ 'opensea','base_trades','seaport' ]
+     tags: [ 'opensea','base_trades','seaport', 'static' ]
    description: >
      Opensea base trades from seaport (v4)
    data_tests:

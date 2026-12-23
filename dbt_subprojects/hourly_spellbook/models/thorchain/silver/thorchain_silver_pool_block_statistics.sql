@@ -4,7 +4,7 @@
     materialized = 'table',
     file_format = 'delta',
     partition_by = ['day'],
-    tags = ['thorchain', 'pool_statistics', 'silver']
+    tags = ['prod_exclude', 'thorchain', 'pool_statistics', 'silver']
 ) }}
 
 WITH pool_depth AS (

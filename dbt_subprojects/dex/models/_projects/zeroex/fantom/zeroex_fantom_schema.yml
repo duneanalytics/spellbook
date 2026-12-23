@@ -5,7 +5,6 @@ models:
     meta:
       blockchain: fantom
       project: zeroex
-      contributors: rantum, danning.sui, bakabhai993
     config:
       tags: [fantom','0x','dex_aggregator','dex','aggregator']
     description: >
@@ -98,9 +97,8 @@ models:
     meta:
       blockchain: fantom
       project: zeroex
-      contributors: rantum, danning.sui, bakabhai993
     config:
-      tags: ['fantom','0x','dex_aggregator','dex','aggregator']
+      tags: ['fantom','0x','dex_aggregator','dex','aggregator', 'static']
     description: >
         0x API erc20 swaps raw fills (deduped) on fantom
     data_tests:
@@ -160,7 +158,6 @@ models:
     meta:
       blockchain: fantom
       project: zeroex
-      contributors: hosuke
     config:
       tags: ['fantom', '0x', 'settler']
     description: >

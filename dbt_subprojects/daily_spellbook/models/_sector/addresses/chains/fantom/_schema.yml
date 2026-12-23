@@ -1,0 +1,6 @@
+version: 2
+
+models:
+  - name: addresses_fantom_stg_executed_txs
+    config:
+      tags: ['static']

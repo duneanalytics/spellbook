@@ -5,9 +5,8 @@ models:
     meta:
       blockchain: superseed
       sector: gas
-      contributors: krishhh
     config:
-      tags: ['superseed', 'gas', 'fees']
+      tags: ['superseed', 'gas', 'fees', 'static']
     description: >
         Gas Fees on superseed
     data_tests:

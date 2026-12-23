@@ -9,8 +9,7 @@
        , filtering_columns = ['block_date'],
     post_hook='{{ expose_spells(\'["ton"]\',
                                    "project",
-                                   "evaa",
-                                   \'["pshuvalov"]\') }}'
+                                   "evaa") }}'
    )
  }}
 

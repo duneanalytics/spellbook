@@ -30,6 +30,7 @@ FROM (VALUES
     , ('bancor', 'Bancor', 'Direct', 'Bancor')
     , ('ellipsis_finance', 'Ellipsis', 'Direct', 'Ellipsisfi')
     , ('lista_smartswap', 'Lista SmartSwap', 'Direct', 'lista_dao')
+    , ('lista', 'Lista', 'Direct', 'lista_dao')
     , ('babyswap', 'BabySwap', 'Direct', 'babyswap_bsc')
     , ('apeswap', 'ApeSwap', 'Direct', 'ape_swap')
     , ('shibaswap', 'ShibaSwap', 'Direct', 'ShibaSwapDEX')
@@ -271,4 +272,5 @@ FROM (VALUES
     , ('ferro', 'Ferro', 'Direct', 'FerroProtocol')
     , ('agra', 'Agra', 'Direct', 'agra_gg')
     , ('metric', 'Metric', 'Direct', 'metricxyz')
+    , ('textile', 'Textile FX', 'Direct', cast(null as varchar))
 ) AS temp_table (project, name, marketplace_type, x_username)

@@ -5,7 +5,6 @@ models:
     meta:
       blockchain: fantom
       project: chainlink
-      contributors: ["msilb7", "0xroll", "linkpool_ryan", "linkpool_jon"]
     config:
       tags: ["fantom", "chainlink", "oracle"]
     description: >
@@ -52,9 +51,8 @@ models:
     meta:
       blockchain: fantom
       project: chainlink
-      contributors: ["msilb7", "0xroll", "linkpool_ryan"]
     config:
-      tags: ["fantom", "chainlink", "oracle"]
+      tags: ["fantom", "chainlink", "oracle", 'static']
     description: >
       Table pulling price updates for known Chainlink oracle addresses, truncated to hourly average price for easier joining with other on-chain tables.
     data_tests:
@@ -84,7 +82,6 @@ models:
     meta:
       blockchain: fantom
       project: chainlink
-      contributors: ["msilb7", "0xroll", "linkpool_ryan", "linkpool_jon"]
     config:
       tags: ["fantom", "chainlink", "oracle"]
     description: >
@@ -108,7 +105,6 @@ models:
     meta:
       blockchain: fantom
       sector: chainlink
-      contributors: linkpool_ryan
     config:
       tags: ["chainlink", "ocr", "gas", "transmission", "logs", "fantom"]
     description: >
@@ -160,7 +156,6 @@ models:
     meta:
       blockchain: fantom
       sector: chainlink
-      contributors: linkpool_ryan
     config:
       tags: ["chainlink", "ocr", "fulfilled", "transactions", "fantom"]
     description: >
@@ -195,7 +190,6 @@ models:
     meta:
       blockchain: fantom
       sector: chainlink
-      contributors: linkpool_ryan
     config:
       tags: ["chainlink", "ocr", "reverted", "transactions", "fantom"]
     description: >
@@ -222,9 +216,8 @@ models:
     meta:
       blockchain: fantom
       sector: chainlink
-      contributors: linkpool_ryan
     config:
-      tags: ["chainlink", "ocr", "gas", "daily", "fantom"]
+      tags: ["chainlink", "ocr", "gas", "daily", "fantom", 'static']
     description: >
       Chainlink OCR Gas Daily
     data_tests:
@@ -267,9 +260,8 @@ models:
     meta:
       blockchain: fantom
       sector: chainlink
-      contributors: linkpool_ryan
     config:
-      tags: ["chainlink", "ocr", "request", "daily", "fantom"]
+      tags: ["chainlink", "ocr", "request", "daily", "fantom", 'static']
     description: >
       Chainlink OCR Request Daily
     data_tests:
@@ -299,7 +291,6 @@ models:
     meta:
       blockchain: fantom
       sector: chainlink
-      contributors: linkpool_ryan
     config:
       tags: ["chainlink", "ocr", "reward", "transmission", "logs", "fantom"]
     description: >
@@ -335,7 +326,6 @@ models:
     meta:
       blockchain: fantom
       sector: chainlink
-      contributors: linkpool_ryan
     config:
       tags: ["chainlink", "ocr", "reward", "evt", "transfer", "fantom"]
     description: >
@@ -357,7 +347,6 @@ models:
     meta:
       blockchain: fantom
       sector: chainlink
-      contributors: linkpool_ryan
     config:
       tags: ["chainlink", "ocr", "reward", "evt", "transfer", "daily", "fantom"]
     description: >
@@ -381,9 +370,8 @@ models:
     meta:
       blockchain: fantom
       sector: chainlink
-      contributors: linkpool_ryan
     config:
-      tags: ["chainlink", "ocr", "reward", "daily", "fantom"]
+      tags: ["chainlink", "ocr", "reward", "daily", "fantom", 'static']
     description: >
       Chainlink OCR Reward Daily
     data_tests:
@@ -406,9 +394,8 @@ models:
     meta:
       blockchain: fantom
       sector: chainlink
-      contributors: linkpool_jon
     config:
-      tags: ["chainlink", "fm", "gas", "daily", "fantom"]
+      tags: ["chainlink", "fm", "gas", "daily", "fantom", 'static']
     description: >
       Chainlink FM Gas Daily
     data_tests:
@@ -435,7 +422,6 @@ models:
     meta:
       blockchain: fantom
       sector: chainlink
-      contributors: linkpool_jon
     config:
       tags: ["chainlink", "fm", "gas", "submission", "logs", "fantom"]
     description: >
@@ -467,7 +453,6 @@ models:
     meta:
       blockchain: fantom
       sector: chainlink
-      contributors: linkpool_jon
     config:
       tags: ["chainlink", "fm", "fulfilled", "transactions", "fantom"]
     description: >
@@ -494,9 +479,8 @@ models:
     meta:
       blockchain: fantom
       sector: chainlink
-      contributors: linkpool_jon
     config:
-      tags: ["chainlink", "fm", "request", "daily", "fantom"]
+      tags: ["chainlink", "fm", "request", "daily", "fantom", 'static']
     description: >
       Chainlink FM Request Daily
     data_tests:
@@ -520,7 +504,6 @@ models:
     meta:
       blockchain: fantom
       sector: chainlink
-      contributors: linkpool_jon
     config:
       tags: ["chainlink", "fm", "reverted", "transactions", "fantom"]
     description: >
@@ -547,9 +530,8 @@ models:
     meta:
       blockchain: fantom
       sector: chainlink
-      contributors: linkpool_jon
     config:
-      tags: ["chainlink", "fm", "reward", "daily", "fantom"]
+      tags: ["chainlink", "fm", "reward", "daily", "fantom", 'static']
     description: >
       Chainlink FM Reward Daily
     data_tests:
@@ -572,7 +554,6 @@ models:
     meta:
       blockchain: fantom
       sector: chainlink
-      contributors: linkpool_jon
     config:
       tags: ["chainlink", "fm", "reward", "evt", "transfer", "fantom"]
     description: >
@@ -588,7 +569,6 @@ models:
     meta:
       blockchain: fantom
       sector: chainlink
-      contributors: linkpool_jon
     config:
       tags: ["chainlink", "fm", "reward", "evt", "transfer", "daily", "fantom"]
     description: >
@@ -613,7 +593,6 @@ models:
       blockchain: "fantom"
       sector: oracle
       project: chainlink
-      contributors: "linkpool_jon"
     config:
       tags: ["chainlink", "automation", "fulfilled", "transactions", "fantom"]
     description: >
@@ -641,9 +620,8 @@ models:
       blockchain: "fantom"
       sector: oracle
       project: chainlink
-      contributors: "linkpool_jon"
     config:
-      tags: ["chainlink", "automation", "gas", "daily", "fantom"]
+      tags: ["chainlink", "automation", "gas", "daily", "fantom", 'static']
     description: >
       Chainlink Automation Gas Daily
     data_tests:
@@ -671,7 +649,6 @@ models:
       blockchain: "fantom"
       sector: oracle
       project: chainlink
-      contributors: "linkpool_jon"
     config:
       tags: ["chainlink", "automation", "upkeep", "performed", "logs", "fantom"]
     description: >
@@ -707,9 +684,8 @@ models:
       blockchain: "fantom"
       sector: oracle
       project: chainlink
-      contributors: "linkpool_jon"
     config:
-      tags: ["chainlink", "automation", "request", "daily", "fantom"]
+      tags: ["chainlink", "automation", "request", "daily", "fantom", 'static']
     description: >
       Chainlink Automation Request Daily
     data_tests:
@@ -734,7 +710,6 @@ models:
       blockchain: "fantom"
       sector: oracle
       project: chainlink
-      contributors: "linkpool_jon"
     config:
       tags: ["chainlink", "automation", "reverted", "transactions", "fantom"]
     description: >
@@ -762,9 +737,8 @@ models:
       blockchain: "fantom"
       sector: oracle
       project: chainlink
-      contributors: "linkpool_jon"
     config:
-      tags: ["chainlink", "automation", "reward", "daily", "fantom"]
+      tags: ["chainlink", "automation", "reward", "daily", "fantom", 'static']
     description: >
       Chainlink Automation Reward Daily
     data_tests:
@@ -790,7 +764,6 @@ models:
       blockchain: "fantom"
       sector: oracle
       project: chainlink
-      contributors: "linkpool_jon"
     config:
       tags: ["chainlink", "automation", "performed", "fantom"]
     description: >
@@ -807,9 +780,8 @@ models:
       blockchain: "fantom"
       sector: oracle
       project: chainlink
-      contributors: "linkpool_jon"
     config:
-      tags: ["chainlink", "automation", "performed", "daily", "fantom"]
+      tags: ["chainlink", "automation", "performed", "daily", "fantom", 'static']
     description: >
       Chainlink Automation Performed Daily
     data_tests:
@@ -831,7 +803,6 @@ models:
     meta:
       blockchain: "fantom"
       project: chainlink
-      contributors: ["linkpool_jon"]
     config:
       tags: ["chainlink", "vrf", "fulfilled", "transactions", "fantom"]
     description: >
@@ -858,9 +829,8 @@ models:
     meta:
       blockchain: "fantom"
       project: chainlink
-      contributors: ["linkpool_jon"]
     config:
-      tags: ["chainlink", "vrf", "gas", "daily", "fantom"]
+      tags: ["chainlink", "vrf", "gas", "daily", "fantom", 'static']
     description: >
       Chainlink VRF Gas Daily
     data_tests:
@@ -886,7 +856,6 @@ models:
     meta:
       blockchain: "fantom"
       project: chainlink
-      contributors: ["linkpool_jon"]
     config:
       tags: ["chainlink", "vrf", "v1", "random", "fulfilled", "logs", "fantom"]
     description: >
@@ -919,7 +888,6 @@ models:
     meta:
       blockchain: "fantom"
       project: chainlink
-      contributors: ["linkpool_jon"]
     config:
       tags: ["chainlink", "vrf", "v1", "random", "request", "logs", "fantom"]
     description: >
@@ -955,7 +923,6 @@ models:
     meta:
       blockchain: "fantom"
       project: chainlink
-      contributors: ["linkpool_jon"]
     config:
       tags: ["chainlink", "vrf", "v2", "random", "fulfilled", "logs", "fantom"]
     description: >
@@ -988,9 +955,8 @@ models:
     meta:
       blockchain: "fantom"
       project: chainlink
-      contributors: ["linkpool_jon"]
     config:
-      tags: ["chainlink", "vrf", "request", "daily", "fantom"]
+      tags: ["chainlink", "vrf", "request", "daily", "fantom", 'static']
     description: >
       Chainlink VRF Request Daily
     data_tests:
@@ -1013,7 +979,6 @@ models:
     meta:
       blockchain: "fantom"
       project: chainlink
-      contributors: ["linkpool_jon"]
     config:
       tags: ["chainlink", "vrf", "reverted", "transactions", "fantom"]
     description: >
@@ -1040,9 +1005,8 @@ models:
     meta:
       blockchain: "fantom"
       project: chainlink
-      contributors: ["linkpool_jon"]
     config:
-      tags: ["chainlink", "vrf", "reward", "daily", "fantom"]
+      tags: ["chainlink", "vrf", "reward", "daily", "fantom", 'static']
     description: >
       Chainlink VRF Reward Daily
     data_tests:
@@ -1066,7 +1030,6 @@ models:
     meta:
       blockchain: "fantom"
       project: chainlink
-      contributors: ["linkpool_jon"]
     config:
       tags: ["chainlink", "vrf", "request", "fulfilled", "fantom"]
     description: >
@@ -1081,7 +1044,6 @@ models:
     meta:
       blockchain: "fantom"
       project: chainlink
-      contributors: ["linkpool_jon"]
     config:
       tags: ["chainlink", "vrf", "request", "fulfilled", "daily", "fantom"]
     description: >

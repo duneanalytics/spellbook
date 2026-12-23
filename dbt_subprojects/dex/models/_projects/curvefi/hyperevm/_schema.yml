@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: curve_hyperevm_pools
+    meta:
+      blockchain: hyperevm
+      sector: dex
+      project: curve
+    config:
+      tags: ['hyperevm', 'dex', 'curve', 'pools']
+    description: "Coin index registry for Curve pools on hyperevm, resolved from the ERC-20 and native transfers in each swap"
+    columns:
+      - name: pool
+        description: "Curve pool address"
+        data_tests:
+          - not_null
+      - name: coin_type
+        description: "'coin' for TokenExchange ids, 'underlying' for TokenExchangeUnderlying ids on metapools"
+        data_tests:
+          - not_null
+      - name: coin_index
+        description: "Zero-based index of the coin in the pool, as used by sold_id and bought_id"
+        data_tests:
+          - not_null
+      - name: token
+        description: "Token address at that index; 0xeeee... for the native coin"
+      - name: version
+        description: "'cryptoswap' when the pool emits cryptoswap-only liquidity or fee events, else 'stableswap'"
+      - name: first_seen_time
+        description: "Block time of the first swap that resolved the token"
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - pool
+              - coin_type
+              - coin_index

@@ -7,7 +7,7 @@
     unique_key = ['block_date', '_unique_key'],
     partition_by = ['block_date'],
     incremental_predicates = [incremental_predicate('DBT_INTERNAL_DEST.block_timestamp')],
-    tags = ['thorchain', 'prices']
+    tags = ['prod_exclude', 'thorchain', 'prices']
 ) }}
 
 -- block level prices by pool
