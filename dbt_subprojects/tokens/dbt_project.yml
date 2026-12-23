@@ -124,3 +124,9 @@ models:
       +schema: the_granary
       optimism:
         +schema: the_granary_optimism
+    aptos:
+      aptos_fungible_asset_metadata: &in_curated_data {+tags: ['prod_exclude']}  # curated-data writes these tables
+      aptos_fungible_asset_metadata_current: *in_curated_data
+      aptos_fungible_asset_migration: *in_curated_data
+      asset_activities: *in_curated_data
+      asset_balances: *in_curated_data
