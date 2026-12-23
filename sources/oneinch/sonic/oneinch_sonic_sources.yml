@@ -58,3 +58,5 @@ sources:
   - name: tokens_sonic
     tables:
       - name: transfers_from_traces
+      - name: transfers_from_traces_base
+      - name: transfers_from_traces_base_wrapper_deposits
