@@ -34,7 +34,7 @@ models:
     meta:
       sector: prices
     config:
-      tags: [ 'prices', 'usd', 'forward_fill' ]
+      tags: [ 'prices', 'usd', 'forward_fill', 'prod_exclude']
     description: "Forward-filled USD token prices over the last 24 hours. Symbols are not unique across tokens (for example, ETH); always identify a token by (blockchain, contract_address)."
     data_tests:
       - dbt_utils.unique_combination_of_columns:
@@ -70,7 +70,7 @@ models:
       sector: prices
       docs_slug: /curated/prices/prices_day
     config:
-      tags: ['prices', 'usd', 'daily']
+      tags: ['prices', 'usd', 'daily', 'prod_exclude']
     description: "Daily aggregated token prices across blockchains. Symbols are not unique across tokens (for example, ETH); always identify a token by (blockchain, contract_address)."
     data_tests:
       - dbt_utils.unique_combination_of_columns:
@@ -102,7 +102,13 @@ models:
       - name: price_close
         description: "daily closing USD price of a token"
 
+  - name: prices_usd_with_native
+    config:
+      tags: ['prod_exclude'] # curated-data writes this
+
   - name: prices_usd_native
+    config:
+      tags: ['prod_exclude'] # curated-data writes this
     description: "Native token prices in USD"
     columns:
       - name: blockchain
