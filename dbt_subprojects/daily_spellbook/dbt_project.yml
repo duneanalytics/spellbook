@@ -354,4 +354,8 @@ models:
     _projects:
       balancer:
         erc4626_tokens:
+          gnosis: {+tags: ['prod_exclude']}
+          hyperevm: {+tags: ['prod_exclude']}
+          monad: {+tags: ['prod_exclude']}
           plasma: {+tags: ['prod_exclude']}
+          sonic: {+tags: ['prod_exclude']}
