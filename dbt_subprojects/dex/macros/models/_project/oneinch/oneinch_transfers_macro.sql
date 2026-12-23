@@ -10,7 +10,8 @@
 {%- set same = '0x0000000000000000000000000000000000000000, 0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee' -%}
 {#- chains onboarded to the legacy tokens schema expose transfers_from_traces; newer chains (e.g. robinhood) expose base_transfers instead -#}
 {%- set transfers_from_traces = blockchain.get('transfers_from_traces', true) -%}
-{%- set transfers_table = 'transfers_from_traces' if transfers_from_traces else 'base_transfers' -%}
+{#- transfers_from_traces is a view that joins tokens and prices to these two tables; read them directly, as only raw transfer columns are needed here -#}
+{%- set transfers_tables = ['transfers_from_traces_base', 'transfers_from_traces_base_wrapper_deposits'] if transfers_from_traces else ['base_transfers'] -%}
 
 
 
@@ -96,7 +97,28 @@ calls as (
         ) as related -- transfers related to the call only, i.e. without transfers in nested calls
         {%- endif %}
     from calls
-    join {{ source('tokens_' + blockchain.name, transfers_table) }} using(block_month, block_date, block_number, tx_hash)
+    join (
+        {%- for transfers_table in transfers_tables %}
+        select
+            blockchain
+            , block_month
+            , block_date
+            , block_time
+            , block_number
+            , tx_hash
+            , trace_address
+            {%- if not transfers_from_traces %}
+            , evt_index
+            {%- endif %}
+            , token_standard
+            , contract_address
+            , amount_raw
+            , "from"
+            , "to"
+        from {{ source('tokens_' + blockchain.name, transfers_table) }}
+        {% if not loop.last -%} union all {%- endif %}
+        {%- endfor %}
+    ) using(block_month, block_date, block_number, tx_hash)
     {% if blockchain.atokens %}left join atokens using(contract_address){% endif %}
 )
 
