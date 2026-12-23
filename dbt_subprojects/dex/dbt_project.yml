@@ -73,6 +73,8 @@ models:
     +view_security: invoker
     # curated-data writes these tables. Spellbook keeps the models so that its other models can still ref() them.
     _projects:
+      aerodrome:
+        base: {+tags: ['prod_exclude']}
       balancer:
         labels:
           arbitrum: {+tags: ['prod_exclude']}
@@ -91,10 +93,13 @@ models:
           polygon: {+tags: ['prod_exclude']}
           zkevm: {+tags: ['prod_exclude']}
         pools:
+          base:
+            balancer_v2_base_pools_fees: {+tags: ['prod_exclude']}
           gnosis:
             balancer_v2_gnosis_pools_fees: {+tags: ['prod_exclude']}
           zkevm: {+tags: ['prod_exclude']}
       bebop:
+        base: {+tags: ['prod_exclude']}
         scroll: {+tags: ['prod_exclude']}
         zksync: {+tags: ['prod_exclude']}
       beethoven_x:
@@ -104,18 +109,22 @@ models:
       beraswap: {+tags: ['prod_exclude']}
       burrbear: {+tags: ['prod_exclude']}
       cow_protocol:
+        base: {+tags: ['prod_exclude']}
         gnosis: {+tags: ['prod_exclude']}
         ink: {+tags: ['prod_exclude']}
         linea: {+tags: ['prod_exclude']}
         plasma: {+tags: ['prod_exclude']}
         robinhood: {+tags: ['prod_exclude']}
       curvefi:
+        base: {+tags: ['prod_exclude']}
         celo: {+tags: ['prod_exclude']}
         fantom: {+tags: ['prod_exclude']}
         gnosis: {+tags: ['prod_exclude']}
         hyperevm: {+tags: ['prod_exclude']}
         monad: {+tags: ['prod_exclude']}
         robinhood: {+tags: ['prod_exclude']}
+      dodo:
+        base: {+tags: ['prod_exclude']}
       ekubo:
         robinhood: {+tags: ['prod_exclude']}
       elk_finance:
@@ -125,20 +134,33 @@ models:
       eulerswap:
         unichain:
           eulerswap_unichain_pool_creations: {+tags: ['prod_exclude']}
+      fluid:
+        base:
+          fluid_base_dex_fee_updates: {+tags: ['prod_exclude']}
+          fluid_base_dex_initializations: {+tags: ['prod_exclude']}
+          fluid_base_liquidity_events: {+tags: ['prod_exclude']}
+          fluid_base_pools: {+tags: ['prod_exclude']}
       honeyswap:
         gnosis: {+tags: ['prod_exclude']}
       jelly_swap:
         jelly_swap_sei_pools_fees: {+tags: ['prod_exclude']}
       kyberswap:
+        base: {+tags: ['prod_exclude']}
         robinhood: {+tags: ['prod_exclude']}
       levinswap:
         gnosis: {+tags: ['prod_exclude']}
       lifi:
         fantom: {+tags: ['prod_exclude']}
       mento: {+tags: ['prod_exclude']}
+      odos:
+        base: {+tags: ['prod_exclude']}
       openocean:
+        base: {+tags: ['prod_exclude']}
         fantom: {+tags: ['prod_exclude']}
+      pancakeswap:
+        base: {+tags: ['prod_exclude']}
       paraswap:
+        base: {+tags: ['prod_exclude']}
         fantom: {+tags: ['prod_exclude']}
         gnosis: {+tags: ['prod_exclude']}
         plasma: {+tags: ['prod_exclude']}
@@ -151,6 +173,7 @@ models:
         fantom: {+tags: ['prod_exclude']}
       sushiswap:
         apechain: {+tags: ['prod_exclude']}
+        base: {+tags: ['prod_exclude']}
         berachain: {+tags: ['prod_exclude']}
         blast: {+tags: ['prod_exclude']}
         boba: {+tags: ['prod_exclude']}
@@ -174,6 +197,15 @@ models:
         zksync: {+tags: ['prod_exclude']}
       uniswap:
         arc: {+tags: ['prod_exclude']}
+        base:
+          base_liquidity_events: {+tags: ['prod_exclude']}
+          pools: {+tags: ['prod_exclude']}
+          uniswap_base_base_liquidity_events: {+tags: ['prod_exclude']}
+          uniswap_base_pools: {+tags: ['prod_exclude']}
+          uniswap_v4_base_aggregator_base_trades: {+tags: ['prod_exclude']}
+          uniswap_v4_base_sqrtpricex96: {+tags: ['prod_exclude']}
+          uniswap_v4_base_sqrtpricex96_monthly: {+tags: ['prod_exclude']}
+          uniswap_v4_base_swaps: {+tags: ['prod_exclude']}
         blast:
           base_liquidity_events: {+tags: ['prod_exclude']}
           pools: {+tags: ['prod_exclude']}
@@ -288,8 +320,7 @@ models:
         arc: {+tags: ['prod_exclude']}
         avalanche_c:
           zeroex_avalanche_c_api_fills: {+tags: ['prod_exclude']}
-        base:
-          zeroex_base_api_fills: {+tags: ['prod_exclude']}
+        base: {+tags: ['prod_exclude']}
         berachain: {+tags: ['prod_exclude']}
         blast: {+tags: ['prod_exclude']}
         celo:
@@ -310,6 +341,73 @@ models:
       abstract: {+tags: ['prod_exclude']}
       apechain: {+tags: ['prod_exclude']}
       arc: {+tags: ['prod_exclude']}
+      base:
+        dex_base_base_trades: {+tags: ['prod_exclude']}
+        platforms:
+          aero_base_base_trades: {+tags: ['prod_exclude']}
+          aerodrome_base_base_trades: {+tags: ['prod_exclude']}
+          akronswap_base_base_trades: {+tags: ['prod_exclude']}
+          alienbase_base_base_trades: {+tags: ['prod_exclude']}
+          alienbase_v3_base_base_trades: {+tags: ['prod_exclude']}
+          autotronic_base_base_trades: {+tags: ['prod_exclude']}
+          balancer_v2_base_base_trades: {+tags: ['prod_exclude']}
+          balancer_v3_base_base_trades: {+tags: ['prod_exclude']}
+          baseswap_base_base_trades: {+tags: ['prod_exclude']}
+          baseswap_v3_base_base_trades: {+tags: ['prod_exclude']}
+          carbon_defi_base_base_trades: {+tags: ['prod_exclude']}
+          citadelswap_base_base_trades: {+tags: ['prod_exclude']}
+          clipper_base_base_trades: {+tags: ['prod_exclude']}
+          curve_base_base_trades: {+tags: ['prod_exclude']}
+          dackieswap_base_base_trades: {+tags: ['prod_exclude']}
+          derpdex_base_base_trades: {+tags: ['prod_exclude']}
+          dodo_base_base_trades: {+tags: ['prod_exclude']}
+          elfomofi_base_base_trades: {+tags: ['prod_exclude']}
+          elk_finance_base_base_trades: {+tags: ['prod_exclude']}
+          flashliquidity_base_base_trades: {+tags: ['prod_exclude']}
+          fluid_v1_base_base_trades: {+tags: ['prod_exclude']}
+          horizondex_base_base_trades: {+tags: ['prod_exclude']}
+          infusion_base_base_trades: {+tags: ['prod_exclude']}
+          jojo_base_base_trades: {+tags: ['prod_exclude']}
+          kyberswap_base_base_trades: {+tags: ['prod_exclude']}
+          leetswap_v2_base_base_trades: {+tags: ['prod_exclude']}
+          maverick_base_base_trades: {+tags: ['prod_exclude']}
+          maverick_v2_base_base_trades: {+tags: ['prod_exclude']}
+          metric_base_base_trades: {+tags: ['prod_exclude']}
+          moonbase_base_base_trades: {+tags: ['prod_exclude']}
+          native_base_base_trades: {+tags: ['prod_exclude']}
+          oasisswap_base_base_trades: {+tags: ['prod_exclude']}
+          otsea_base_base_trades: {+tags: ['prod_exclude']}
+          pancakeswap_infinity_base_base_trades: {+tags: ['prod_exclude']}
+          pancakeswap_v2_base_base_trades: {+tags: ['prod_exclude']}
+          pancakeswap_v3_base_base_trades: {+tags: ['prod_exclude']}
+          plantbaseswap_base_base_trades: {+tags: ['prod_exclude']}
+          rocketswap_base_base_trades: {+tags: ['prod_exclude']}
+          rubicon_base_base_trades: {+tags: ['prod_exclude']}
+          scale_base_base_trades: {+tags: ['prod_exclude']}
+          sharkswap_base_base_trades: {+tags: ['prod_exclude']}
+          smardex_base_base_trades: {+tags: ['prod_exclude']}
+          sobal_base_base_trades: {+tags: ['prod_exclude']}
+          solidly_v3_base_base_trades: {+tags: ['prod_exclude']}
+          soswap_base_base_trades: {+tags: ['prod_exclude']}
+          stablebase_base_base_trades: {+tags: ['prod_exclude']}
+          sushiswap_v1_base_base_trades: {+tags: ['prod_exclude']}
+          sushiswap_v2_base_base_trades: {+tags: ['prod_exclude']}
+          swaap_v2_base_base_trades: {+tags: ['prod_exclude']}
+          swapbased_base_base_trades: {+tags: ['prod_exclude']}
+          tapio_base_base_trades: {+tags: ['prod_exclude']}
+          tessera_v_base_base_trades: {+tags: ['prod_exclude']}
+          textile_base_base_trades: {+tags: ['prod_exclude']}
+          throne_exchange_v2_base_base_trades: {+tags: ['prod_exclude']}
+          throne_exchange_v3_base_base_trades: {+tags: ['prod_exclude']}
+          torus_base_base_trades: {+tags: ['prod_exclude']}
+          uniswap_v2_base_base_trades: {+tags: ['prod_exclude']}
+          uniswap_v3_base_base_trades: {+tags: ['prod_exclude']}
+          uniswap_v4_base_base_trades: {+tags: ['prod_exclude']}
+          velocimeter_v2_base_base_trades: {+tags: ['prod_exclude']}
+          wombat_exchange_base_base_trades: {+tags: ['prod_exclude']}
+          woofi_base_base_trades: {+tags: ['prod_exclude']}
+          xchange_base_base_trades: {+tags: ['prod_exclude']}
+          zeroex_settler_base_base_trades: {+tags: ['prod_exclude']}
       berachain: {+tags: ['prod_exclude']}
       blast: {+tags: ['prod_exclude']}
       boba: {+tags: ['prod_exclude']}
