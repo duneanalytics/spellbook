@@ -226,6 +226,48 @@ models:
         base: {+tags: ['prod_exclude']}
         ethereum: {+tags: ['prod_exclude']}
         optimism: {+tags: ['prod_exclude']}
+      oneinch:
+        _meta: {+tags: ['prod_exclude']}
+        blockchains:
+          arbitrum: {+tags: ['prod_exclude']}
+          arc:
+            oneinch_arc_ar: {+tags: ['prod_exclude']}
+            oneinch_arc_ar_executions: {+tags: ['prod_exclude']}
+            oneinch_arc_ar_raw_calls: {+tags: ['prod_exclude']}
+            oneinch_arc_cc: {+tags: ['prod_exclude']}
+            oneinch_arc_cc_executions: {+tags: ['prod_exclude']}
+            oneinch_arc_cc_raw_calls: {+tags: ['prod_exclude']}
+            oneinch_arc_lo: {+tags: ['prod_exclude']}
+            oneinch_arc_lo_executions: {+tags: ['prod_exclude']}
+            oneinch_arc_lo_raw_calls: {+tags: ['prod_exclude']}
+            oneinch_arc_lop_venue_settled_fills: {+tags: ['prod_exclude']}
+            oneinch_arc_transfers: {+tags: ['prod_exclude']}
+          avalanche_c: {+tags: ['prod_exclude']}
+          base: {+tags: ['prod_exclude']}
+          bnb: {+tags: ['prod_exclude']}
+          cronos: {+tags: ['prod_exclude']}
+          ethereum: {+tags: ['prod_exclude']}
+          fantom: {+tags: ['prod_exclude']}
+          gnosis: {+tags: ['prod_exclude']}
+          hyperevm: {+tags: ['prod_exclude']}
+          linea: {+tags: ['prod_exclude']}
+          monad: {+tags: ['prod_exclude']}
+          optimism: {+tags: ['prod_exclude']}
+          polygon: {+tags: ['prod_exclude']}
+          robinhood: {+tags: ['prod_exclude']}
+          sonic: {+tags: ['prod_exclude']}
+          unichain: {+tags: ['prod_exclude']}
+          zksync: {+tags: ['prod_exclude']}
+        oneinch_swaps: {+tags: ['prod_exclude']}
+        outside:
+          oneinch_ar_trades: {+tags: ['prod_exclude']}
+          oneinch_lop_aggregator_trades: {+tags: ['prod_exclude']}
+        streams:
+          oneinch_ar_executions: {+tags: ['prod_exclude']}
+          oneinch_cc: {+tags: ['prod_exclude']}
+          oneinch_cc_executions: {+tags: ['prod_exclude']}
+          oneinch_lo: {+tags: ['prod_exclude']}
+          oneinch_lo_executions: {+tags: ['prod_exclude']}
       openocean:
         avalanche_c: {+tags: ['prod_exclude']}
         base: {+tags: ['prod_exclude']}
@@ -497,6 +539,9 @@ models:
         worldchain: {+tags: ['prod_exclude']}
         zeroex_native_fills: {+tags: ['prod_exclude']}
         zeroex_native_trades: {+tags: ['prod_exclude']}
+    pools:
+      _raw: {+tags: ['prod_exclude']}
+      dex_raw_pools: {+tags: ['prod_exclude']}
     trades:
       abstract: {+tags: ['prod_exclude']}
       apechain: {+tags: ['prod_exclude']}
