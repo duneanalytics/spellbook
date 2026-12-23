@@ -70,7 +70,7 @@ models:
       sector: prices
       docs_slug: /curated/prices/prices_day
     config:
-      tags: ['prices', 'usd', 'daily', 'prod_exclude']
+      tags: ['prices', 'usd', 'daily']
     description: "Daily aggregated token prices across blockchains. Symbols are not unique across tokens (for example, ETH); always identify a token by (blockchain, contract_address)."
     data_tests:
       - dbt_utils.unique_combination_of_columns:
