@@ -120,68 +120,69 @@ models:
       optimism:
         +schema: ovm_optimism
 
+    transfers_and_balances:
+      arbitrum:
+        tokens_arbitrum_transfers_from_traces: &traces_in_curated_data {+tags: ['prod_exclude']}  # curated-data writes these tables
+        tokens_arbitrum_transfers_from_traces_base: *traces_in_curated_data
+        tokens_arbitrum_transfers_from_traces_base_wrapper_deposits: *traces_in_curated_data
+      avalanche_c:
+        tokens_avalanche_c_transfers_from_traces: *traces_in_curated_data
+        tokens_avalanche_c_transfers_from_traces_base: *traces_in_curated_data
+        tokens_avalanche_c_transfers_from_traces_base_wrapper_deposits: *traces_in_curated_data
+      base:
+        tokens_base_transfers_from_traces: *traces_in_curated_data
+        tokens_base_transfers_from_traces_base: *traces_in_curated_data
+        tokens_base_transfers_from_traces_base_wrapper_deposits: *traces_in_curated_data
+      bnb:
+        tokens_bnb_transfers_from_traces: *traces_in_curated_data
+        tokens_bnb_transfers_from_traces_base: *traces_in_curated_data
+        tokens_bnb_transfers_from_traces_base_wrapper_deposits: *traces_in_curated_data
+      ethereum:
+        tokens_ethereum_transfers_from_traces: *traces_in_curated_data
+        tokens_ethereum_transfers_from_traces_base: *traces_in_curated_data
+        tokens_ethereum_transfers_from_traces_base_wrapper_deposits: *traces_in_curated_data
+      fantom:
+        tokens_fantom_transfers_from_traces: *traces_in_curated_data
+        tokens_fantom_transfers_from_traces_base: *traces_in_curated_data
+        tokens_fantom_transfers_from_traces_base_wrapper_deposits: *traces_in_curated_data
+      gnosis:
+        tokens_gnosis_transfers_from_traces: *traces_in_curated_data
+        tokens_gnosis_transfers_from_traces_base: *traces_in_curated_data
+        tokens_gnosis_transfers_from_traces_base_wrapper_deposits: *traces_in_curated_data
+      hyperevm:
+        tokens_hyperevm_transfers_from_traces: *traces_in_curated_data
+        tokens_hyperevm_transfers_from_traces_base: *traces_in_curated_data
+        tokens_hyperevm_transfers_from_traces_base_wrapper_deposits: *traces_in_curated_data
+      linea:
+        tokens_linea_transfers_from_traces: *traces_in_curated_data
+        tokens_linea_transfers_from_traces_base: *traces_in_curated_data
+        tokens_linea_transfers_from_traces_base_wrapper_deposits: *traces_in_curated_data
+      monad:
+        tokens_monad_transfers_from_traces: *traces_in_curated_data
+        tokens_monad_transfers_from_traces_base: *traces_in_curated_data
+        tokens_monad_transfers_from_traces_base_wrapper_deposits: *traces_in_curated_data
+      optimism:
+        tokens_optimism_transfers_from_traces: *traces_in_curated_data
+        tokens_optimism_transfers_from_traces_base: *traces_in_curated_data
+        tokens_optimism_transfers_from_traces_base_wrapper_deposits: *traces_in_curated_data
+      polygon:
+        tokens_polygon_transfers_from_traces: *traces_in_curated_data
+        tokens_polygon_transfers_from_traces_base: *traces_in_curated_data
+        tokens_polygon_transfers_from_traces_base_wrapper_deposits: *traces_in_curated_data
+      sonic:
+        tokens_sonic_transfers_from_traces: *traces_in_curated_data
+        tokens_sonic_transfers_from_traces_base: *traces_in_curated_data
+        tokens_sonic_transfers_from_traces_base_wrapper_deposits: *traces_in_curated_data
+      unichain:
+        tokens_unichain_transfers_from_traces: *traces_in_curated_data
+        tokens_unichain_transfers_from_traces_base: *traces_in_curated_data
+        tokens_unichain_transfers_from_traces_base_wrapper_deposits: *traces_in_curated_data
+      zksync:
+        tokens_zksync_transfers_from_traces: *traces_in_curated_data
+        tokens_zksync_transfers_from_traces_base: *traces_in_curated_data
+        tokens_zksync_transfers_from_traces_base_wrapper_deposits: *traces_in_curated_data
+
     the_granary:
       +schema: the_granary
       optimism:
         +schema: the_granary_optimism
-    transfers_and_balances:
-      arbitrum:
-        tokens_arbitrum_transfers_from_traces: &in_curated_data {+tags: ['prod_exclude']}  # curated-data writes these tables
-        tokens_arbitrum_transfers_from_traces_base: *in_curated_data
-        tokens_arbitrum_transfers_from_traces_base_wrapper_deposits: *in_curated_data
-      avalanche_c:
-        tokens_avalanche_c_transfers_from_traces: *in_curated_data
-        tokens_avalanche_c_transfers_from_traces_base: *in_curated_data
-        tokens_avalanche_c_transfers_from_traces_base_wrapper_deposits: *in_curated_data
-      base:
-        tokens_base_transfers_from_traces: *in_curated_data
-        tokens_base_transfers_from_traces_base: *in_curated_data
-        tokens_base_transfers_from_traces_base_wrapper_deposits: *in_curated_data
-      bnb:
-        tokens_bnb_transfers_from_traces: *in_curated_data
-        tokens_bnb_transfers_from_traces_base: *in_curated_data
-        tokens_bnb_transfers_from_traces_base_wrapper_deposits: *in_curated_data
-      ethereum:
-        tokens_ethereum_transfers_from_traces: *in_curated_data
-        tokens_ethereum_transfers_from_traces_base: *in_curated_data
-        tokens_ethereum_transfers_from_traces_base_wrapper_deposits: *in_curated_data
-      fantom:
-        tokens_fantom_transfers_from_traces: *in_curated_data
-        tokens_fantom_transfers_from_traces_base: *in_curated_data
-        tokens_fantom_transfers_from_traces_base_wrapper_deposits: *in_curated_data
-      gnosis:
-        tokens_gnosis_transfers_from_traces: *in_curated_data
-        tokens_gnosis_transfers_from_traces_base: *in_curated_data
-        tokens_gnosis_transfers_from_traces_base_wrapper_deposits: *in_curated_data
-      hyperevm:
-        tokens_hyperevm_transfers_from_traces: *in_curated_data
-        tokens_hyperevm_transfers_from_traces_base: *in_curated_data
-        tokens_hyperevm_transfers_from_traces_base_wrapper_deposits: *in_curated_data
-      linea:
-        tokens_linea_transfers_from_traces: *in_curated_data
-        tokens_linea_transfers_from_traces_base: *in_curated_data
-        tokens_linea_transfers_from_traces_base_wrapper_deposits: *in_curated_data
-      monad:
-        tokens_monad_transfers_from_traces: *in_curated_data
-        tokens_monad_transfers_from_traces_base: *in_curated_data
-        tokens_monad_transfers_from_traces_base_wrapper_deposits: *in_curated_data
-      optimism:
-        tokens_optimism_transfers_from_traces: *in_curated_data
-        tokens_optimism_transfers_from_traces_base: *in_curated_data
-        tokens_optimism_transfers_from_traces_base_wrapper_deposits: *in_curated_data
-      polygon:
-        tokens_polygon_transfers_from_traces: *in_curated_data
-        tokens_polygon_transfers_from_traces_base: *in_curated_data
-        tokens_polygon_transfers_from_traces_base_wrapper_deposits: *in_curated_data
-      sonic:
-        tokens_sonic_transfers_from_traces: *in_curated_data
-        tokens_sonic_transfers_from_traces_base: *in_curated_data
-        tokens_sonic_transfers_from_traces_base_wrapper_deposits: *in_curated_data
-      unichain:
-        tokens_unichain_transfers_from_traces: *in_curated_data
-        tokens_unichain_transfers_from_traces_base: *in_curated_data
-        tokens_unichain_transfers_from_traces_base_wrapper_deposits: *in_curated_data
-      zksync:
-        tokens_zksync_transfers_from_traces: *in_curated_data
-        tokens_zksync_transfers_from_traces_base: *in_curated_data
-        tokens_zksync_transfers_from_traces_base_wrapper_deposits: *in_curated_data
