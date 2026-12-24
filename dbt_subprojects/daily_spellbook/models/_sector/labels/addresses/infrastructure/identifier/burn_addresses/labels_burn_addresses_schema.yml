@@ -7,7 +7,7 @@ models:
       sector: labels
       project: burn_addresses
     config:
-      tags: ['labels', 'burn_addresses', 'erc20', 'ethereum']
+      tags: ['labels', 'burn_addresses', 'erc20', 'ethereum', 'prod_exclude'] # curated-data writes this
     description: "Burn addresses"
     data_tests:
       - dbt_utils.unique_combination_of_columns:
