@@ -6,6 +6,8 @@ models:
       sector: gas
       short_description: "Gas fees paid per transaction across all EVM-compatible chains, including base fee, priority fee, and USD-denominated cost."
       docs_slug: /curated/gas-fees/fees
+    config:
+      tags: ['prod_exclude']
     description: >
         Gas Fees across chains
     columns:
@@ -84,7 +86,7 @@ models:
       sector: gas_evm
       short_description: "Transaction gas fees across EVM-compatible chains under the explicit gas_evm namespace."
     config:
-      tags: ['gas', 'fees', 'evm']
+      tags: ['gas', 'fees', 'evm', 'prod_exclude']
     description: >
       Compatibility view over gas.fees that excludes the non-EVM Tron rows and exposes the
       aggregate's EVM-compatible chain coverage under gas_evm.fees.
