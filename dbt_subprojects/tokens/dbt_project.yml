@@ -70,6 +70,84 @@ models:
     aave:
       +schema: aave
 
+    prices:
+      abstract: &prices_in_curated_data {+tags: ['prod_exclude']}  # curated-data writes these tables
+      apechain: *prices_in_curated_data
+      aptos: *prices_in_curated_data
+      arbitrum: *prices_in_curated_data
+      arc: *prices_in_curated_data
+      avalanche_c: *prices_in_curated_data
+      base: *prices_in_curated_data
+      berachain: *prices_in_curated_data
+      bitcoin: *prices_in_curated_data
+      blast: *prices_in_curated_data
+      bnb: *prices_in_curated_data
+      bob: *prices_in_curated_data
+      boba: *prices_in_curated_data
+      cardano: *prices_in_curated_data
+      celo: *prices_in_curated_data
+      corn: *prices_in_curated_data
+      cronos: *prices_in_curated_data
+      degen: *prices_in_curated_data
+      elysium: *prices_in_curated_data
+      ethereum: *prices_in_curated_data
+      fantom: *prices_in_curated_data
+      flare: *prices_in_curated_data
+      flow: *prices_in_curated_data
+      gnosis: *prices_in_curated_data
+      hedera: *prices_in_curated_data
+      hemi: *prices_in_curated_data
+      hyperevm: *prices_in_curated_data
+      ink: *prices_in_curated_data
+      kaia: *prices_in_curated_data
+      katana: *prices_in_curated_data
+      lens: *prices_in_curated_data
+      linea: *prices_in_curated_data
+      mantle: *prices_in_curated_data
+      megaeth: *prices_in_curated_data
+      mezo: *prices_in_curated_data
+      monad: *prices_in_curated_data
+      morph: *prices_in_curated_data
+      nova: *prices_in_curated_data
+      opbnb: *prices_in_curated_data
+      optimism:
+        prices_optimism_tokens: *prices_in_curated_data
+        prices_optimism_tokens_curated: *prices_in_curated_data
+      peaq: *prices_in_curated_data
+      plasma: *prices_in_curated_data
+      plume: *prices_in_curated_data
+      polygon: *prices_in_curated_data
+      prices_native_tokens: *prices_in_curated_data
+      prices_tokens: *prices_in_curated_data
+      rise: *prices_in_curated_data
+      robinhood: *prices_in_curated_data
+      ronin: *prices_in_curated_data
+      scroll: *prices_in_curated_data
+      sei: *prices_in_curated_data
+      shape: *prices_in_curated_data
+      solana: *prices_in_curated_data
+      somnia: *prices_in_curated_data
+      sonic: *prices_in_curated_data
+      sophon: *prices_in_curated_data
+      stellar: *prices_in_curated_data
+      story: *prices_in_curated_data
+      sui: *prices_in_curated_data
+      superseed: *prices_in_curated_data
+      tac: *prices_in_curated_data
+      taiko: *prices_in_curated_data
+      tempo: *prices_in_curated_data
+      tezos_evm: *prices_in_curated_data
+      thorchain: *prices_in_curated_data
+      tron: *prices_in_curated_data
+      unichain: *prices_in_curated_data
+      viction: *prices_in_curated_data
+      worldchain: *prices_in_curated_data
+      xlayer: *prices_in_curated_data
+      xrpl: *prices_in_curated_data
+      zkevm: *prices_in_curated_data
+      zksync: *prices_in_curated_data
+      zora: *prices_in_curated_data
+
     tokens:
       +schema: tokens
       +materialized: table
@@ -124,80 +202,3 @@ models:
       +schema: the_granary
       optimism:
         +schema: the_granary_optimism
-    prices:
-      abstract: &in_curated_data {+tags: ['prod_exclude']}  # curated-data writes these tables
-      apechain: *in_curated_data
-      aptos: *in_curated_data
-      arbitrum: *in_curated_data
-      arc: *in_curated_data
-      avalanche_c: *in_curated_data
-      base: *in_curated_data
-      berachain: *in_curated_data
-      bitcoin: *in_curated_data
-      blast: *in_curated_data
-      bnb: *in_curated_data
-      bob: *in_curated_data
-      boba: *in_curated_data
-      cardano: *in_curated_data
-      celo: *in_curated_data
-      corn: *in_curated_data
-      cronos: *in_curated_data
-      degen: *in_curated_data
-      elysium: *in_curated_data
-      ethereum: *in_curated_data
-      fantom: *in_curated_data
-      flare: *in_curated_data
-      flow: *in_curated_data
-      gnosis: *in_curated_data
-      hedera: *in_curated_data
-      hemi: *in_curated_data
-      hyperevm: *in_curated_data
-      ink: *in_curated_data
-      kaia: *in_curated_data
-      katana: *in_curated_data
-      lens: *in_curated_data
-      linea: *in_curated_data
-      mantle: *in_curated_data
-      megaeth: *in_curated_data
-      mezo: *in_curated_data
-      monad: *in_curated_data
-      morph: *in_curated_data
-      nova: *in_curated_data
-      opbnb: *in_curated_data
-      optimism:
-        prices_optimism_tokens: *in_curated_data
-        prices_optimism_tokens_curated: *in_curated_data
-      peaq: *in_curated_data
-      plasma: *in_curated_data
-      plume: *in_curated_data
-      polygon: *in_curated_data
-      prices_native_tokens: *in_curated_data
-      prices_tokens: *in_curated_data
-      rise: *in_curated_data
-      robinhood: *in_curated_data
-      ronin: *in_curated_data
-      scroll: *in_curated_data
-      sei: *in_curated_data
-      shape: *in_curated_data
-      solana: *in_curated_data
-      somnia: *in_curated_data
-      sonic: *in_curated_data
-      sophon: *in_curated_data
-      stellar: *in_curated_data
-      story: *in_curated_data
-      sui: *in_curated_data
-      superseed: *in_curated_data
-      tac: *in_curated_data
-      taiko: *in_curated_data
-      tempo: *in_curated_data
-      tezos_evm: *in_curated_data
-      thorchain: *in_curated_data
-      tron: *in_curated_data
-      unichain: *in_curated_data
-      viction: *in_curated_data
-      worldchain: *in_curated_data
-      xlayer: *in_curated_data
-      xrpl: *in_curated_data
-      zkevm: *in_curated_data
-      zksync: *in_curated_data
-      zora: *in_curated_data
