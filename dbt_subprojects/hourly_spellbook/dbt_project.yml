@@ -101,3 +101,72 @@ models:
         gnosis:
           +schema: cow_protocol_gnosis
 
+    _sector:
+      gas:
+        fees: # curated-data writes these tables. xrpl stays here until it retires.
+          abstract: {+tags: ['prod_exclude']}
+          apechain: {+tags: ['prod_exclude']}
+          aptos: {+tags: ['prod_exclude']}
+          arbitrum: {+tags: ['prod_exclude']}
+          arc: {+tags: ['prod_exclude']}
+          avalanche_c: {+tags: ['prod_exclude']}
+          b3: {+tags: ['prod_exclude']}
+          base: {+tags: ['prod_exclude']}
+          berachain: {+tags: ['prod_exclude']}
+          blast: {+tags: ['prod_exclude']}
+          bnb: {+tags: ['prod_exclude']}
+          bob: {+tags: ['prod_exclude']}
+          boba: {+tags: ['prod_exclude']}
+          celo: {+tags: ['prod_exclude']}
+          corn: {+tags: ['prod_exclude']}
+          cronos: {+tags: ['prod_exclude']}
+          degen: {+tags: ['prod_exclude']}
+          elysium: {+tags: ['prod_exclude']}
+          ethereum: {+tags: ['prod_exclude']}
+          fantom: {+tags: ['prod_exclude']}
+          flare: {+tags: ['prod_exclude']}
+          flow: {+tags: ['prod_exclude']}
+          gnosis: {+tags: ['prod_exclude']}
+          hemi: {+tags: ['prod_exclude']}
+          henesys: {+tags: ['prod_exclude']}
+          hyperevm: {+tags: ['prod_exclude']}
+          ink: {+tags: ['prod_exclude']}
+          kaia: {+tags: ['prod_exclude']}
+          katana: {+tags: ['prod_exclude']}
+          lens: {+tags: ['prod_exclude']}
+          linea: {+tags: ['prod_exclude']}
+          mantle: {+tags: ['prod_exclude']}
+          megaeth: {+tags: ['prod_exclude']}
+          mezo: {+tags: ['prod_exclude']}
+          monad: {+tags: ['prod_exclude']}
+          morph: {+tags: ['prod_exclude']}
+          nova: {+tags: ['prod_exclude']}
+          opbnb: {+tags: ['prod_exclude']}
+          optimism: {+tags: ['prod_exclude']}
+          peaq: {+tags: ['prod_exclude']}
+          plasma: {+tags: ['prod_exclude']}
+          plume: {+tags: ['prod_exclude']}
+          polygon: {+tags: ['prod_exclude']}
+          rise: {+tags: ['prod_exclude']}
+          robinhood: {+tags: ['prod_exclude']}
+          ronin: {+tags: ['prod_exclude']}
+          scroll: {+tags: ['prod_exclude']}
+          sei: {+tags: ['prod_exclude']}
+          shape: {+tags: ['prod_exclude']}
+          somnia: {+tags: ['prod_exclude']}
+          sonic: {+tags: ['prod_exclude']}
+          sophon: {+tags: ['prod_exclude']}
+          story: {+tags: ['prod_exclude']}
+          superseed: {+tags: ['prod_exclude']}
+          tac: {+tags: ['prod_exclude']}
+          taiko: {+tags: ['prod_exclude']}
+          tempo: {+tags: ['prod_exclude']}
+          tezos_evm: {+tags: ['prod_exclude']}
+          tron: {+tags: ['prod_exclude']}
+          unichain: {+tags: ['prod_exclude']}
+          worldchain: {+tags: ['prod_exclude']}
+          xlayer: {+tags: ['prod_exclude']}
+          zkevm: {+tags: ['prod_exclude']}
+          zksync: {+tags: ['prod_exclude']}
+          zora: {+tags: ['prod_exclude']}
+
