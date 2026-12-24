@@ -74,6 +74,10 @@ models:
       +schema: tokens
       +materialized: table
       +file_format: delta
+      near:
+        +tags: ['prod_exclude']  # curated-data writes these tables
+      tokens_native:
+        +tags: ['prod_exclude']  # curated-data writes these tables
       ethereum:
         +schema: tokens_ethereum
         +materialized: table
@@ -114,10 +118,6 @@ models:
         +schema: tokens_celo
         +materialized: table
         +file_format: delta
-      near:
-        +tags: ['prod_exclude']  # curated-data writes these tables
-      tokens_native:
-        +tags: ['prod_exclude']  # curated-data writes these tables
 
     ovm:
       +schema: ovm
