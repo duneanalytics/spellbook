@@ -169,4 +169,18 @@ models:
           zkevm: {+tags: ['prod_exclude']}
           zksync: {+tags: ['prod_exclude']}
           zora: {+tags: ['prod_exclude']}
-
+      nft:
+        transfers:
+          chains:
+            nft_arbitrum_transfers: &in_curated_data {+tags: ['prod_exclude']}  # curated-data writes these tables
+            nft_avalanche_c_transfers: *in_curated_data
+            nft_base_transfers: *in_curated_data
+            nft_bnb_transfers: *in_curated_data
+            nft_celo_transfers: *in_curated_data
+            nft_ethereum_transfers: *in_curated_data
+            nft_fantom_transfers: *in_curated_data
+            nft_gnosis_transfers: *in_curated_data
+            nft_optimism_transfers: *in_curated_data
+            nft_polygon_transfers: *in_curated_data
+            nft_zksync_transfers: *in_curated_data
+            nft_zora_transfers: *in_curated_data

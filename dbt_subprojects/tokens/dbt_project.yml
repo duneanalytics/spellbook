@@ -82,42 +82,64 @@ models:
         +schema: tokens_ethereum
         +materialized: table
         +file_format: delta
+        tokens_ethereum_nft: &in_curated_data {+tags: ['prod_exclude']}  # curated-data writes these tables
+        tokens_ethereum_nft_curated: *in_curated_data
+        tokens_ethereum_nft_reservoir_names: *in_curated_data
+        tokens_ethereum_nft_standards: *in_curated_data
       optimism:
         +schema: tokens_optimism
         +materialized: table
         +file_format: delta
+        tokens_optimism_nft: *in_curated_data
+        tokens_optimism_nft_bridged_mapping: *in_curated_data
+        tokens_optimism_nft_curated: *in_curated_data
+        tokens_optimism_nft_generated: *in_curated_data
+        tokens_optimism_nft_standards: *in_curated_data
       avalanche_c:
         +schema: tokens_avalanche_c
         +materialized: table
         +file_format: delta
+        +tags: ['prod_exclude']  # curated-data writes these tables
       bnb:
         +schema: tokens_bnb
         +materialized: table
         +file_format: delta
+        +tags: ['prod_exclude']  # curated-data writes these tables
       gnosis:
         +schema: tokens_gnosis
         +materialized: table
         +file_format: delta
+        +tags: ['prod_exclude']  # curated-data writes these tables
       arbitrum:
         +schema: tokens_arbitrum
         +materialized: table
         +file_format: delta
+        +tags: ['prod_exclude']  # curated-data writes these tables
       polygon:
         +schema: tokens_polygon
         +materialized: table
         +file_format: delta
+        +tags: ['prod_exclude']  # curated-data writes these tables
       fantom:
         +schema: tokens_fantom
         +materialized: table
         +file_format: delta
+        tokens_fantom_nft: *in_curated_data
+        tokens_fantom_nft_curated: *in_curated_data
+        tokens_fantom_nft_standards: *in_curated_data
       base:
         +schema: tokens_base
         +materialized: table
         +file_format: delta
+        +tags: ['prod_exclude']  # curated-data writes these tables
       celo:
         +schema: tokens_celo
         +materialized: table
         +file_format: delta
+        +tags: ['prod_exclude']  # curated-data writes these tables
+      tokens_nft: *in_curated_data
+      zksync: *in_curated_data
+      zora: *in_curated_data
 
     ovm:
       +schema: ovm
@@ -128,3 +150,7 @@ models:
       +schema: the_granary
       optimism:
         +schema: the_granary_optimism
+    decent: *in_curated_data
+    mirror: *in_curated_data
+    sound_xyz: *in_curated_data
+    zora: *in_curated_data
