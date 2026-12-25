@@ -67,6 +67,13 @@ models:
     +schema: no_schema    # this should be overriden in model specific configs
     +view_security: invoker
 
+    aptos:
+      aptos_fungible_asset_metadata: &aptos_in_curated_data {+tags: ['prod_exclude']}  # curated-data writes these tables
+      aptos_fungible_asset_metadata_current: *aptos_in_curated_data
+      aptos_fungible_asset_migration: *aptos_in_curated_data
+      asset_activities: *aptos_in_curated_data
+      asset_balances: *aptos_in_curated_data
+
     aave:
       +schema: aave
 
