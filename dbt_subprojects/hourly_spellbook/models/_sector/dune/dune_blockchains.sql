@@ -9,11 +9,11 @@
 select 
         name
         ,display_name
-        ,chain_id
+        ,cast(chain_id as integer) as chain_id
         ,protocol
         ,token_address
         ,token_symbol
         ,token_decimals
         ,decoding_enabled
         ,start_date
-from {{ source("dune", "dataset_core_blockchains", database="dune") }}
+from {{ source('dune', 'core_blockchains') }}
