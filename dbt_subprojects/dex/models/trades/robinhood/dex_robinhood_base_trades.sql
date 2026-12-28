@@ -34,6 +34,7 @@
     , ref('gigadex_v3_robinhood_base_trades')
     , ref('metric_robinhood_base_trades')
     , ref('curve_robinhood_base_trades')
+    , ref('openlimitorder_robinhood_base_trades')
 ] %}
 
 {{ dex_base_trades_macro(

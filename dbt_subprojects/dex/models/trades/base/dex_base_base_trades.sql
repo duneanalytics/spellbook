@@ -75,6 +75,7 @@
     , ref('metric_base_base_trades')
     , ref('curve_base_base_trades')
     , ref('textile_base_base_trades')
+    , ref('openlimitorder_base_base_trades')
 ] %}
 
 {{ dex_base_trades_macro(
