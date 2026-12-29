@@ -119,12 +119,16 @@ models:
           bridges_zkbridge_token_indexes: {+tags: ['prod_exclude']}
         flows:
           chains:
-            +tags: ['prod_exclude']
-          evms:
-            bridges_evms_deposits: {+tags: ['prod_exclude']}
-            bridges_evms_deposits_raw: {+tags: ['prod_exclude']}
-            bridges_evms_withdrawals: {+tags: ['prod_exclude']}
-            bridges_evms_withdrawals_raw: {+tags: ['prod_exclude']}
+            abstract: {+tags: ['prod_exclude']}
+            arbitrum: {+tags: ['prod_exclude']}
+            base: {+tags: ['prod_exclude']}
+            bnb: {+tags: ['prod_exclude']}
+            ethereum: {+tags: ['prod_exclude']}
+            linea: {+tags: ['prod_exclude']}
+            optimism: {+tags: ['prod_exclude']}
+            polygon: {+tags: ['prod_exclude']}
+            scroll: {+tags: ['prod_exclude']}
+            zksync: {+tags: ['prod_exclude']}
       gas:
         fees: # curated-data writes these tables. xrpl stays here until it retires.
           abstract: {+tags: ['prod_exclude']}
