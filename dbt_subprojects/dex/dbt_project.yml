@@ -103,8 +103,6 @@ models:
         fantom: {+tags: ['prod_exclude']}
       equalizer:
         fantom: {+tags: ['prod_exclude']}
-      jelly_swap:
-        jelly_swap_sei_pools_fees: {+tags: ['prod_exclude']}
       lifi:
         fantom: {+tags: ['prod_exclude']}
       mento:
@@ -128,8 +126,6 @@ models:
         boba: {+tags: ['prod_exclude']}
         fantom: {+tags: ['prod_exclude']}
         hemi: {+tags: ['prod_exclude']}
-        katana: {+tags: ['prod_exclude']}
-        mantle: {+tags: ['prod_exclude']}
         megaeth: {+tags: ['prod_exclude']}
         nova: {+tags: ['prod_exclude']}
         plasma: {+tags: ['prod_exclude']}
@@ -155,11 +151,6 @@ models:
           uniswap_v4_ink_sqrtpricex96: {+tags: ['prod_exclude']}
           uniswap_v4_ink_sqrtpricex96_monthly: {+tags: ['prod_exclude']}
           uniswap_v4_ink_swaps: {+tags: ['prod_exclude']}
-        mantle:
-          base_liquidity_events: {+tags: ['prod_exclude']}
-          pools: {+tags: ['prod_exclude']}
-          uniswap_mantle_base_liquidity_events: {+tags: ['prod_exclude']}
-          uniswap_mantle_pools: {+tags: ['prod_exclude']}
         optimism:
           uniswap_optimism_ovm1_pool_mapping: {+tags: ['prod_exclude']}
         plasma:
@@ -167,17 +158,7 @@ models:
           pools: {+tags: ['prod_exclude']}
           uniswap_plasma_base_liquidity_events: {+tags: ['prod_exclude']}
           uniswap_plasma_pools: {+tags: ['prod_exclude']}
-        tempo: {+tags: ['prod_exclude']}
         uniswap_v4_aggregator_hooks: {+tags: ['prod_exclude']}
-        worldchain:
-          base_liquidity_events: {+tags: ['prod_exclude']}
-          pools: {+tags: ['prod_exclude']}
-          uniswap_v4_worldchain_aggregator_base_trades: {+tags: ['prod_exclude']}
-          uniswap_v4_worldchain_sqrtpricex96: {+tags: ['prod_exclude']}
-          uniswap_v4_worldchain_sqrtpricex96_monthly: {+tags: ['prod_exclude']}
-          uniswap_v4_worldchain_swaps: {+tags: ['prod_exclude']}
-          uniswap_worldchain_base_liquidity_events: {+tags: ['prod_exclude']}
-          uniswap_worldchain_pools: {+tags: ['prod_exclude']}
         xlayer:
           uniswap_v4_xlayer_swaps: {+tags: ['prod_exclude']}
         zora:
@@ -191,8 +172,6 @@ models:
           uniswap_zora_pools: {+tags: ['prod_exclude']}
       wigoswap:
         fantom: {+tags: ['prod_exclude']}
-      yield_yak:
-        mantle: {+tags: ['prod_exclude']}
       zeroex:
         arc: {+tags: ['prod_exclude']}
         avalanche_c:
@@ -207,10 +186,7 @@ models:
           zeroex_fantom_api_fills: {+tags: ['prod_exclude']}
           zeroex_fantom_api_fills_deduped: {+tags: ['prod_exclude']}
         ink: {+tags: ['prod_exclude']}
-        mantle: {+tags: ['prod_exclude']}
-        worldchain: {+tags: ['prod_exclude']}
     trades:
-      abstract: {+tags: ['prod_exclude']}
       apechain: {+tags: ['prod_exclude']}
       arc: {+tags: ['prod_exclude']}
       berachain: {+tags: ['prod_exclude']}
@@ -223,23 +199,14 @@ models:
       fantom:
         dex_fantom_base_trades: {+tags: ['prod_exclude']}
         platforms: {+tags: ['prod_exclude']}
-      flare: {+tags: ['prod_exclude']}
-      flow: {+tags: ['prod_exclude']}
       hemi: {+tags: ['prod_exclude']}
       ink: {+tags: ['prod_exclude']}
-      kaia: {+tags: ['prod_exclude']}
-      katana: {+tags: ['prod_exclude']}
-      mantle: {+tags: ['prod_exclude']}
       megaeth: {+tags: ['prod_exclude']}
-      mezo: {+tags: ['prod_exclude']}
-      morph: {+tags: ['prod_exclude']}
       nova: {+tags: ['prod_exclude']}
       opbnb: {+tags: ['prod_exclude']}
       peaq: {+tags: ['prod_exclude']}
       plasma: {+tags: ['prod_exclude']}
       plume: {+tags: ['prod_exclude']}
-      ronin: {+tags: ['prod_exclude']}
-      sei: {+tags: ['prod_exclude']}
       shape: {+tags: ['prod_exclude']}
       somnia: {+tags: ['prod_exclude']}
       sophon: {+tags: ['prod_exclude']}
@@ -247,10 +214,6 @@ models:
       superseed: {+tags: ['prod_exclude']}
       tac: {+tags: ['prod_exclude']}
       taiko: {+tags: ['prod_exclude']}
-      tempo: {+tags: ['prod_exclude']}
-      tezos_evm: {+tags: ['prod_exclude']}
-      tron: {+tags: ['prod_exclude']}
-      worldchain: {+tags: ['prod_exclude']}
       xlayer: {+tags: ['prod_exclude']}
       zkevm: {+tags: ['prod_exclude']}
       zora: {+tags: ['prod_exclude']}
