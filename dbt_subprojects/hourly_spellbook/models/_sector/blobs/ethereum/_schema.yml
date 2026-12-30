@@ -69,7 +69,7 @@ models:
       sector: blobs
       project: blobs
     config:
-      tags: ['blob', 'blobs', 'BLOB_TX_TYPE', 'L1', 'transaction']
+      tags: ['blob', 'blobs', 'BLOB_TX_TYPE', 'L1', 'transaction', 'prod_exclude']
     description: Blob submission transactions.
     data_tests:
       - dbt_utils.unique_combination_of_columns:
@@ -111,7 +111,7 @@ models:
       sector: blobs
       project: blobs
     config:
-      tags: ['blob', 'blobs', 'ethereum']
+      tags: ['blob', 'blobs', 'ethereum', 'prod_exclude']
     description: Blob submitting address tags
     data_tests:
       - dbt_utils.unique_combination_of_columns:
@@ -134,7 +134,7 @@ models:
       sector: blobs
       project: blobs
     config:
-      tags: ['blob', 'blobs', 'ethereum']
+      tags: ['blob', 'blobs', 'ethereum', 'prod_exclude']
     description: Blob submitting address tags
     data_tests:
       - dbt_utils.unique_combination_of_columns:
