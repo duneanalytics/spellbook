@@ -350,3 +350,8 @@ models:
       +schema: aerodrome
       base:
         +schema: aerodrome_base
+    # curated-data writes these tables. Spellbook keeps the models so that its other models can still ref() them.
+    _projects:
+      balancer:
+        erc4626_tokens:
+          plasma: {+tags: ['prod_exclude']}
