@@ -71,3 +71,96 @@ models:
     +materialized: view
     +schema: no_schema    # this should be overriden in model specific configs
     +view_security: invoker
+    # curated-data writes these tables. Spellbook keeps the models so that its other models can still ref() them.
+    _projects:
+      balancer:
+        labels:
+          arbitrum:
+            labels_balancer_v2_pools_arbitrum: {+tags: ['prod_exclude']}
+          avalanche_c:
+            labels_balancer_v2_pools_avalanche_c: {+tags: ['prod_exclude']}
+          base:
+            labels_balancer_v2_pools_base: {+tags: ['prod_exclude']}
+          ethereum:
+            labels_balancer_v2_pools_ethereum: {+tags: ['prod_exclude']}
+          gnosis:
+            labels_balancer_v2_pools_gnosis: {+tags: ['prod_exclude']}
+          labels_balancer_v2_pools: {+tags: ['prod_exclude']}
+          optimism: {+tags: ['prod_exclude']}
+          polygon: {+tags: ['prod_exclude']}
+          zkevm: {+tags: ['prod_exclude']}
+        pools:
+          zkevm: {+tags: ['prod_exclude']}
+      beethoven_x:
+        beethoven_x_fantom_pools_fees: {+tags: ['prod_exclude']}
+      curvefi:
+        fantom: {+tags: ['prod_exclude']}
+      equalizer:
+        fantom: {+tags: ['prod_exclude']}
+      lifi:
+        fantom: {+tags: ['prod_exclude']}
+      mento:
+        celo:
+          mento_v1_celo_pools: {+tags: ['prod_exclude']}
+      openocean:
+        fantom: {+tags: ['prod_exclude']}
+      paraswap:
+        fantom: {+tags: ['prod_exclude']}
+      spartacus_exchange:
+        fantom: {+tags: ['prod_exclude']}
+      spiritswap:
+        fantom: {+tags: ['prod_exclude']}
+      spookyswap:
+        fantom: {+tags: ['prod_exclude']}
+      sushiswap:
+        blast: {+tags: ['prod_exclude']}
+        fantom: {+tags: ['prod_exclude']}
+      uniswap:
+        blast:
+          base_liquidity_events: {+tags: ['prod_exclude']}
+          pools: {+tags: ['prod_exclude']}
+          uniswap_blast_base_liquidity_events: {+tags: ['prod_exclude']}
+          uniswap_blast_pools: {+tags: ['prod_exclude']}
+          uniswap_v4_blast_aggregator_base_trades: {+tags: ['prod_exclude']}
+          uniswap_v4_blast_sqrtpricex96: {+tags: ['prod_exclude']}
+          uniswap_v4_blast_sqrtpricex96_monthly: {+tags: ['prod_exclude']}
+          uniswap_v4_blast_swaps: {+tags: ['prod_exclude']}
+        optimism:
+          uniswap_optimism_ovm1_pool_mapping: {+tags: ['prod_exclude']}
+        uniswap_v4_aggregator_hooks: {+tags: ['prod_exclude']}
+        zora:
+          base_liquidity_events: {+tags: ['prod_exclude']}
+          pools: {+tags: ['prod_exclude']}
+          uniswap_v4_zora_aggregator_base_trades: {+tags: ['prod_exclude']}
+          uniswap_v4_zora_sqrtpricex96: {+tags: ['prod_exclude']}
+          uniswap_v4_zora_sqrtpricex96_monthly: {+tags: ['prod_exclude']}
+          uniswap_v4_zora_swaps: {+tags: ['prod_exclude']}
+          uniswap_zora_base_liquidity_events: {+tags: ['prod_exclude']}
+          uniswap_zora_pools: {+tags: ['prod_exclude']}
+      wigoswap:
+        fantom: {+tags: ['prod_exclude']}
+      zeroex:
+        avalanche_c:
+          zeroex_avalanche_c_api_fills: {+tags: ['prod_exclude']}
+        base:
+          zeroex_base_api_fills: {+tags: ['prod_exclude']}
+        blast: {+tags: ['prod_exclude']}
+        celo:
+          zeroex_celo_api_fills: {+tags: ['prod_exclude']}
+        fantom:
+          zeroex_fantom_api_fills: {+tags: ['prod_exclude']}
+          zeroex_fantom_api_fills_deduped: {+tags: ['prod_exclude']}
+    trades:
+      blast: {+tags: ['prod_exclude']}
+      corn: {+tags: ['prod_exclude']}
+      fantom:
+        dex_fantom_base_trades: {+tags: ['prod_exclude']}
+        platforms: {+tags: ['prod_exclude']}
+      nova: {+tags: ['prod_exclude']}
+      shape: {+tags: ['prod_exclude']}
+      sophon: {+tags: ['prod_exclude']}
+      story: {+tags: ['prod_exclude']}
+      superseed: {+tags: ['prod_exclude']}
+      tac: {+tags: ['prod_exclude']}
+      zkevm: {+tags: ['prod_exclude']}
+      zora: {+tags: ['prod_exclude']}
