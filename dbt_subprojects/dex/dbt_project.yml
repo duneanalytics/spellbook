@@ -75,46 +75,74 @@ models:
     _projects:
       balancer:
         labels:
-          arbitrum:
-            labels_balancer_v2_pools_arbitrum: {+tags: ['prod_exclude']}
-          avalanche_c:
-            labels_balancer_v2_pools_avalanche_c: {+tags: ['prod_exclude']}
-          base:
-            labels_balancer_v2_pools_base: {+tags: ['prod_exclude']}
+          arbitrum: {+tags: ['prod_exclude']}
+          avalanche_c: {+tags: ['prod_exclude']}
+          base: {+tags: ['prod_exclude']}
           ethereum:
             labels_balancer_v2_pools_ethereum: {+tags: ['prod_exclude']}
-          gnosis:
-            labels_balancer_v2_pools_gnosis: {+tags: ['prod_exclude']}
+            labels_balancer_v3_pools_ethereum: {+tags: ['prod_exclude']}
+          gnosis: {+tags: ['prod_exclude']}
+          hyperevm: {+tags: ['prod_exclude']}
           labels_balancer_v2_pools: {+tags: ['prod_exclude']}
+          labels_balancer_v3_pools: {+tags: ['prod_exclude']}
+          monad: {+tags: ['prod_exclude']}
           optimism: {+tags: ['prod_exclude']}
           plasma: {+tags: ['prod_exclude']}
           polygon: {+tags: ['prod_exclude']}
           zkevm: {+tags: ['prod_exclude']}
         pools:
+          gnosis:
+            balancer_v2_gnosis_pools_fees: {+tags: ['prod_exclude']}
           zkevm: {+tags: ['prod_exclude']}
+      bebop:
+        scroll: {+tags: ['prod_exclude']}
+        zksync: {+tags: ['prod_exclude']}
       beethoven_x:
         beethoven_x_fantom_pools_fees: {+tags: ['prod_exclude']}
+      beets:
+        beethoven_x_v2_sonic_pools_fees: {+tags: ['prod_exclude']}
       beraswap: {+tags: ['prod_exclude']}
       burrbear: {+tags: ['prod_exclude']}
       cow_protocol:
+        gnosis: {+tags: ['prod_exclude']}
         ink: {+tags: ['prod_exclude']}
+        linea: {+tags: ['prod_exclude']}
         plasma: {+tags: ['prod_exclude']}
+        robinhood: {+tags: ['prod_exclude']}
       curvefi:
+        celo: {+tags: ['prod_exclude']}
         fantom: {+tags: ['prod_exclude']}
+        gnosis: {+tags: ['prod_exclude']}
+        hyperevm: {+tags: ['prod_exclude']}
+        monad: {+tags: ['prod_exclude']}
+        robinhood: {+tags: ['prod_exclude']}
+      ekubo:
+        robinhood: {+tags: ['prod_exclude']}
+      elk_finance:
+        gnosis: {+tags: ['prod_exclude']}
       equalizer:
         fantom: {+tags: ['prod_exclude']}
+      eulerswap:
+        unichain:
+          eulerswap_unichain_pool_creations: {+tags: ['prod_exclude']}
+      honeyswap:
+        gnosis: {+tags: ['prod_exclude']}
       jelly_swap:
         jelly_swap_sei_pools_fees: {+tags: ['prod_exclude']}
+      kyberswap:
+        robinhood: {+tags: ['prod_exclude']}
+      levinswap:
+        gnosis: {+tags: ['prod_exclude']}
       lifi:
         fantom: {+tags: ['prod_exclude']}
-      mento:
-        celo:
-          mento_v1_celo_pools: {+tags: ['prod_exclude']}
+      mento: {+tags: ['prod_exclude']}
       openocean:
         fantom: {+tags: ['prod_exclude']}
       paraswap:
         fantom: {+tags: ['prod_exclude']}
+        gnosis: {+tags: ['prod_exclude']}
         plasma: {+tags: ['prod_exclude']}
+        unichain: {+tags: ['prod_exclude']}
       spartacus_exchange:
         fantom: {+tags: ['prod_exclude']}
       spiritswap:
@@ -126,15 +154,24 @@ models:
         berachain: {+tags: ['prod_exclude']}
         blast: {+tags: ['prod_exclude']}
         boba: {+tags: ['prod_exclude']}
+        celo: {+tags: ['prod_exclude']}
         fantom: {+tags: ['prod_exclude']}
+        gnosis: {+tags: ['prod_exclude']}
         hemi: {+tags: ['prod_exclude']}
+        hyperevm: {+tags: ['prod_exclude']}
         katana: {+tags: ['prod_exclude']}
+        linea: {+tags: ['prod_exclude']}
         mantle: {+tags: ['prod_exclude']}
         megaeth: {+tags: ['prod_exclude']}
+        monad: {+tags: ['prod_exclude']}
         nova: {+tags: ['prod_exclude']}
         plasma: {+tags: ['prod_exclude']}
+        robinhood: {+tags: ['prod_exclude']}
+        scroll: {+tags: ['prod_exclude']}
+        sonic: {+tags: ['prod_exclude']}
         taiko: {+tags: ['prod_exclude']}
         xlayer: {+tags: ['prod_exclude']}
+        zksync: {+tags: ['prod_exclude']}
       uniswap:
         arc: {+tags: ['prod_exclude']}
         blast:
@@ -146,6 +183,21 @@ models:
           uniswap_v4_blast_sqrtpricex96: {+tags: ['prod_exclude']}
           uniswap_v4_blast_sqrtpricex96_monthly: {+tags: ['prod_exclude']}
           uniswap_v4_blast_swaps: {+tags: ['prod_exclude']}
+        celo:
+          base_liquidity_events: {+tags: ['prod_exclude']}
+          pools: {+tags: ['prod_exclude']}
+          uniswap_celo_base_liquidity_events: {+tags: ['prod_exclude']}
+          uniswap_celo_pools: {+tags: ['prod_exclude']}
+          uniswap_v4_celo_aggregator_base_trades: {+tags: ['prod_exclude']}
+          uniswap_v4_celo_swaps: {+tags: ['prod_exclude']}
+        ethereum:
+          uniswap_v4_ethereum_sqrtpricex96: {+tags: ['prod_exclude']}
+          uniswap_v4_ethereum_sqrtpricex96_monthly: {+tags: ['prod_exclude']}
+        gnosis:
+          base_liquidity_events: {+tags: ['prod_exclude']}
+          pools: {+tags: ['prod_exclude']}
+          uniswap_gnosis_base_liquidity_events: {+tags: ['prod_exclude']}
+          uniswap_gnosis_pools: {+tags: ['prod_exclude']}
         ink:
           base_liquidity_events: {+tags: ['prod_exclude']}
           pools: {+tags: ['prod_exclude']}
@@ -155,11 +207,25 @@ models:
           uniswap_v4_ink_sqrtpricex96: {+tags: ['prod_exclude']}
           uniswap_v4_ink_sqrtpricex96_monthly: {+tags: ['prod_exclude']}
           uniswap_v4_ink_swaps: {+tags: ['prod_exclude']}
+        linea:
+          base_liquidity_events: {+tags: ['prod_exclude']}
+          pools: {+tags: ['prod_exclude']}
+          uniswap_linea_base_liquidity_events: {+tags: ['prod_exclude']}
+          uniswap_linea_pools: {+tags: ['prod_exclude']}
         mantle:
           base_liquidity_events: {+tags: ['prod_exclude']}
           pools: {+tags: ['prod_exclude']}
           uniswap_mantle_base_liquidity_events: {+tags: ['prod_exclude']}
           uniswap_mantle_pools: {+tags: ['prod_exclude']}
+        monad:
+          base_liquidity_events: {+tags: ['prod_exclude']}
+          pools: {+tags: ['prod_exclude']}
+          uniswap_monad_base_liquidity_events: {+tags: ['prod_exclude']}
+          uniswap_monad_pools: {+tags: ['prod_exclude']}
+          uniswap_v4_monad_aggregator_base_trades: {+tags: ['prod_exclude']}
+          uniswap_v4_monad_sqrtpricex96: {+tags: ['prod_exclude']}
+          uniswap_v4_monad_sqrtpricex96_monthly: {+tags: ['prod_exclude']}
+          uniswap_v4_monad_swaps: {+tags: ['prod_exclude']}
         optimism:
           uniswap_optimism_ovm1_pool_mapping: {+tags: ['prod_exclude']}
         plasma:
@@ -167,7 +233,27 @@ models:
           pools: {+tags: ['prod_exclude']}
           uniswap_plasma_base_liquidity_events: {+tags: ['prod_exclude']}
           uniswap_plasma_pools: {+tags: ['prod_exclude']}
+        robinhood: {+tags: ['prod_exclude']}
+        scroll:
+          base_liquidity_events: {+tags: ['prod_exclude']}
+          pools: {+tags: ['prod_exclude']}
+          uniswap_scroll_base_liquidity_events: {+tags: ['prod_exclude']}
+          uniswap_scroll_pools: {+tags: ['prod_exclude']}
+        sonic:
+          base_liquidity_events: {+tags: ['prod_exclude']}
+          pools: {+tags: ['prod_exclude']}
+          uniswap_sonic_base_liquidity_events: {+tags: ['prod_exclude']}
+          uniswap_sonic_pools: {+tags: ['prod_exclude']}
         tempo: {+tags: ['prod_exclude']}
+        unichain:
+          base_liquidity_events: {+tags: ['prod_exclude']}
+          pools: {+tags: ['prod_exclude']}
+          uniswap_unichain_base_liquidity_events: {+tags: ['prod_exclude']}
+          uniswap_unichain_pools: {+tags: ['prod_exclude']}
+          uniswap_v4_unichain_aggregator_base_trades: {+tags: ['prod_exclude']}
+          uniswap_v4_unichain_sqrtpricex96: {+tags: ['prod_exclude']}
+          uniswap_v4_unichain_sqrtpricex96_monthly: {+tags: ['prod_exclude']}
+          uniswap_v4_unichain_swaps: {+tags: ['prod_exclude']}
         uniswap_v4_aggregator_hooks: {+tags: ['prod_exclude']}
         worldchain:
           base_liquidity_events: {+tags: ['prod_exclude']}
@@ -180,6 +266,11 @@ models:
           uniswap_worldchain_pools: {+tags: ['prod_exclude']}
         xlayer:
           uniswap_v4_xlayer_swaps: {+tags: ['prod_exclude']}
+        zksync:
+          base_liquidity_events: {+tags: ['prod_exclude']}
+          pools: {+tags: ['prod_exclude']}
+          uniswap_zksync_base_liquidity_events: {+tags: ['prod_exclude']}
+          uniswap_zksync_pools: {+tags: ['prod_exclude']}
         zora:
           base_liquidity_events: {+tags: ['prod_exclude']}
           pools: {+tags: ['prod_exclude']}
@@ -203,11 +294,17 @@ models:
         blast: {+tags: ['prod_exclude']}
         celo:
           zeroex_celo_api_fills: {+tags: ['prod_exclude']}
+          zeroex_celo_api_fills_deduped: {+tags: ['prod_exclude']}
         fantom:
           zeroex_fantom_api_fills: {+tags: ['prod_exclude']}
           zeroex_fantom_api_fills_deduped: {+tags: ['prod_exclude']}
         ink: {+tags: ['prod_exclude']}
+        linea: {+tags: ['prod_exclude']}
         mantle: {+tags: ['prod_exclude']}
+        monad: {+tags: ['prod_exclude']}
+        robinhood: {+tags: ['prod_exclude']}
+        scroll: {+tags: ['prod_exclude']}
+        unichain: {+tags: ['prod_exclude']}
         worldchain: {+tags: ['prod_exclude']}
     trades:
       abstract: {+tags: ['prod_exclude']}
@@ -216,6 +313,7 @@ models:
       berachain: {+tags: ['prod_exclude']}
       blast: {+tags: ['prod_exclude']}
       boba: {+tags: ['prod_exclude']}
+      celo: {+tags: ['prod_exclude']}
       corn: {+tags: ['prod_exclude']}
       cronos:
         dex_cronos_base_trades: {+tags: ['prod_exclude']}
@@ -225,23 +323,42 @@ models:
         platforms: {+tags: ['prod_exclude']}
       flare: {+tags: ['prod_exclude']}
       flow: {+tags: ['prod_exclude']}
+      gnosis:
+        dex_gnosis_base_trades: {+tags: ['prod_exclude']}
+        platforms: {+tags: ['prod_exclude']}
       hemi: {+tags: ['prod_exclude']}
+      hyperevm:
+        dex_hyperevm_base_trades: {+tags: ['prod_exclude']}
+        platforms: {+tags: ['prod_exclude']}
       ink: {+tags: ['prod_exclude']}
       kaia: {+tags: ['prod_exclude']}
       katana: {+tags: ['prod_exclude']}
+      linea:
+        dex_linea_base_trades: {+tags: ['prod_exclude']}
+        platforms: {+tags: ['prod_exclude']}
       mantle: {+tags: ['prod_exclude']}
       megaeth: {+tags: ['prod_exclude']}
       mezo: {+tags: ['prod_exclude']}
+      monad:
+        dex_monad_base_trades: {+tags: ['prod_exclude']}
+        platforms: {+tags: ['prod_exclude']}
       morph: {+tags: ['prod_exclude']}
       nova: {+tags: ['prod_exclude']}
       opbnb: {+tags: ['prod_exclude']}
       peaq: {+tags: ['prod_exclude']}
       plasma: {+tags: ['prod_exclude']}
       plume: {+tags: ['prod_exclude']}
+      robinhood:
+        dex_robinhood_base_trades: {+tags: ['prod_exclude']}
+        platforms: {+tags: ['prod_exclude']}
       ronin: {+tags: ['prod_exclude']}
+      scroll: {+tags: ['prod_exclude']}
       sei: {+tags: ['prod_exclude']}
       shape: {+tags: ['prod_exclude']}
       somnia: {+tags: ['prod_exclude']}
+      sonic:
+        dex_sonic_base_trades: {+tags: ['prod_exclude']}
+        platforms: {+tags: ['prod_exclude']}
       sophon: {+tags: ['prod_exclude']}
       story: {+tags: ['prod_exclude']}
       superseed: {+tags: ['prod_exclude']}
@@ -250,7 +367,13 @@ models:
       tempo: {+tags: ['prod_exclude']}
       tezos_evm: {+tags: ['prod_exclude']}
       tron: {+tags: ['prod_exclude']}
+      unichain:
+        dex_unichain_base_trades: {+tags: ['prod_exclude']}
+        platforms: {+tags: ['prod_exclude']}
       worldchain: {+tags: ['prod_exclude']}
       xlayer: {+tags: ['prod_exclude']}
       zkevm: {+tags: ['prod_exclude']}
+      zksync:
+        dex_zksync_base_trades: {+tags: ['prod_exclude']}
+        platforms: {+tags: ['prod_exclude']}
       zora: {+tags: ['prod_exclude']}
