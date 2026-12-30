@@ -154,7 +154,7 @@ select
     , tx_to
     , tx_nonce
     , tx_gas_used
-    , tx_gas_price
+    , {% if blockchain.name == 'ethereum' %}cast(tx_gas_price as bigint) as tx_gas_price{% else %}tx_gas_price{% endif %}
     , tx_priority_fee_per_gas
     , tx_index -- it is necessary to determine the order of creations in the block
     , coalesce(initial_call_trace_address, call_trace_address) as call_trace_address -- required for the correct joining of transfers
