@@ -10,10 +10,14 @@
 -- prices.usd is coinpaprika_raw inner joined to tokens_old on token_id. One token_id fans out to
 -- many tokens, so aggregate per token_id and day first, then join the much smaller result.
 -- The outer aggregation stays general in case several token_ids share one output group.
+-- DP-5641: one BNB DOGE token stopped tracking Dogecoin when unlimited minting began on 2026-12-20
+-- at 14:51 UTC. Splitting that day at the cutoff keeps its earlier prices. curated-data applies the
+-- same rule to prices.usd in the macro coinpaprika_price_applies.
 with token_day as (
     select
         token_id
         , cast(date_trunc('day', minute) as date) as day
+        , minute >= timestamp '2026-12-20 14:51 UTC' as after_bnb_doge_cutoff
         , sum(price) as price_sum
         , count(price) as price_count
         , min_by(price, minute) as price_open
@@ -24,7 +28,7 @@ with token_day as (
         , max(minute) as minute_close
     from {{ source('prices', 'coinpaprika_raw') }}
     where cast(date_trunc('day', minute) as date) < cast(date_trunc('day', now()) as date) -- exclude ongoing day
-    group by 1, 2
+    group by 1, 2, 3
 )
 
 select
@@ -41,4 +45,7 @@ select
 from token_day as p
 inner join {{ source('prices', 'tokens_old') }} as t
     on p.token_id = t.token_id
+where not p.after_bnb_doge_cutoff
+    or t.blockchain is distinct from 'bnb'
+    or t.contract_address is distinct from 0x4206931337dc273a630d328da6441786bfad668f
 group by 1, 2, 3, 4, 5
