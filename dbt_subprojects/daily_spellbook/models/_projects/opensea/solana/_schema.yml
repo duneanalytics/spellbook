@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: opensea_solana_token_trades
+    meta:
+      blockchain: solana
+      project: opensea
+    config:
+      tags: ['solana', 'opensea', 'trades']
+    description: >
+      Token swaps on Solana made in the OpenSea app, taken from dex_solana.trades. One row per swap instruction.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - tx_id
+              - outer_instruction_index
+              - inner_instruction_index
+    columns:
+      - name: tx_id
+        description: "Solana transaction signature"
+        data_tests:
+          - not_null
+      - name: outer_instruction_index
+        description: "Position of the top-level instruction in the transaction"
+        data_tests:
+          - not_null
+      - name: inner_instruction_index
+        description: "Position of the swap inside the top-level instruction, 0 when the swap is the top-level instruction"
+        data_tests:
+          - not_null
