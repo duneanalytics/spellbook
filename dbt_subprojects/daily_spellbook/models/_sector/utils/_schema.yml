@@ -5,7 +5,7 @@ models:
     meta:
       docs_slug: /curated/utilities/days
     config:
-      tags: [ 'utils', 'days' ]
+      tags: [ 'utils', 'days', 'prod_exclude']
     description: >
       Utility model to have a table of days from bitcoin genesis to current date
   
@@ -13,7 +13,7 @@ models:
     meta:
       docs_slug: /curated/utilities/hours
     config:
-      tags: [ 'utils', 'hours' ]
+      tags: [ 'utils', 'hours', 'prod_exclude']
     description: >
       Utility model to have a table of hours from bitcoin genesis to current timestamp
 
@@ -58,6 +58,8 @@ models:
       Utility model to have a table of quarters from bitcoin genesis to current timestamp
 
   - name: utils_days_table
+    config:
+      tags: ['prod_exclude'] # curated-data writes this
     description: >
       materialized model of days, including some days in the future
     columns:
@@ -70,6 +72,8 @@ models:
                 datepart: 'day'
 
   - name: utils_hours_table
+    config:
+      tags: ['prod_exclude'] # curated-data writes this
     description: >
       materialized model of hours, including some hours in the future
     columns:
