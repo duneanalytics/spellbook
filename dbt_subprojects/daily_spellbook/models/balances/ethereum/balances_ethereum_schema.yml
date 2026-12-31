@@ -7,7 +7,7 @@ models:
       sector: balances
       project: genesis
     config:
-      tags: ['balances', 'ethereum', 'genesis', 'bernat']
+      tags: ['balances', 'ethereum', 'genesis', 'bernat', 'prod_exclude'] # curated-data writes this
     description: >
         Ethereum balances at genesis. Sourced from https://github.com/ethereum/ethereumj/blob/develop/ethereumj-core/src/main/resources/genesis/frontier.json
     columns:
