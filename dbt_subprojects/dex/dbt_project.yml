@@ -97,6 +97,8 @@ models:
           polygon: {+tags: ['prod_exclude']}
           zkevm: {+tags: ['prod_exclude']}
         pools:
+          arbitrum:
+            balancer_v2_arbitrum_pools_fees: {+tags: ['prod_exclude']}
           base:
             balancer_v2_base_pools_fees: {+tags: ['prod_exclude']}
           ethereum:
@@ -105,6 +107,7 @@ models:
             balancer_v2_gnosis_pools_fees: {+tags: ['prod_exclude']}
           zkevm: {+tags: ['prod_exclude']}
       bebop:
+        arbitrum: {+tags: ['prod_exclude']}
         base: {+tags: ['prod_exclude']}
         ethereum: {+tags: ['prod_exclude']}
         scroll: {+tags: ['prod_exclude']}
@@ -116,6 +119,7 @@ models:
       beraswap: {+tags: ['prod_exclude']}
       burrbear: {+tags: ['prod_exclude']}
       cow_protocol:
+        arbitrum: {+tags: ['prod_exclude']}
         base: {+tags: ['prod_exclude']}
         ethereum: {+tags: ['prod_exclude']}
         gnosis: {+tags: ['prod_exclude']}
@@ -124,6 +128,7 @@ models:
         plasma: {+tags: ['prod_exclude']}
         robinhood: {+tags: ['prod_exclude']}
       curvefi:
+        arbitrum: {+tags: ['prod_exclude']}
         base: {+tags: ['prod_exclude']}
         celo: {+tags: ['prod_exclude']}
         ethereum: {+tags: ['prod_exclude']}
@@ -133,6 +138,7 @@ models:
         monad: {+tags: ['prod_exclude']}
         robinhood: {+tags: ['prod_exclude']}
       dodo:
+        arbitrum: {+tags: ['prod_exclude']}
         base: {+tags: ['prod_exclude']}
         ethereum: {+tags: ['prod_exclude']}
       ekubo:
@@ -143,11 +149,18 @@ models:
       equalizer:
         fantom: {+tags: ['prod_exclude']}
       eulerswap:
+        arbitrum:
+          eulerswap_arbitrum_pool_creations: {+tags: ['prod_exclude']}
         ethereum:
           eulerswap_ethereum_pool_creations: {+tags: ['prod_exclude']}
         unichain:
           eulerswap_unichain_pool_creations: {+tags: ['prod_exclude']}
       fluid:
+        arbitrum:
+          fluid_arbitrum_dex_fee_updates: {+tags: ['prod_exclude']}
+          fluid_arbitrum_dex_initializations: {+tags: ['prod_exclude']}
+          fluid_arbitrum_liquidity_events: {+tags: ['prod_exclude']}
+          fluid_arbitrum_pools: {+tags: ['prod_exclude']}
         base:
           fluid_base_dex_fee_updates: {+tags: ['prod_exclude']}
           fluid_base_dex_initializations: {+tags: ['prod_exclude']}
@@ -163,6 +176,7 @@ models:
       jelly_swap:
         jelly_swap_sei_pools_fees: {+tags: ['prod_exclude']}
       kyberswap:
+        arbitrum: {+tags: ['prod_exclude']}
         base: {+tags: ['prod_exclude']}
         ethereum: {+tags: ['prod_exclude']}
         robinhood: {+tags: ['prod_exclude']}
@@ -174,6 +188,7 @@ models:
         ethereum: {+tags: ['prod_exclude']}
       mento: {+tags: ['prod_exclude']}
       odos:
+        arbitrum: {+tags: ['prod_exclude']}
         base: {+tags: ['prod_exclude']}
         ethereum: {+tags: ['prod_exclude']}
       openocean:
@@ -181,9 +196,11 @@ models:
         ethereum: {+tags: ['prod_exclude']}
         fantom: {+tags: ['prod_exclude']}
       pancakeswap:
+        arbitrum: {+tags: ['prod_exclude']}
         base: {+tags: ['prod_exclude']}
         ethereum: {+tags: ['prod_exclude']}
       paraswap:
+        arbitrum: {+tags: ['prod_exclude']}
         base: {+tags: ['prod_exclude']}
         ethereum: {+tags: ['prod_exclude']}
         fantom: {+tags: ['prod_exclude']}
@@ -198,6 +215,7 @@ models:
         fantom: {+tags: ['prod_exclude']}
       sushiswap:
         apechain: {+tags: ['prod_exclude']}
+        arbitrum: {+tags: ['prod_exclude']}
         base: {+tags: ['prod_exclude']}
         berachain: {+tags: ['prod_exclude']}
         blast: {+tags: ['prod_exclude']}
@@ -224,6 +242,15 @@ models:
       tokenlon:
         ethereum: {+tags: ['prod_exclude']}
       uniswap:
+        arbitrum:
+          base_liquidity_events: {+tags: ['prod_exclude']}
+          pools: {+tags: ['prod_exclude']}
+          uniswap_arbitrum_base_liquidity_events: {+tags: ['prod_exclude']}
+          uniswap_arbitrum_pools: {+tags: ['prod_exclude']}
+          uniswap_v4_arbitrum_aggregator_base_trades: {+tags: ['prod_exclude']}
+          uniswap_v4_arbitrum_sqrtpricex96: {+tags: ['prod_exclude']}
+          uniswap_v4_arbitrum_sqrtpricex96_monthly: {+tags: ['prod_exclude']}
+          uniswap_v4_arbitrum_swaps: {+tags: ['prod_exclude']}
         arc: {+tags: ['prod_exclude']}
         base:
           base_liquidity_events: {+tags: ['prod_exclude']}
@@ -349,10 +376,10 @@ models:
       wigoswap:
         fantom: {+tags: ['prod_exclude']}
       yield_yak:
+        arbitrum: {+tags: ['prod_exclude']}
         mantle: {+tags: ['prod_exclude']}
       zeroex:
-        arbitrum:
-          zeroex_arbitrum_native_fills: {+tags: ['prod_exclude']}
+        arbitrum: {+tags: ['prod_exclude']}
         arc: {+tags: ['prod_exclude']}
         avalanche_c:
           zeroex_avalanche_c_api_fills: {+tags: ['prod_exclude']}
@@ -385,6 +412,9 @@ models:
     trades:
       abstract: {+tags: ['prod_exclude']}
       apechain: {+tags: ['prod_exclude']}
+      arbitrum:
+        dex_arbitrum_base_trades: {+tags: ['prod_exclude']}
+        platforms: {+tags: ['prod_exclude']}
       arc: {+tags: ['prod_exclude']}
       base:
         dex_base_base_trades: {+tags: ['prod_exclude']}
