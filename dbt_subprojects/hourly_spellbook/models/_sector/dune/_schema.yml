@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: dune_blockchains
+    config:
+      tags: ['prod_exclude'] # curated-data writes this
     meta:
       sector: dune
       short_description: "Reference table of all blockchains available on Dune, including chain metadata and identifiers."
