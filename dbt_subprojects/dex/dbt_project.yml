@@ -75,6 +75,10 @@ models:
     _projects:
       aerodrome:
         base: {+tags: ['prod_exclude']}
+      angstrom:
+        ethereum:
+          angstrom_ethereum_bundle_transactions: {+tags: ['prod_exclude']}
+          angstrom_ethereum_fee_events: {+tags: ['prod_exclude']}
       balancer:
         labels:
           arbitrum: {+tags: ['prod_exclude']}
@@ -95,11 +99,14 @@ models:
         pools:
           base:
             balancer_v2_base_pools_fees: {+tags: ['prod_exclude']}
+          ethereum:
+            balancer_v2_ethereum_pools_fees: {+tags: ['prod_exclude']}
           gnosis:
             balancer_v2_gnosis_pools_fees: {+tags: ['prod_exclude']}
           zkevm: {+tags: ['prod_exclude']}
       bebop:
         base: {+tags: ['prod_exclude']}
+        ethereum: {+tags: ['prod_exclude']}
         scroll: {+tags: ['prod_exclude']}
         zksync: {+tags: ['prod_exclude']}
       beethoven_x:
@@ -110,6 +117,7 @@ models:
       burrbear: {+tags: ['prod_exclude']}
       cow_protocol:
         base: {+tags: ['prod_exclude']}
+        ethereum: {+tags: ['prod_exclude']}
         gnosis: {+tags: ['prod_exclude']}
         ink: {+tags: ['prod_exclude']}
         linea: {+tags: ['prod_exclude']}
@@ -118,6 +126,7 @@ models:
       curvefi:
         base: {+tags: ['prod_exclude']}
         celo: {+tags: ['prod_exclude']}
+        ethereum: {+tags: ['prod_exclude']}
         fantom: {+tags: ['prod_exclude']}
         gnosis: {+tags: ['prod_exclude']}
         hyperevm: {+tags: ['prod_exclude']}
@@ -125,13 +134,17 @@ models:
         robinhood: {+tags: ['prod_exclude']}
       dodo:
         base: {+tags: ['prod_exclude']}
+        ethereum: {+tags: ['prod_exclude']}
       ekubo:
+        ethereum: {+tags: ['prod_exclude']}
         robinhood: {+tags: ['prod_exclude']}
       elk_finance:
         gnosis: {+tags: ['prod_exclude']}
       equalizer:
         fantom: {+tags: ['prod_exclude']}
       eulerswap:
+        ethereum:
+          eulerswap_ethereum_pool_creations: {+tags: ['prod_exclude']}
         unichain:
           eulerswap_unichain_pool_creations: {+tags: ['prod_exclude']}
       fluid:
@@ -140,27 +153,39 @@ models:
           fluid_base_dex_initializations: {+tags: ['prod_exclude']}
           fluid_base_liquidity_events: {+tags: ['prod_exclude']}
           fluid_base_pools: {+tags: ['prod_exclude']}
+        ethereum:
+          fluid_ethereum_dex_fee_updates: {+tags: ['prod_exclude']}
+          fluid_ethereum_dex_initializations: {+tags: ['prod_exclude']}
+          fluid_ethereum_liquidity_events: {+tags: ['prod_exclude']}
+          fluid_v1_ethereum_pools: {+tags: ['prod_exclude']}
       honeyswap:
         gnosis: {+tags: ['prod_exclude']}
       jelly_swap:
         jelly_swap_sei_pools_fees: {+tags: ['prod_exclude']}
       kyberswap:
         base: {+tags: ['prod_exclude']}
+        ethereum: {+tags: ['prod_exclude']}
         robinhood: {+tags: ['prod_exclude']}
       levinswap:
         gnosis: {+tags: ['prod_exclude']}
       lifi:
         fantom: {+tags: ['prod_exclude']}
+      lista_smartswap:
+        ethereum: {+tags: ['prod_exclude']}
       mento: {+tags: ['prod_exclude']}
       odos:
         base: {+tags: ['prod_exclude']}
+        ethereum: {+tags: ['prod_exclude']}
       openocean:
         base: {+tags: ['prod_exclude']}
+        ethereum: {+tags: ['prod_exclude']}
         fantom: {+tags: ['prod_exclude']}
       pancakeswap:
         base: {+tags: ['prod_exclude']}
+        ethereum: {+tags: ['prod_exclude']}
       paraswap:
         base: {+tags: ['prod_exclude']}
+        ethereum: {+tags: ['prod_exclude']}
         fantom: {+tags: ['prod_exclude']}
         gnosis: {+tags: ['prod_exclude']}
         plasma: {+tags: ['prod_exclude']}
@@ -178,6 +203,7 @@ models:
         blast: {+tags: ['prod_exclude']}
         boba: {+tags: ['prod_exclude']}
         celo: {+tags: ['prod_exclude']}
+        ethereum: {+tags: ['prod_exclude']}
         fantom: {+tags: ['prod_exclude']}
         gnosis: {+tags: ['prod_exclude']}
         hemi: {+tags: ['prod_exclude']}
@@ -195,6 +221,8 @@ models:
         taiko: {+tags: ['prod_exclude']}
         xlayer: {+tags: ['prod_exclude']}
         zksync: {+tags: ['prod_exclude']}
+      tokenlon:
+        ethereum: {+tags: ['prod_exclude']}
       uniswap:
         arc: {+tags: ['prod_exclude']}
         base:
@@ -223,8 +251,14 @@ models:
           uniswap_v4_celo_aggregator_base_trades: {+tags: ['prod_exclude']}
           uniswap_v4_celo_swaps: {+tags: ['prod_exclude']}
         ethereum:
+          base_liquidity_events: {+tags: ['prod_exclude']}
+          pools: {+tags: ['prod_exclude']}
+          uniswap_ethereum_base_liquidity_events: {+tags: ['prod_exclude']}
+          uniswap_ethereum_pools: {+tags: ['prod_exclude']}
+          uniswap_v4_ethereum_aggregator_base_trades: {+tags: ['prod_exclude']}
           uniswap_v4_ethereum_sqrtpricex96: {+tags: ['prod_exclude']}
           uniswap_v4_ethereum_sqrtpricex96_monthly: {+tags: ['prod_exclude']}
+          uniswap_v4_ethereum_swaps: {+tags: ['prod_exclude']}
         gnosis:
           base_liquidity_events: {+tags: ['prod_exclude']}
           pools: {+tags: ['prod_exclude']}
@@ -317,15 +351,20 @@ models:
       yield_yak:
         mantle: {+tags: ['prod_exclude']}
       zeroex:
+        arbitrum:
+          zeroex_arbitrum_native_fills: {+tags: ['prod_exclude']}
         arc: {+tags: ['prod_exclude']}
         avalanche_c:
           zeroex_avalanche_c_api_fills: {+tags: ['prod_exclude']}
         base: {+tags: ['prod_exclude']}
         berachain: {+tags: ['prod_exclude']}
         blast: {+tags: ['prod_exclude']}
+        bnb:
+          zeroex_bnb_native_fills: {+tags: ['prod_exclude']}
         celo:
           zeroex_celo_api_fills: {+tags: ['prod_exclude']}
           zeroex_celo_api_fills_deduped: {+tags: ['prod_exclude']}
+        ethereum: {+tags: ['prod_exclude']}
         fantom:
           zeroex_fantom_api_fills: {+tags: ['prod_exclude']}
           zeroex_fantom_api_fills_deduped: {+tags: ['prod_exclude']}
@@ -333,10 +372,16 @@ models:
         linea: {+tags: ['prod_exclude']}
         mantle: {+tags: ['prod_exclude']}
         monad: {+tags: ['prod_exclude']}
+        optimism:
+          zeroex_optimism_native_fills: {+tags: ['prod_exclude']}
+        polygon:
+          zeroex_polygon_native_fills: {+tags: ['prod_exclude']}
         robinhood: {+tags: ['prod_exclude']}
         scroll: {+tags: ['prod_exclude']}
         unichain: {+tags: ['prod_exclude']}
         worldchain: {+tags: ['prod_exclude']}
+        zeroex_native_fills: {+tags: ['prod_exclude']}
+        zeroex_native_trades: {+tags: ['prod_exclude']}
     trades:
       abstract: {+tags: ['prod_exclude']}
       apechain: {+tags: ['prod_exclude']}
@@ -415,6 +460,9 @@ models:
       corn: {+tags: ['prod_exclude']}
       cronos:
         dex_cronos_base_trades: {+tags: ['prod_exclude']}
+        platforms: {+tags: ['prod_exclude']}
+      ethereum:
+        dex_ethereum_base_trades: {+tags: ['prod_exclude']}
         platforms: {+tags: ['prod_exclude']}
       fantom:
         dex_fantom_base_trades: {+tags: ['prod_exclude']}

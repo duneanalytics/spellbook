@@ -355,6 +355,7 @@ models:
       balancer:
         erc4626_tokens:
           base: {+tags: ['prod_exclude']}
+          ethereum: {+tags: ['prod_exclude']}
           gnosis: {+tags: ['prod_exclude']}
           hyperevm: {+tags: ['prod_exclude']}
           monad: {+tags: ['prod_exclude']}
