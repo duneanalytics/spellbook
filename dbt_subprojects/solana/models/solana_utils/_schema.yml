@@ -5,7 +5,7 @@ models:
     meta:
       blockchain: solana
     config:
-      tags: ['solana','token_accounts']
+      tags: ['solana','token_accounts','prod_exclude'] # curated-data writes this
     description: >
         unique token_mint_address and address pairs from solana.account_activity
     columns:
@@ -47,7 +47,7 @@ models:
       blockchain: solana
       short_description: "Daily SOL and SPL token balances for each Solana address, tracking how holdings change over time."
     config:
-      tags: ['solana','balances']
+      tags: ['solana','balances','prod_exclude'] # curated-data writes this
     description: >
         get the daily balances for each address, from which we can materialize a latest balance later on.
     columns:
@@ -69,7 +69,7 @@ models:
       short_description: "Latest SOL and SPL token balances for each Solana address, including token_balance_owner for delegated accounts."
       docs_slug: /curated/balances/solana-latest-balances
     config:
-      tags: ['solana','balances']
+      tags: ['solana','balances','prod_exclude'] # curated-data writes this
     description: >
         get the latest balances for each address
     columns:

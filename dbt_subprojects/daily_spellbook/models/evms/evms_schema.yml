@@ -485,7 +485,7 @@ models:
       blockchain: ethereum, polygon, bnb, avalanche_c, gnosis, fantom, optimism, arbitrum, celo, base, goerli, zksync, zora, scroll, linea, zkevm, blast, mantle, mode, sei, ronin, ink, sophon
       sector: evms
     config:
-      tags: ["evms", "info"]
+      tags: ["evms", "info", 'prod_exclude']
     description: "Some information about the EVM chains"
     columns:
       - name: chain_id
