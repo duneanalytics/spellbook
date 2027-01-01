@@ -17,7 +17,7 @@ SELECT
     , t.block_number
     , t.hash AS tx_hash
     , t.index AS tx_index
-    , t.gas_price
+    , cast(t.gas_price AS bigint) AS gas_price
     , t.gas_used
     , (t.gas_price / 1e18) * t.gas_used AS verification_fee_native
     , {{ evm_get_calldata_gas_from_data('t.data') }} AS calldata_gas_used

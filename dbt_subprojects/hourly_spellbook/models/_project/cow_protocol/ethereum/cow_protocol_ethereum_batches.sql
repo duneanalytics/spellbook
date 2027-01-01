@@ -95,7 +95,7 @@ combined_batch_info as (
         batch_value,
         solver as solver_address,
         evt_tx_hash as tx_hash,
-        gas_price,
+        cast(gas_price as bigint) as gas_price,
         gas_used,
         ((gas_price / pow(10, 9)) * gas_used * eth_price) / pow(10, 9) as tx_cost_usd,
         fee_value,

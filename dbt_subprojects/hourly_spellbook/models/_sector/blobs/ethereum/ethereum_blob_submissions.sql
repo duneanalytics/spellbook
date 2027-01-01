@@ -56,7 +56,7 @@ SELECT
     , t.block_date
     , beacon.slot as beacon_slot_number
     , beacon.epoch as beacon_epoch
-    , t.value as tx_value
+    , cast(t.value as decimal(38, 0)) as tx_value
     , t.hash as tx_hash
     , t."from" as blob_submitter
     , t.to as blob_receiver
