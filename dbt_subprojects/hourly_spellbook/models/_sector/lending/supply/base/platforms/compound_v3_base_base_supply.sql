@@ -15,6 +15,7 @@
     {'contract': 'cUSDCv3'},
     {'contract': 'cUSDbCv3Comet'},
     {'contract': 'cWETHv3'},
+    {'contract': 'cAEROv3'},
   ]
 %}
 

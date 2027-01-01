@@ -12,15 +12,19 @@ sources:
       - name: cUSDCv3_evt_Supply
       - name: cUSDbCv3Comet_evt_Supply
       - name: cWETHv3_evt_Supply
+      - name: cAEROv3_evt_Supply
       - name: cUSDCv3_evt_Withdraw
       - name: cUSDbCv3Comet_evt_Withdraw
       - name: cWETHv3_evt_Withdraw
+      - name: cAEROv3_evt_Withdraw
       - name: cUSDCv3_evt_Transfer
       - name: cUSDbCv3Comet_evt_Transfer
       - name: cWETHv3_evt_Transfer
+      - name: cAEROv3_evt_Transfer
       - name: cUSDCv3_evt_AbsorbDebt
       - name: cUSDbCv3Comet_evt_AbsorbDebt
       - name: cWETHv3_evt_AbsorbDebt
+      - name: cAEROv3_evt_AbsorbDebt
 
   - name: seamlessprotocol_base
     tables:
@@ -51,6 +55,21 @@ sources:
       - name: mrETH_evt_Borrow
       - name: mrETH_evt_RepayBorrow
       - name: mrETH_evt_LiquidateBorrow
+      - name: mAERO_evt_Borrow
+      - name: mAERO_evt_RepayBorrow
+      - name: mAERO_evt_LiquidateBorrow
+      - name: mAMO_evt_Borrow
+      - name: mAMO_evt_RepayBorrow
+      - name: mAMO_evt_LiquidateBorrow
+      - name: mcbBTC_evt_Borrow
+      - name: mcbBTC_evt_RepayBorrow
+      - name: mcbBTC_evt_LiquidateBorrow
+      - name: MErc20Delegate_evt_Borrow
+      - name: MErc20Delegate_evt_RepayBorrow
+      - name: MErc20Delegate_evt_LiquidateBorrow
+      - name: MErc20Delegator_evt_Borrow
+      - name: MErc20Delegator_evt_RepayBorrow
+      - name: MErc20Delegator_evt_LiquidateBorrow
 
   - name: sonne_finance_base
     tables:
