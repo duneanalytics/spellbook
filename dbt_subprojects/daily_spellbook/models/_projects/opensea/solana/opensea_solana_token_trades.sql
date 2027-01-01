@@ -5,7 +5,7 @@
         materialized = 'incremental',
         file_format = 'delta',
         incremental_strategy = 'merge',
-        unique_key = ['blockchain', 'project', 'trader_id', 'block_time', 'token_bought_symbol', 'token_bought_mint_address', 'token_sold_symbol', 'token_sold_mint_address', 'token_sold_amount', 'amount_usd', 'tx_id', 'inner_instruction_index', 'outer_instruction_index'],
+        unique_key = ['tx_id', 'outer_instruction_index', 'inner_instruction_index'],
         incremental_predicates = [incremental_predicate('DBT_INTERNAL_DEST.block_time')],
     )
 }}
