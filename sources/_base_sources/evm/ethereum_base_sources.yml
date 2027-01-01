@@ -8,6 +8,7 @@ sources:
     description: "Raw EVM tables for the ethereum chain. This source provides access to fundamental blockchain data like blocks, transactions, logs, and traces."
     tables:
       - name: transactions
+        identifier: transactions_v2
         # description: "Contains detailed information about each transaction executed on the ethereum network. Includes sender, receiver, value, gas details, status, input data, and potentially L2-specific L1 submission info."
         description: "{{ doc('ethereum_transactions_doc') }}"
         columns:
