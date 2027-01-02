@@ -200,7 +200,3 @@ models:
         zerofi:
           zerofi_solana_base_trades: {+tags: ['prod_exclude']}
           zerofi_solana_stg_raw_swaps: {+tags: ['prod_exclude']}
-      gas:
-        gas_backfills:
-          tx_fees:
-            +tags: ['prod_exclude'] # curated-data writes these tables
