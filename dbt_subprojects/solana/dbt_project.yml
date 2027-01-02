@@ -70,6 +70,136 @@ models:
     +schema: no_schema    # this should be overriden in model specific configs
     +view_security: invoker
     _sector:
+      # curated-data writes these tables. Spellbook keeps the models so that its other models can still ref() them.
+      dex:
+        alphaq:
+          alphaq_solana_base_trades: {+tags: ['prod_exclude']}
+          alphaq_solana_stg_raw_swaps: {+tags: ['prod_exclude']}
+        aquifer:
+          aquifer_solana_base_trades: {+tags: ['prod_exclude']}
+          aquifer_solana_stg_raw_swaps: {+tags: ['prod_exclude']}
+          aquifer_v2_solana_base_trades: {+tags: ['prod_exclude']}
+          aquifer_v2_solana_stg_raw_swaps: {+tags: ['prod_exclude']}
+        bisonfi:
+          bisonfi_solana_base_trades: {+tags: ['prod_exclude']}
+          bisonfi_solana_stg_raw_swaps: {+tags: ['prod_exclude']}
+        byreal:
+          byreal_solana_base_trades: {+tags: ['prod_exclude']}
+          byreal_solana_stg_raw_swaps: {+tags: ['prod_exclude']}
+        deriverse:
+          deriverse_solana_base_trades: {+tags: ['prod_exclude']}
+          deriverse_solana_stg_raw_swaps_a_to_b: {+tags: ['prod_exclude']}
+          deriverse_solana_stg_raw_swaps_b_to_a: {+tags: ['prod_exclude']}
+        dex_solana_base_trades: {+tags: ['prod_exclude']}
+        dex_solana_price_hour: {+tags: ['prod_exclude']}
+        dex_solana_stg_max_block_slot: {+tags: ['prod_exclude']}
+        dex_solana_trades: {+tags: ['prod_exclude']}
+        goonfi:
+          goonfi_solana_base_trades: {+tags: ['prod_exclude']}
+          goonfi_solana_stg_raw_swaps: {+tags: ['prod_exclude']}
+          goonfi_v2_solana_base_trades: {+tags: ['prod_exclude']}
+          goonfi_v2_solana_stg_raw_swaps: {+tags: ['prod_exclude']}
+        goosefx:
+          goosefx_ssl_v2_solana_base_trades: {+tags: ['prod_exclude']}
+          goosefx_ssl_v2_solana_base_trades_backfill: {+tags: ['prod_exclude']}
+          goosefx_version_ssl_base_trades: {+tags: ['prod_exclude']}
+        humidifi:
+          humidifi_solana_base_trades: {+tags: ['prod_exclude']}
+          humidifi_solana_stg_raw_swaps: {+tags: ['prod_exclude']}
+        jupiter_lend:
+          jupiter_lend_solana_base_trades: {+tags: ['prod_exclude']}
+          staging: {+tags: ['prod_exclude']}
+        jupiterz:
+          jupiterz_solana_base_trades: {+tags: ['prod_exclude']}
+        lifinity:
+          lifinity_v1_base_trades: {+tags: ['prod_exclude']}
+          lifinity_v1_stg_swaps: {+tags: ['prod_exclude']}
+          lifinity_v2_base_trades: {+tags: ['prod_exclude']}
+          lifinity_v2_stg_swaps: {+tags: ['prod_exclude']}
+          lifinity_version_v1_base_trades: {+tags: ['prod_exclude']}
+          lifinity_version_v2_base_trades: {+tags: ['prod_exclude']}
+        manifest:
+          manifest_solana_base_trades: {+tags: ['prod_exclude']}
+          manifest_solana_stg_raw_swaps: {+tags: ['prod_exclude']}
+        meteora:
+          meteora_v1_solana_base_trades: {+tags: ['prod_exclude']}
+          meteora_v1_solana_base_trades_backfill: {+tags: ['prod_exclude']}
+          meteora_v2_solana_base_trades: {+tags: ['prod_exclude']}
+          meteora_v3_solana_base_trades: {+tags: ['prod_exclude']}
+          meteora_v3_solana_excluded_mints: {+tags: ['prod_exclude']}
+          meteora_v4_solana_base_trades: {+tags: ['prod_exclude']}
+          meteora_version_amm_base_trades: {+tags: ['prod_exclude']}
+          meteora_version_cpamm_base_trades: {+tags: ['prod_exclude']}
+          meteora_version_dlmm_base_trades: {+tags: ['prod_exclude']}
+          staging: {+tags: ['prod_exclude']}
+        obric:
+          obric_solana_base_trades: {+tags: ['prod_exclude']}
+          obric_solana_stg_raw_swaps: {+tags: ['prod_exclude']}
+        orca_whirlpool:
+          orca_whirlpool_base_trades: {+tags: ['prod_exclude']}
+          orca_whirlpool_base_trades_backfill: {+tags: ['prod_exclude']}
+          orca_whirlpool_stg_swaps: {+tags: ['prod_exclude']}
+          orca_whirlpool_v2_base_trades: {+tags: ['prod_exclude']}
+          orca_whirlpool_v2_stg_swaps: {+tags: ['prod_exclude']}
+          orca_whirlpool_v2_token_transfers: {+tags: ['prod_exclude']}
+          orca_whirlpool_version_v1_base_trades: {+tags: ['prod_exclude']}
+          orca_whirlpool_version_v2_base_trades: {+tags: ['prod_exclude']}
+        pancakeswap:
+          pancakeswap_v3_solana_base_trades: {+tags: ['prod_exclude']}
+          pancakeswap_v3_solana_stg_swaps: {+tags: ['prod_exclude']}
+          pancakeswap_version_v3_base_trades: {+tags: ['prod_exclude']}
+        phoenix:
+          phoenix_v1_base_trades: {+tags: ['prod_exclude']}
+          phoenix_version_1_base_trades: {+tags: ['prod_exclude']}
+        pumpdotfun:
+          solana:
+            pumpdotfun_solana_base_trades: {+tags: ['prod_exclude']}
+            pumpdotfun_version_1_base_trades: {+tags: ['prod_exclude']}
+        pumpswap:
+          pumpswap_solana_base_trades: {+tags: ['prod_exclude']}
+          pumpswap_solana_pools: {+tags: ['prod_exclude']}
+          pumpswap_solana_stg_base_trades: {+tags: ['prod_exclude']}
+          pumpswap_version_1_base_trades: {+tags: ['prod_exclude']}
+          staging: {+tags: ['prod_exclude']}
+        quantum:
+          quantum_solana_base_trades: {+tags: ['prod_exclude']}
+          quantum_solana_stg_raw_swaps: {+tags: ['prod_exclude']}
+        raydium:
+          raydium_v3_base_trades: {+tags: ['prod_exclude']}
+          raydium_v3_base_trades_backfill: {+tags: ['prod_exclude']}
+          raydium_v4_base_trades: {+tags: ['prod_exclude']}
+          raydium_v4_base_trades_backfill: {+tags: ['prod_exclude']}
+          raydium_v5_base_trades: {+tags: ['prod_exclude']}
+          raydium_v5_base_trades_backfill: {+tags: ['prod_exclude']}
+          raydium_version_clmm_base_trades: {+tags: ['prod_exclude']}
+          staging: {+tags: ['prod_exclude']}
+        raydium_launchlab:
+          raydium_launchlab_v1_base_trades: {+tags: ['prod_exclude']}
+          raydium_launchlab_v1_stg_swaps: {+tags: ['prod_exclude']}
+          raydium_launchlab_version_1_base_trades: {+tags: ['prod_exclude']}
+        scorch:
+          scorch_solana_base_trades: {+tags: ['prod_exclude']}
+          scorch_solana_stg_raw_swaps: {+tags: ['prod_exclude']}
+        solfi:
+          solfi_solana_base_trades: {+tags: ['prod_exclude']}
+          solfi_solana_token_transfers: {+tags: ['prod_exclude']}
+          solfi_v2_solana_base_trades: {+tags: ['prod_exclude']}
+          solfi_v2_solana_stg_raw_swaps: {+tags: ['prod_exclude']}
+          solfi_version_1_base_trades: {+tags: ['prod_exclude']}
+        stabble:
+          stabble_solana_base_trades: {+tags: ['prod_exclude']}
+          stabble_solana_base_trades_backfill: {+tags: ['prod_exclude']}
+          stabble_version_1_base_trades: {+tags: ['prod_exclude']}
+          staging: {+tags: ['prod_exclude']}
+        tessera:
+          tessera_solana_base_trades: {+tags: ['prod_exclude']}
+          tessera_solana_stg_raw_swaps: {+tags: ['prod_exclude']}
+        whalestreet:
+          whalestreet_solana_base_trades: {+tags: ['prod_exclude']}
+          whalestreet_solana_stg_raw_swaps: {+tags: ['prod_exclude']}
+        zerofi:
+          zerofi_solana_base_trades: {+tags: ['prod_exclude']}
+          zerofi_solana_stg_raw_swaps: {+tags: ['prod_exclude']}
       gas:
         gas_backfills:
           tx_fees:
