@@ -18,6 +18,9 @@
     , ref('potatoswap_v3_xlayer_base_trades')
     , ref('dyorswap_v2_xlayer_base_trades')
     , ref('dyorswap_v3_xlayer_base_trades')
+    , ref('ignix_v2_xlayer_base_trades')
+    , ref('ignix_v3_xlayer_base_trades')
+    , ref('ignix_v4_xlayer_base_trades')
 ] %}
 
 {{ dex_base_trades_macro(

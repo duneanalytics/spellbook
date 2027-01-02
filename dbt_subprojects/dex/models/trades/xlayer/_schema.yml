@@ -154,6 +154,86 @@ models:
             filter:
               version: 4
 
+  - name: ignix_xlayer_pools
+    meta:
+      blockchain: xlayer
+      sector: dex
+      project: ignix
+    config:
+      tags: ["xlayer", "dex", "trades", "ignix"]
+    description: "IGNIX V2 and V3 pool addresses and V4 pool IDs from X Layer creation events"
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - tx_hash
+              - evt_index
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - version
+              - pool_id
+
+  - name: ignix_v2_xlayer_base_trades
+    meta:
+      blockchain: xlayer
+      sector: dex
+      project: ignix
+    config:
+      tags: ["xlayer", "dex", "trades", "ignix", "v2"]
+    description: "IGNIX V2 swap events on X Layer"
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - tx_hash
+              - evt_index
+      - check_dex_base_trades_seed:
+          arguments:
+            seed_file: ref('ignix_xlayer_base_trades_seed')
+            filter:
+              version: 2
+
+  - name: ignix_v3_xlayer_base_trades
+    meta:
+      blockchain: xlayer
+      sector: dex
+      project: ignix
+    config:
+      tags: ["xlayer", "dex", "trades", "ignix", "v3"]
+    description: "IGNIX V3 swap events on X Layer"
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - tx_hash
+              - evt_index
+      - check_dex_base_trades_seed:
+          arguments:
+            seed_file: ref('ignix_xlayer_base_trades_seed')
+            filter:
+              version: 3
+
+  - name: ignix_v4_xlayer_base_trades
+    meta:
+      blockchain: xlayer
+      sector: dex
+      project: ignix
+    config:
+      tags: ["xlayer", "dex", "trades", "ignix", "v4"]
+    description: "IGNIX V4 swap events on X Layer"
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - tx_hash
+              - evt_index
+      - check_dex_base_trades_seed:
+          arguments:
+            seed_file: ref('ignix_xlayer_base_trades_seed')
+            filter:
+              version: 4
+
   - name: dex_xlayer_token_volumes_daily
     data_tests:
       - dbt_utils.unique_combination_of_columns:

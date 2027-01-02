@@ -273,4 +273,5 @@ FROM (VALUES
     , ('agra', 'Agra', 'Direct', 'agra_gg')
     , ('metric', 'Metric', 'Direct', 'metricxyz')
     , ('textile', 'Textile FX', 'Direct', cast(null as varchar))
+    , ('ignix', 'IGNIX', 'Direct', 'Ignixbot')
 ) AS temp_table (project, name, marketplace_type, x_username)
