@@ -356,6 +356,7 @@ models:
         erc4626_tokens:
           arbitrum: {+tags: ['prod_exclude']}
           avalanche_c: {+tags: ['prod_exclude']}
+          balancer_v3_erc4626_token_prices: {+tags: ['prod_exclude']}
           base: {+tags: ['prod_exclude']}
           ethereum: {+tags: ['prod_exclude']}
           gnosis: {+tags: ['prod_exclude']}
