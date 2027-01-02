@@ -20,6 +20,8 @@ ref('paraswap_avalanche_c_trades')
 ,ref('paraswap_gnosis_trades')
 ,ref('paraswap_unichain_trades')
 ,ref('paraswap_plasma_trades')
+,ref('paraswap_hyperevm_trades')
+,ref('paraswap_robinhood_trades')
 ] %}
 
 

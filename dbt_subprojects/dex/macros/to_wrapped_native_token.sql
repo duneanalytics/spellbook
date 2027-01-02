@@ -24,6 +24,16 @@ CASE
         WHEN {{from_column_name}} = 0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee THEN 0x6100e367285b01f48d07953803a2d8dca5d19873 -- XPL / WXPL
         ELSE {{from_column_name}}
     END AS {{to_column_name}}
+{% elif blockchain == 'hyperevm' %}
+CASE 
+        WHEN {{from_column_name}} = 0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee THEN 0x5555555555555555555555555555555555555555 -- HYPE / WHYPE
+        ELSE {{from_column_name}}
+    END AS {{to_column_name}}
+{% elif blockchain == 'robinhood' %}
+CASE 
+        WHEN {{from_column_name}} = 0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee THEN 0x0bd7d308f8e1639fab988df18a8011f41eacad73 -- ETH / WETH
+        ELSE {{from_column_name}}
+    END AS {{to_column_name}}
 {% endif %}
 
 {% endmacro %}
