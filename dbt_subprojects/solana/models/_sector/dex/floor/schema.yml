@@ -1,0 +1,79 @@
+version: 2
+
+models:
+  - name: floor_solana_stg_trades
+    meta:
+      blockchain: solana
+      sector: dex
+      project: floor
+    config:
+      tags: [ 'solana','dex','floor' ]
+    description: >
+      Every successful FLOOR Program Trade event (event-CPI) on Solana, one row per event, decoded from instruction data.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [ 'tx_id', 'outer_instruction_index', 'inner_instruction_index', 'tx_index', 'block_month' ]
+    columns:
+      - name: tx_id
+        data_tests: [ not_null ]
+      - name: launch
+        data_tests: [ not_null ]
+
+  - name: floor_solana_launches
+    meta:
+      blockchain: solana
+      sector: dex
+      project: floor
+    config:
+      tags: [ 'solana','dex','floor' ]
+    description: >
+      One row per FLOOR launch: its token, quote, vaults, creator and whether it is listed. Read from the launch-created event
+      and the creating instruction's accounts.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [ 'launch' ]
+    columns:
+      - name: launch
+        data_tests: [ not_null ]
+      - name: token_vault
+        data_tests: [ not_null ]
+      - name: quote_vault
+        data_tests: [ not_null ]
+
+  - name: floor_solana_base_trades
+    meta:
+      blockchain: solana
+      sector: dex
+      project: floor
+    config:
+      tags: [ 'solana','dex','floor' ]
+    description: >
+      Buys and sells of listed FLOOR launches. A buy pays the quote gross less any refund; a sell receives the quote gross.
+      Fees are on top; fee_tier is the five fees over that quote amount (null when it is 0).
+    data_tests:
+      - check_columns_solana_dex_trades
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [ 'tx_id', 'outer_instruction_index', 'inner_instruction_index', 'tx_index', 'block_month' ]
+    columns:
+      - name: project_main_id
+        description: "The FLOOR program id"
+      - name: project_program_id
+        description: "The launch account (one pair per launch)"
+      - name: trade_source
+        description: "'direct' or the program that called FLOOR (an aggregator)"
+      - name: token_bought_amount_raw
+        data_tests: [ not_null ]
+      - name: token_sold_amount_raw
+        data_tests: [ not_null ]
+
+  - name: floor_solana_trades
+    meta:
+      blockchain: solana
+      sector: dex
+      project: floor
+    config:
+      tags: [ 'solana','dex','floor' ]
+    description: "floor_solana_base_trades, as the project-level trades view."

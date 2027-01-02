@@ -64,6 +64,7 @@
       , ref('jupiter_lend_solana_base_trades')
       , ref('quantum_solana_base_trades')
       , ref('deriverse_solana_base_trades')
+      , ref('floor_solana_base_trades')
       ]
 %}
 
