@@ -99,12 +99,15 @@ models:
         pools:
           arbitrum:
             balancer_v2_arbitrum_pools_fees: {+tags: ['prod_exclude']}
+          avalanche_c:
+            balancer_v2_avalanche_c_pools_fees: {+tags: ['prod_exclude']}
           base:
             balancer_v2_base_pools_fees: {+tags: ['prod_exclude']}
           ethereum:
             balancer_v2_ethereum_pools_fees: {+tags: ['prod_exclude']}
           gnosis:
             balancer_v2_gnosis_pools_fees: {+tags: ['prod_exclude']}
+          optimism: {+tags: ['prod_exclude']}
           polygon: {+tags: ['prod_exclude']}
           zkevm: {+tags: ['prod_exclude']}
       bebop:
@@ -112,6 +115,7 @@ models:
         base: {+tags: ['prod_exclude']}
         bnb: {+tags: ['prod_exclude']}
         ethereum: {+tags: ['prod_exclude']}
+        optimism: {+tags: ['prod_exclude']}
         polygon: {+tags: ['prod_exclude']}
         scroll: {+tags: ['prod_exclude']}
         zksync: {+tags: ['prod_exclude']}
@@ -123,6 +127,7 @@ models:
       burrbear: {+tags: ['prod_exclude']}
       cow_protocol:
         arbitrum: {+tags: ['prod_exclude']}
+        avalanche_c: {+tags: ['prod_exclude']}
         base: {+tags: ['prod_exclude']}
         bnb: {+tags: ['prod_exclude']}
         ethereum: {+tags: ['prod_exclude']}
@@ -134,6 +139,7 @@ models:
         robinhood: {+tags: ['prod_exclude']}
       curvefi:
         arbitrum: {+tags: ['prod_exclude']}
+        avalanche_c: {+tags: ['prod_exclude']}
         base: {+tags: ['prod_exclude']}
         bnb: {+tags: ['prod_exclude']}
         celo: {+tags: ['prod_exclude']}
@@ -142,6 +148,7 @@ models:
         gnosis: {+tags: ['prod_exclude']}
         hyperevm: {+tags: ['prod_exclude']}
         monad: {+tags: ['prod_exclude']}
+        optimism: {+tags: ['prod_exclude']}
         polygon: {+tags: ['prod_exclude']}
         robinhood: {+tags: ['prod_exclude']}
       dodo:
@@ -149,6 +156,7 @@ models:
         base: {+tags: ['prod_exclude']}
         bnb: {+tags: ['prod_exclude']}
         ethereum: {+tags: ['prod_exclude']}
+        optimism: {+tags: ['prod_exclude']}
         polygon: {+tags: ['prod_exclude']}
       ekubo:
         ethereum: {+tags: ['prod_exclude']}
@@ -168,6 +176,9 @@ models:
           eulerswap_ethereum_pool_creations: {+tags: ['prod_exclude']}
         unichain:
           eulerswap_unichain_pool_creations: {+tags: ['prod_exclude']}
+      firebird_finance:
+        optimism:
+          firebird_finance_optimism_base_trades: {+tags: ['prod_exclude']}
       fluid:
         arbitrum:
           fluid_arbitrum_dex_fee_updates: {+tags: ['prod_exclude']}
@@ -195,26 +206,33 @@ models:
         jelly_swap_sei_pools_fees: {+tags: ['prod_exclude']}
       kyberswap:
         arbitrum: {+tags: ['prod_exclude']}
+        avalanche_c: {+tags: ['prod_exclude']}
         base: {+tags: ['prod_exclude']}
         bnb: {+tags: ['prod_exclude']}
         ethereum: {+tags: ['prod_exclude']}
+        optimism: {+tags: ['prod_exclude']}
         polygon: {+tags: ['prod_exclude']}
         robinhood: {+tags: ['prod_exclude']}
       levinswap:
         gnosis: {+tags: ['prod_exclude']}
       lifi:
         fantom: {+tags: ['prod_exclude']}
+        optimism: {+tags: ['prod_exclude']}
       lista_smartswap: {+tags: ['prod_exclude']}
       mento: {+tags: ['prod_exclude']}
       odos:
         arbitrum: {+tags: ['prod_exclude']}
+        avalanche_c: {+tags: ['prod_exclude']}
         base: {+tags: ['prod_exclude']}
         ethereum: {+tags: ['prod_exclude']}
+        optimism: {+tags: ['prod_exclude']}
       openocean:
+        avalanche_c: {+tags: ['prod_exclude']}
         base: {+tags: ['prod_exclude']}
         bnb: {+tags: ['prod_exclude']}
         ethereum: {+tags: ['prod_exclude']}
         fantom: {+tags: ['prod_exclude']}
+        optimism: {+tags: ['prod_exclude']}
       pancakeswap:
         arbitrum: {+tags: ['prod_exclude']}
         base: {+tags: ['prod_exclude']}
@@ -222,11 +240,17 @@ models:
         ethereum: {+tags: ['prod_exclude']}
       paraswap:
         arbitrum: {+tags: ['prod_exclude']}
+        avalanche_c: {+tags: ['prod_exclude']}
         base: {+tags: ['prod_exclude']}
         bnb: {+tags: ['prod_exclude']}
         ethereum: {+tags: ['prod_exclude']}
         fantom: {+tags: ['prod_exclude']}
         gnosis: {+tags: ['prod_exclude']}
+        optimism:
+          paraswap_optimism_trades: {+tags: ['prod_exclude']}
+          paraswap_v5_optimism_trades: {+tags: ['prod_exclude']}
+          paraswap_v6_optimism_trades: {+tags: ['prod_exclude']}
+          paraswap_v6_optimism_trades_decoded: {+tags: ['prod_exclude']}
         plasma: {+tags: ['prod_exclude']}
         polygon: {+tags: ['prod_exclude']}
         unichain: {+tags: ['prod_exclude']}
@@ -239,6 +263,7 @@ models:
       sushiswap:
         apechain: {+tags: ['prod_exclude']}
         arbitrum: {+tags: ['prod_exclude']}
+        avalanche_c: {+tags: ['prod_exclude']}
         base: {+tags: ['prod_exclude']}
         berachain: {+tags: ['prod_exclude']}
         blast: {+tags: ['prod_exclude']}
@@ -256,6 +281,7 @@ models:
         megaeth: {+tags: ['prod_exclude']}
         monad: {+tags: ['prod_exclude']}
         nova: {+tags: ['prod_exclude']}
+        optimism: {+tags: ['prod_exclude']}
         plasma: {+tags: ['prod_exclude']}
         polygon: {+tags: ['prod_exclude']}
         robinhood: {+tags: ['prod_exclude']}
@@ -266,6 +292,9 @@ models:
         zksync: {+tags: ['prod_exclude']}
       tokenlon:
         ethereum: {+tags: ['prod_exclude']}
+      unidex:
+        optimism:
+          unidex_optimism_base_trades: {+tags: ['prod_exclude']}
       uniswap:
         arbitrum:
           base_liquidity_events: {+tags: ['prod_exclude']}
@@ -277,6 +306,15 @@ models:
           uniswap_v4_arbitrum_sqrtpricex96_monthly: {+tags: ['prod_exclude']}
           uniswap_v4_arbitrum_swaps: {+tags: ['prod_exclude']}
         arc: {+tags: ['prod_exclude']}
+        avalanche_c:
+          base_liquidity_events: {+tags: ['prod_exclude']}
+          pools: {+tags: ['prod_exclude']}
+          uniswap_avalanche_c_base_liquidity_events: {+tags: ['prod_exclude']}
+          uniswap_avalanche_c_pools: {+tags: ['prod_exclude']}
+          uniswap_v4_avalanche_c_aggregator_base_trades: {+tags: ['prod_exclude']}
+          uniswap_v4_avalanche_c_sqrtpricex96: {+tags: ['prod_exclude']}
+          uniswap_v4_avalanche_c_sqrtpricex96_monthly: {+tags: ['prod_exclude']}
+          uniswap_v4_avalanche_c_swaps: {+tags: ['prod_exclude']}
         base:
           base_liquidity_events: {+tags: ['prod_exclude']}
           pools: {+tags: ['prod_exclude']}
@@ -354,7 +392,15 @@ models:
           uniswap_v4_monad_sqrtpricex96_monthly: {+tags: ['prod_exclude']}
           uniswap_v4_monad_swaps: {+tags: ['prod_exclude']}
         optimism:
+          base_liquidity_events: {+tags: ['prod_exclude']}
+          pools: {+tags: ['prod_exclude']}
+          uniswap_optimism_base_liquidity_events: {+tags: ['prod_exclude']}
           uniswap_optimism_ovm1_pool_mapping: {+tags: ['prod_exclude']}
+          uniswap_optimism_pools: {+tags: ['prod_exclude']}
+          uniswap_v4_optimism_aggregator_base_trades: {+tags: ['prod_exclude']}
+          uniswap_v4_optimism_sqrtpricex96: {+tags: ['prod_exclude']}
+          uniswap_v4_optimism_sqrtpricex96_monthly: {+tags: ['prod_exclude']}
+          uniswap_v4_optimism_swaps: {+tags: ['prod_exclude']}
         plasma:
           base_liquidity_events: {+tags: ['prod_exclude']}
           pools: {+tags: ['prod_exclude']}
@@ -416,16 +462,18 @@ models:
           uniswap_v4_zora_swaps: {+tags: ['prod_exclude']}
           uniswap_zora_base_liquidity_events: {+tags: ['prod_exclude']}
           uniswap_zora_pools: {+tags: ['prod_exclude']}
+      velodrome:
+        optimism: {+tags: ['prod_exclude']}
       wigoswap:
         fantom: {+tags: ['prod_exclude']}
       yield_yak:
         arbitrum: {+tags: ['prod_exclude']}
+        avalanche_c: {+tags: ['prod_exclude']}
         mantle: {+tags: ['prod_exclude']}
       zeroex:
         arbitrum: {+tags: ['prod_exclude']}
         arc: {+tags: ['prod_exclude']}
-        avalanche_c:
-          zeroex_avalanche_c_api_fills: {+tags: ['prod_exclude']}
+        avalanche_c: {+tags: ['prod_exclude']}
         base: {+tags: ['prod_exclude']}
         berachain: {+tags: ['prod_exclude']}
         blast: {+tags: ['prod_exclude']}
@@ -441,8 +489,7 @@ models:
         linea: {+tags: ['prod_exclude']}
         mantle: {+tags: ['prod_exclude']}
         monad: {+tags: ['prod_exclude']}
-        optimism:
-          zeroex_optimism_native_fills: {+tags: ['prod_exclude']}
+        optimism: {+tags: ['prod_exclude']}
         polygon: {+tags: ['prod_exclude']}
         robinhood: {+tags: ['prod_exclude']}
         scroll: {+tags: ['prod_exclude']}
@@ -457,6 +504,9 @@ models:
         dex_arbitrum_base_trades: {+tags: ['prod_exclude']}
         platforms: {+tags: ['prod_exclude']}
       arc: {+tags: ['prod_exclude']}
+      avalanche_c:
+        dex_avalanche_c_base_trades: {+tags: ['prod_exclude']}
+        platforms: {+tags: ['prod_exclude']}
       base:
         dex_base_base_trades: {+tags: ['prod_exclude']}
         platforms:
@@ -565,6 +615,9 @@ models:
       morph: {+tags: ['prod_exclude']}
       nova: {+tags: ['prod_exclude']}
       opbnb: {+tags: ['prod_exclude']}
+      optimism:
+        dex_optimism_base_trades: {+tags: ['prod_exclude']}
+        platforms: {+tags: ['prod_exclude']}
       peaq: {+tags: ['prod_exclude']}
       plasma: {+tags: ['prod_exclude']}
       plume: {+tags: ['prod_exclude']}
